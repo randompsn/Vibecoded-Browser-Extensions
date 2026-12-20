@@ -1,0 +1,132 @@
+/* Declutter - instagram/content.css
+ *
+ * Instagram's class names change all the time, so the hooks are link
+ * targets, aria-labels and roles; instagram/content.js tags what can only
+ * be told apart by its text (ads, "Suggested for you", counts) with
+ * data-sd-ig-* attributes and marks the page type on <html data-sd-ig-page>.
+ * A rule written html:not([data-sd-off~="igSomething"]) belongs to a switch
+ * in the toolbar popup; all of them follow the switch without a reload.
+ */
+
+/* ---------------- Home feed ---------------- */
+
+/* Posts on the home page (stories stay; you can still open profiles,
+   messages and search) */
+html:not([data-sd-off~="igFeed"])[data-sd-ig-page="home"] main article,
+html:not([data-sd-off~="igFeed"])[data-sd-ig-page="home"] [data-sd-ig-feedpost],
+html:not([data-sd-off~="igFeed"])[data-sd-ig-page="home"] main [role="progressbar"] {
+  display: none !important;
+}
+
+/* ---------------- Explore and Reels ---------------- */
+
+html:not([data-sd-off~="igExplore"]) :is(
+  a[href="/explore/"],
+  a[href^="/explore/"]:not([href^="/explore/tags/"]):not([href^="/explore/locations/"]):not([href^="/explore/search"]),
+  a[href="/reels/"],
+  a[href^="/reels/"]
+):is(nav *, [role="navigation"] *, [data-sd-ig-nav] *),
+html:not([data-sd-off~="igExplore"]) [data-sd-ig-navitem="explore"],
+html:not([data-sd-off~="igExplore"]) [data-sd-ig-navitem="reels"] {
+  display: none !important;
+}
+html:not([data-sd-off~="igExplore"]):is([data-sd-ig-page="explore"], [data-sd-ig-page="reels"]) main {
+  visibility: hidden !important;
+}
+
+/* ---------------- Ads and suggestions ---------------- */
+
+html:not([data-sd-off~="igAds"]) [data-sd-ig-ad] {
+  display: none !important;
+}
+html:not([data-sd-off~="igSuggested"]) [data-sd-ig-suggested] {
+  display: none !important;
+}
+
+/* ---------------- Counts ---------------- */
+
+html:not([data-sd-off~="igCounts"]) :is(
+  a[href$="/liked_by/"],
+  [data-sd-ig-count]
+) {
+  visibility: hidden !important;
+}
+
+/* ---------------- Verified badges ---------------- */
+
+html:not([data-sd-off~="igBadges"]) svg[aria-label="Verified"],
+html:not([data-sd-off~="igBadges"]) [data-sd-ig-badge] {
+  display: none !important;
+}
+
+/* ---------------- Navigation ---------------- */
+
+/* Threads, Meta AI, "Also from Meta", Notifications */
+html:not([data-sd-off~="igNav"]) :is(
+  [data-sd-ig-navitem="threads"],
+  [data-sd-ig-navitem="meta"],
+  [data-sd-ig-navitem="notifications"],
+  [data-sd-ig-navitem="create"]
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+/* Icons, buttons, the story rings (canvas), red dots and blue links; never
+   a photo or video */
+html:not([data-sd-off~="igGray"]) :is(
+  svg,
+  canvas,
+  button:not(:has(img, video)),
+  [role="button"]:not(:has(img, video)),
+  a:not(:has(img, video)),
+  span:not(:has(img, video)),
+  h1, h2, h3,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+
+/* ---------------- No animations ---------------- */
+
+html:not([data-sd-off~="igAnimations"]) *,
+html:not([data-sd-off~="igAnimations"]) *::before,
+html:not([data-sd-off~="igAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------------- Stories (added from SocialFocus) ---------------- */
+
+/* The row of story circles at the top of Home and the story highlights on profiles */
+html:not([data-sd-off~="igStories"]) :is([data-sd-ig-stories], a[href^="/stories/"]) {
+  display: none !important;
+}
+
+/* ---------------- Added in 2.8.0 ---------------- */
+
+/* Comments under posts and reels (the caption and the comment box stay) */
+html:not([data-sd-off~="igComments"]) [data-sd-ig-comment] {
+  display: none !important;
+}
+
+/* Profiles: the Reels and Tagged tabs */
+html:not([data-sd-off~="igProfileTabs"]) :is(
+  [role="tablist"] a[href$="/reels/"],
+  [role="tablist"] a[href$="/tagged/"]
+) {
+  display: none !important;
+}
+
+/* The footer links (About, Help, Press, API, Jobs, …) */
+html:not([data-sd-off~="igFooter"]) :is(
+  footer,
+  [role="contentinfo"]
+) {
+  display: none !important;
+}

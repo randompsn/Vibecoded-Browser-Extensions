@@ -1,0 +1,64 @@
+/* Declutter - common/hackernews.css: the switches hackernews shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="hnBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="hnDates"]) :is(
+  .age
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="hnLowercase"]) :is(
+  .titleline > a
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="hnCommentNames"]) :is(
+  .comtr .hnuser
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="hnReplies"]) :is(
+  tr.comtr:has(td.ind:not([indent="0"]))
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="hnTopBar"]) :is(
+  #hnmain > tbody > tr:first-child
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="hnLogo"]) :is(
+  .pagetop .hnname,
+  a[href="https://news.ycombinator.com"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="hnLogoLink"]) :is(
+  .pagetop .hnname a
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="hnGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="hnAnimations"]) *,
+html:not([data-sd-off~="hnAnimations"]) *::before,
+html:not([data-sd-off~="hnAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

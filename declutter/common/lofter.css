@@ -1,0 +1,7 @@
+/* Declutter - common/lofter.css: the switches Lofter shares with the other sites. */
+
+html:not([data-sd-off~="lofterBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}

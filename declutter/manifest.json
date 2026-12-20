@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "Declutter",
+  "version": "2.25.0",
+  "description": "Hides feeds, ads, recommendations and counts on 33 sites, adds a mindful pause and a new tab page. Vibecoded by Randompsn.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "favicon",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.aliexpress.com/*",
+    "http://*.lofter.com/*",
+    "https://*.lofter.com/*",
+    "https://archiveofourown.org/*",
+    "https://bsky.app/*",
+    "https://canary.discord.com/*",
+    "https://cart.ebay.com/*",
+    "https://discord.com/*",
+    "https://itm.ebaydesc.com/*",
+    "https://m.uber.com/*",
+    "https://mail.google.com/*",
+    "https://news.ycombinator.com/*",
+    "https://pay.ebay.com/*",
+    "https://pinterest.com/*",
+    "https://ptb.discord.com/*",
+    "https://ride.lyft.com/*",
+    "https://riders.uber.com/*",
+    "https://search.bilibili.com/*",
+    "https://smile.amazon.com/*",
+    "https://space.bilibili.com/*",
+    "https://t.bilibili.com/*",
+    "https://twitter.com/*",
+    "https://vi.vipr.ebaydesc.com/*",
+    "https://web.facebook.com/*",
+    "https://www.aliexpress.com/*",
+    "https://www.aliexpress.us/*",
+    "https://www.amazon.com/*",
+    "https://www.archiveofourown.org/*",
+    "https://www.bilibili.com/*",
+    "https://www.doordash.com/*",
+    "https://www.ebay.com/*",
+    "https://www.etsy.com/*",
+    "https://www.facebook.com/*",
+    "https://www.google.com/*",
+    "https://www.grubhub.com/*",
+    "https://www.instacart.com/*",
+    "https://www.instagram.com/*",
+    "https://www.linkedin.com/*",
+    "https://www.lofter.com/control*",
+    "https://www.masgusto.com/*",
+    "https://www.netflix.com/*",
+    "https://www.pinterest.com/*",
+    "https://www.reddit.com/*",
+    "https://www.seamless.com/*",
+    "https://www.target.com/*",
+    "https://www.temu.com/*",
+    "https://www.tiktok.com/*",
+    "https://www.tumblr.com/*",
+    "https://www.twitch.tv/*",
+    "https://www.ubereats.com/*",
+    "https://www.walmart.com/*",
+    "https://www.weee.com/*",
+    "https://www.youtube.com/*",
+    "https://x.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Declutter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "options_page": "lists.html",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "dashboard/newtab.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "homepage_url": "https://github.com/randompsn/Vibecoded-Browser-Extensions",
+  "author": "Randompsn"
+}

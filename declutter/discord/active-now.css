@@ -1,0 +1,13 @@
+/* Declutter - discord/active-now.css
+ * No "Active Now" column on the Friends page.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 3. Hide friend activities ("Active Now" column on the Friends page) */
+/*    Class-prefix match: Discord changes the hash suffix on every     */
+/*    build (nowPlayingColumn_f5023f today, something else tomorrow).  */
+/* ------------------------------------------------------------------ */
+
+[class*="nowPlayingColumn"] {
+  display: none !important;
+}

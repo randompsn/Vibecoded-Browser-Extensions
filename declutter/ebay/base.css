@@ -1,0 +1,14 @@
+/* Declutter - ebay/base.css
+ * Always loaded on ebay.com. content.js tags elements with data-sd-eb-*.
+ */
+:root {
+  --eb-result-img: 150px;        /* product pictures in search results */
+  --eb-desc-image-width: 320px;  /* widest a picture in an item description may be */
+}
+[data-sd-eb-hide],
+[data-sd-eb-trim] {
+  display: none !important;
+}
+[data-sd-eb-gray] {
+  filter: grayscale(1) !important;
+}

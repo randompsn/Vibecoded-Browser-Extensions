@@ -1,0 +1,26 @@
+/* Declutter - amazon/nav.css
+ * No links bar under the search box or footer; grayscale top bar.
+ */
+
+/* The links bar under the search box (Today's Deals, Prime Video, …), its
+   promo slot, the department sub-bar and the footer */
+#nav-xshop,
+#nav-xshop-container,
+#nav-swmslot,
+#nav-subnav,
+#navFooter,
+#rhf,
+.navLeftFooter,
+#nav-progressive-subnav {
+  display: none !important;
+}
+#nav-main {
+  min-height: 0 !important;
+}
+
+/* The top bar: grayscale (the logo's smile, the cart count, the search button) */
+#navbar,
+#nav-belt,
+#nav-main {
+  filter: grayscale(1) !important;
+}

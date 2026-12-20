@@ -1,0 +1,60 @@
+/* Declutter - common/netflix.css: the switches netflix shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="nfBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="nfBlur"]) :is(
+  .boxart-image,
+  .title-card img,
+  .billboard img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="nfBlur"]) :is(
+  .boxart-image:hover,
+  .title-card img:hover,
+  .billboard img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="nfTopBar"]) :is(
+  .pinning-header
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="nfLogo"]) :is(
+  .logo
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="nfLogoLink"]) :is(
+  a.logo
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="nfSearchBox"]) :is(
+  .searchBox
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="nfGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="nfAnimations"]) *,
+html:not([data-sd-off~="nfAnimations"]) *::before,
+html:not([data-sd-off~="nfAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

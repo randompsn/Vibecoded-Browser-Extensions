@@ -1,0 +1,85 @@
+/* Declutter - common/tiktok.css: the switches tiktok shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="ttBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ttNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ttNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="ttNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="ttBlur"]) :is(
+  [data-e2e="user-post-item"] img,
+  [data-e2e="search_top-item"] img,
+  video
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="ttBlur"]) :is(
+  [data-e2e="user-post-item"] img:hover,
+  [data-e2e="search_top-item"] img:hover,
+  video:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="ttCommentNames"]) :is(
+  [data-e2e^="comment-username"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ttCommentAvatars"]) :is(
+  [data-e2e^="comment-avatar"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ttReplies"]) :is(
+  [data-e2e="comment-level-2"],
+  [class*="DivReplyContainer"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ttTopBar"]) :is(
+  #app-header,
+  [data-e2e="top-header"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ttLogo"]) :is(
+  [data-e2e="tiktok-logo"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="ttLogoLink"]) :is(
+  [data-e2e="tiktok-logo"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="ttSearchBox"]) :is(
+  [data-e2e="search-box"],
+  form[data-e2e="search-box"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="ttAnimations"]) *,
+html:not([data-sd-off~="ttAnimations"]) *::before,
+html:not([data-sd-off~="ttAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

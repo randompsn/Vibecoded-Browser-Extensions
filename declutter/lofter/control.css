@@ -1,0 +1,12 @@
+/* Declutter - lofter/control.css
+ *
+ * The row of buttons at the top right of every blog page lives in its own
+ * small page (www.lofter.com/control) inside the blog. This hides 转载, 分享
+ * and 添加关注 there (and the 取消关注 / 已关注 states of the follow button).
+ */
+#control li:has(> form > a.boprt10, > a.boprt10, #reblogPostLink),
+#control li:has(a.boprt13),
+#control li:has(> form > a.boprt02, > a.boprt02),
+#control li[data-ld-hide] {
+  display: none !important;
+}

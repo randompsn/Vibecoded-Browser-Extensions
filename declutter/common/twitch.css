@@ -1,0 +1,87 @@
+/* Declutter - common/twitch.css: the switches twitch shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="twBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="twNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="twNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="twNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="twBlur"]) :is(
+  [data-a-target="preview-card-image-link"] img,
+  article img.tw-image,
+  .tw-tower img.tw-image
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="twBlur"]) :is(
+  [data-a-target="preview-card-image-link"] img:hover,
+  article img.tw-image:hover,
+  .tw-tower img.tw-image:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="twLowercase"]) :is(
+  h3[title],
+  [data-a-target="stream-title"],
+  p[data-a-target="stream-title"]
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="twCommentNames"]) :is(
+  .chat-author__display-name,
+  .chat-line__username
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="twCommentAvatars"]) :is(
+  .chat-badge
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="twTopBar"]) :is(
+  nav[data-a-target="top-nav-container"],
+  .top-nav
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="twLogo"]) :is(
+  a[data-a-target="home-link"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="twLogoLink"]) :is(
+  a[data-a-target="home-link"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="twSearchBox"]) :is(
+  [data-a-target="tray-search-input"],
+  button[aria-label="Search Button"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="twAnimations"]) *,
+html:not([data-sd-off~="twAnimations"]) *::before,
+html:not([data-sd-off~="twAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,17 @@
+/* Declutter - lofter/base.css
+ * Always loaded on Lofter: sizes, and what content.js tags [data-ld-hide].
+ */
+
+:root {
+  --ld-post-scale: 0.8; /* dashboard posts, relative to their original size */
+  --ld-tile-scale: 0.8; /* tag-page grid tiles */
+}
+
+/* Search suggestions: only 标签 (content.js tags the other columns) */
+[data-ld-hide] {
+  display: none !important;
+}
+[data-ld-tags-only] {
+  width: auto !important;
+  min-width: 0 !important;
+}

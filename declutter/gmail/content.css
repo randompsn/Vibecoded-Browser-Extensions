@@ -1,0 +1,6 @@
+/* Declutter - gmail/content.css */
+
+/* Ads in the inbox list (the rows marked "Ad" / "Sponsored" in Promotions and Social) */
+html:not([data-sd-off~="gmAds"]) [data-sd-gm-ad] {
+  display: none !important;
+}

@@ -1,0 +1,13 @@
+/* Declutter - amazon/search.css
+ * Search results: no carbon / climate badges, "More Buying Choices", and
+ * (tagged by content.js) no "Narrow your search" chips, "Related searches",
+ * "Need help?" or Prime sign-up lines.
+ */
+
+[data-component-type="s-search-result"] :is(
+  [data-cy="certification-recipe"],
+  [data-cy="secondary-offer-recipe"],
+  [data-cy="s-pc-faceout-badge"]
+) {
+  display: none !important;
+}

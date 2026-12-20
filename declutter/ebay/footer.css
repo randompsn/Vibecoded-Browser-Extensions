@@ -1,0 +1,6 @@
+/* Declutter - ebay/footer.css: the footer keeps only Help & Contact. */
+footer.gh-footer a:not([href*="/help"]),
+footer.gh-footer .gf-legal,
+footer.gh-footer [class*="copyright"] {
+  display: none !important;
+}

@@ -1,0 +1,95 @@
+/* Declutter - target/content.css
+ *
+ * shop/engine.js and target/content.js tag what to hide (data-sd-shop-*);
+ * each rule is keyed to a popup switch and follows it without a reload.
+ */
+
+/* Hide sponsored results and ads */
+html:not([data-sd-off~="targetSponsored"]) :is(
+  [data-sd-shop-ad],
+  [data-test="@web/baseboardAd"],
+  [data-test*="sponsored" i]:not([data-test="sponsored-text"]),
+  [data-test="ListingPageProductGrid"] > div:not([data-test]):not(:has([data-test="@web/ProductCard/ProductCardImage"]))
+) {
+  display: none !important;
+}
+
+/* Hide "Bestseller", "bought" / "sold" counts and "only N left" labels */
+html:not([data-sd-off~="targetBadges"]) :is(
+  [data-sd-shop-badge],
+  [data-test="cdui-marker-v2"]
+) {
+  display: none !important;
+}
+
+/* Hide "was" prices, "% off" and "Save $…" */
+html:not([data-sd-off~="targetListPrices"]) :is(
+  [data-sd-shop-was],
+  [data-test="@web/Price/PriceAndPromoMinimal/StrikethroughRegPrice"],
+  [data-test="strikethroughPriceMessage"]
+) {
+  display: none !important;
+}
+
+/* Hide recommendations ("You may also like", "Similar items", …) */
+html:not([data-sd-off~="targetRecs"]) :is(
+  [data-sd-shop-rec],
+  [data-test="search-aisle-test-id"],
+  [data-test^="global-recommended-products"]
+) {
+  display: none !important;
+}
+
+/* Header: hide Target Circle, Registry, Weekly Ad and Ask Target */
+html:not([data-sd-off~="targetHeader"]) :is(
+  [data-test^="@web/GlobalHeader/UtilityHeader"],
+  [data-sd-shop-ai]
+) {
+  display: none !important;
+}
+
+/* Hide the footer */
+html:not([data-sd-off~="targetFooter"]) :is(
+  footer,
+  [data-test="@web/GlobalFooter"]
+) {
+  display: none !important;
+}
+
+/* Grayscale everything except product photos and videos */
+html:not([data-sd-off~="targetGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+/* No animations */
+html:not([data-sd-off~="targetAnimations"]) *,
+html:not([data-sd-off~="targetAnimations"]) *::before,
+html:not([data-sd-off~="targetAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rounded prices: the "≈" tag; point at it for the real price */
+html:not([data-sd-off~="targetPrices"]) [data-sd-shop-orig]::after {
+  content: "≈";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: help;
+}
+html:not([data-sd-off~="targetPrices"]) [data-sd-shop-orig]:hover::after {
+  content: "≈ " attr(data-sd-shop-orig);
+}

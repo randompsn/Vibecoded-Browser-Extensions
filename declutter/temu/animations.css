@@ -1,0 +1,18 @@
+/* Declutter - temu/animations.css
+ * No animations.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 7. No animations: hovers, menus, sliders and pop-ups are instant    */
+/* ------------------------------------------------------------------ */
+
+
+*,
+*::before,
+*::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

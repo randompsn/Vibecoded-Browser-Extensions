@@ -1,0 +1,248 @@
+/* Declutter - reddit/content.css
+ *
+ * For the current Reddit (www.reddit.com, "shreddit"). Hooks are its
+ * custom element names, ids and link targets; reddit/content.js tags what
+ * can only be found by its text (recommendation blocks, sidebar sections,
+ * nav entries) with data-sd-rd-* attributes, marks the page on
+ * <html data-sd-rd-page>, and copies the rules that must reach inside
+ * Reddit's shadow DOM (vote counts, awards, gray icons) into it.
+ * A rule written html:not([data-sd-off~="rdSomething"]) belongs to a switch
+ * in the toolbar popup; all of them follow the switch without a reload.
+ */
+
+/* ---------------- Home, Popular, All, Explore ---------------- */
+
+html:not([data-sd-off~="rdHome"])[data-sd-rd-page="feed"] :is(
+  shreddit-feed,
+  shreddit-post,
+  shreddit-gallery-carousel,
+  community-highlight-carousel,
+  #right-sidebar-container,
+  [bundlename*="feed" i]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="rdHome"]) :is(
+  [data-sd-rd-navitem="home"],
+  [data-sd-rd-navitem="popular"],
+  [data-sd-rd-navitem="explore"],
+  [data-sd-rd-navitem="all"],
+  [data-sd-rd-navitem="answers"]
+) {
+  display: none !important;
+}
+
+/* ---------------- Ads and promoted posts ---------------- */
+
+html:not([data-sd-off~="rdAds"]) :is(
+  shreddit-ad-post,
+  shreddit-comments-page-ad,
+  shreddit-sidebar-ad,
+  shreddit-dynamic-ad-link,
+  shreddit-ad-supported-content,
+  [slot="ad"],
+  [data-promoted="true"],
+  shreddit-post[promoted],
+  shreddit-post[is-promoted],
+  #advertise-button,
+  [data-sd-rd-ad]
+) {
+  display: none !important;
+}
+
+/* ---------------- Recommendations ---------------- */
+
+/* Recent posts, Popular communities, "More posts you may like", related
+   answers, trending searches */
+html:not([data-sd-off~="rdRecs"]) :is(
+  [data-sd-rd-rec],
+  recent-posts,
+  #reddit-trending-searches-partial-container,
+  faceplate-tracker[noun="trending_search"],
+  faceplate-tracker[source="trending"],
+  shreddit-post[recommendation-source]:not([recommendation-source=""])
+) {
+  display: none !important;
+}
+
+/* ---------------- Counts ---------------- */
+
+/* Votes, comments, members and online counts (inside posts content.js
+   copies the same rule into Reddit's shadow DOM) */
+html:not([data-sd-off~="rdCounts"]) :is(
+  faceplate-number,
+  [data-sd-rd-count]
+) {
+  visibility: hidden !important;
+}
+
+/* ---------------- Awards ---------------- */
+
+html:not([data-sd-off~="rdAwards"]) :is(
+  award-button,
+  shreddit-post-award,
+  [data-post-click-location="awards"],
+  [noun="award"],
+  [data-sd-rd-award]
+) {
+  display: none !important;
+}
+
+/* ---------------- Left sidebar ---------------- */
+
+/* Games, Reddit Pro, Resources (About, Advertise, Help, Blog, Careers …),
+   the policy footer */
+html:not([data-sd-off~="rdSidebar"]) :is(
+  [data-sd-rd-side],
+  [data-sd-rd-navitem="games"],
+  [data-sd-rd-navitem="pro"],
+  games-section-badge-controller
+) {
+  display: none !important;
+}
+
+/* ---------------- Chat ---------------- */
+
+html:not([data-sd-off~="rdChat"]) :is(
+  #header-action-item-chat-button,
+  [data-sd-rd-navitem="chat"],
+  shreddit-chat-window,
+  reddit-chat-window,
+  rs-app[data-chat]
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="rdGray"]) :is(
+  svg,
+  button:not(:has(img, video)),
+  [role="button"]:not(:has(img, video)),
+  a:not(:has(img, video, shreddit-player, shreddit-player-2)),
+  span:not(:has(img, video)),
+  faceplate-number,
+  h1, h2, h3,
+  input,
+  textarea,
+  [slot="title"],
+  [slot="text-body"]
+) {
+  filter: grayscale(1) !important;
+}
+
+/* ---------------- No animations ---------------- */
+
+html:not([data-sd-off~="rdAnimations"]) *,
+html:not([data-sd-off~="rdAnimations"]) *::before,
+html:not([data-sd-off~="rdAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* ================= Added from SocialFocus ================= */
+
+/* Comments under posts */
+html:not([data-sd-off~="rdComments"]) :is(
+  shreddit-comment-tree,
+  #comment-tree,
+  comment-body-header,
+  shreddit-async-loader[bundlename="comment_body_header"],
+  shreddit-comments-sort-dropdown,
+  comment-composer-host,
+  faceplate-tracker[source="comment"] ~ shreddit-comment-tree
+) {
+  display: none !important;
+}
+
+/* The post feed inside communities (r/…), so you only see what you open directly */
+html:not([data-sd-off~="rdSubFeed"])[data-sd-rd-page="sub"] :is(shreddit-feed, [bundlename*="feed" i]) {
+  display: none !important;
+}
+
+/* A community's own sidebar: About, rules, moderators, flair filter, related communities */
+html:not([data-sd-off~="rdSubSidebar"]):is([data-sd-rd-page="sub"], [data-sd-rd-page="post"]) #right-sidebar-container {
+  display: none !important;
+}
+
+/* The whole left sidebar */
+html:not([data-sd-off~="rdLeftSidebar"]) :is(#left-sidebar-container, flex-left-nav-container, reddit-sidebar-nav) {
+  display: none !important;
+}
+
+/* Header extras: Get App, Create post, notifications bell, Advertise, Reddit Premium */
+html:not([data-sd-off~="rdHeader"]) :is(
+  #get-app,
+  faceplate-tracker[noun="get_app"],
+  a[href="/submit"],
+  a[href^="/submit?"],
+  #create-post,
+  faceplate-tracker[noun="create_post"],
+  #notifications-inbox-button,
+  faceplate-tracker[noun="notification_inbox"],
+  #advertise-button,
+  a[href*="ads.reddit.com"],
+  a[href*="/premium"],
+  [data-sd-rd-headerx]
+) {
+  display: none !important;
+}
+
+/* ---------------- Added in 2.8.0 ---------------- */
+
+/* Pictures, videos, galleries and link previews inside posts in lists
+   (a post you open still shows them) */
+html:not([data-sd-off~="rdMedia"]):not([data-sd-rd-page="post"]) :is(
+  shreddit-post [slot="post-media-container"],
+  shreddit-post [slot="thumbnail"],
+  shreddit-post shreddit-player,
+  shreddit-post shreddit-player-2,
+  shreddit-post gallery-carousel,
+  shreddit-post shreddit-aspect-ratio
+) {
+  display: none !important;
+}
+
+/* NSFW and spoiler posts */
+html:not([data-sd-off~="rdNSFW"]) :is(
+  shreddit-post[nsfw],
+  shreddit-post[is-nsfw],
+  shreddit-post[over-18]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="rdSpoilers"]) shreddit-post:is([spoiler], [is-spoiler]) {
+  display: none !important;
+}
+
+/* Community and user pictures beside posts and comments */
+html:not([data-sd-off~="rdAvatars"]) :is(
+  shreddit-post [slot="credit-bar"] :is(faceplate-img, img, shreddit-subreddit-icon),
+  shreddit-comment [slot="commentAvatar"],
+  shreddit-comment faceplate-tracker[noun="comment_author_avatar"],
+  shreddit-post-overflow-menu ~ faceplate-img
+) {
+  display: none !important;
+}
+
+/* Post and user flair */
+html:not([data-sd-off~="rdFlair"]) :is(
+  shreddit-post-flair,
+  shreddit-post [slot="post-flair"],
+  author-flair-event-handler,
+  [slot="authorFlair"],
+  [slot="author-flair"]
+) {
+  display: none !important;
+}
+
+/* Join buttons on posts and communities */
+html:not([data-sd-off~="rdJoin"]) :is(
+  shreddit-join-button,
+  [data-testid="join-button"]
+) {
+  display: none !important;
+}

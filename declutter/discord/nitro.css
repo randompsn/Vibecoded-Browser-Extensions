@@ -1,0 +1,38 @@
+/* Declutter - discord/nitro.css
+ * No Nitro, Shop or Quests entries.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 2. Remove Nitro, Shop and Quests                                    */
+/*    Matched by data-list-item-id suffix and by link target, so it    */
+/*    works in any UI language. Hidden rather than removed from the    */
+/*    DOM: deleting nodes that React owns can crash the app.           */
+/* ------------------------------------------------------------------ */
+
+/* The links themselves */
+:is(
+  a[data-list-item-id$="___nitro"],
+  a[data-list-item-id$="___shop"],
+  a[data-list-item-id$="___quests"],
+  a[href="/store"],
+  a[href="/shop"],
+  a[href="/quest-home"],
+  a[href="/quests"]
+) {
+  display: none !important;
+}
+
+/* Their list rows / wrappers, so no empty gap is left behind */
+:is(li, div[style*="--custom-shine-dimensions"]):has(
+  :is(
+    a[data-list-item-id$="___nitro"],
+    a[data-list-item-id$="___shop"],
+    a[data-list-item-id$="___quests"],
+    a[href="/store"],
+    a[href="/shop"],
+    a[href="/quest-home"],
+    a[href="/quests"]
+  )
+) {
+  display: none !important;
+}

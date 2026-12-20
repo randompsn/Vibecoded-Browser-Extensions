@@ -1,0 +1,64 @@
+/* Declutter - weee/layout.css
+ * No sidebar, category bars, links under the search bar, hot searches, sub-category tiles, landing headers or footer.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 2. Layout                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Left sidebar, and the space reserved for it */
+aside:has([data-testid^="wid-sidebar-"]) {
+  display: none !important;
+}
+#main-content {
+  margin-left: 0 !important;
+}
+#layout-sidebar-category-header {
+  padding-left: 0 !important; /* added by Weee while an item overlay is open */
+}
+
+/* Top category bar under the search bar (火锅季 / EBT / 水果 ...), shown on
+   landing pages such as /mkpl/bakery/landing in place of the sidebar */
+header ~ div:has([data-testid^="wid-top-sidebar-category"]) {
+  display: none !important;
+}
+
+/* Links under the search bar: 全球购 / 新品上架 / 人气热卖 / 特价精选 / 邀请好友 */
+div:has(> [data-testid^="wid-direct-link-"]) {
+  display: none !important;
+}
+
+/* 热门搜索 in the search dropdown, and the divider above it */
+div:has(> div > [data-testid^="wid-main-search-hot-item"]),
+div[role="none"]:has(+ div > div > [data-testid^="wid-main-search-hot-item"]) {
+  display: none !important;
+}
+
+/* Sub-category tiles under the search bar on category pages
+   (also visible behind an item opened from a category page) */
+div:has(> div > div > [data-testid^="wid-aisle-grid-swiper"]) {
+  display: none !important;
+}
+div:has(> div > div > div > [data-testid^="wid-aisle-grid-swiper"]) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* Sub-category cards at the bottom of category pages, above the footer:
+   a heading followed by a grid of category links, with no products in it */
+div:has(> h2 + div > div > a[href*="/category/"]):not(:has([data-testid="wid-product-card-container"])) {
+  display: none !important;
+}
+
+/* Landing-page headers: the big title ("本地新鲜烘焙坊") and the lines of
+   selling points under it */
+[data-testid="mod-cm-title-rich"],
+[data-testid="mod-cm-text-array"] {
+  display: none !important;
+}
+
+/* Footer */
+[data-testid="wid-footer"] {
+  display: none !important;
+}

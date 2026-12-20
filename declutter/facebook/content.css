@@ -1,0 +1,114 @@
+/* Declutter - facebook/content.css
+ * Facebook's class names are scrambled, so the hooks are roles, aria-labels,
+ * link targets and data-pagelet; facebook/content.js tags what can only be
+ * told apart by its text. Every rule follows its popup switch live.
+ */
+
+/* Home feed (the posts on facebook.com itself) */
+html:not([data-sd-off~="fbFeed"])[data-sd-fb-page="home"] :is([role="main"] [role="feed"], [role="main"] [data-pagelet^="FeedUnit"], [data-sd-fb-feedhead]) {
+  display: none !important;
+}
+
+/* Stories tray */
+html:not([data-sd-off~="fbStories"]) :is([aria-label="Stories"], [aria-label="stories tray" i], [data-pagelet="Stories"], [data-sd-fb-stories]) {
+  display: none !important;
+}
+
+/* Reels and short videos: the Reels row in the feed and the Reels / Video links */
+html:not([data-sd-off~="fbReels"]) :is(
+  [data-sd-fb-reels],
+  [role="navigation"] a[href*="/reel/"],
+  [role="navigation"] a[href$="/watch/"],
+  [role="navigation"] a[href*="/watch/?"],
+  [role="banner"] a[href$="/watch/"],
+  [role="banner"] a[href*="/reel"]
+) {
+  display: none !important;
+}
+
+/* Sponsored posts and the ads in the right column */
+html:not([data-sd-off~="fbAds"]) :is([data-sd-fb-ad], [data-pagelet="RightRail"] [data-sd-fb-railad]) {
+  display: none !important;
+}
+
+/* People you may know */
+html:not([data-sd-off~="fbPYMK"]) [data-sd-fb-pymk] {
+  display: none !important;
+}
+
+/* Suggested groups, "Suggested for you" posts and pages */
+html:not([data-sd-off~="fbSuggested"]) [data-sd-fb-suggested] {
+  display: none !important;
+}
+
+/* Reaction, comment and share counts */
+html:not([data-sd-off~="fbCounts"]) [data-sd-fb-count] {
+  visibility: hidden !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="fbGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  [role="button"]:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  h1, h2, h3, h4,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+
+
+/* ---------------- Added in 2.8.0 ---------------- */
+
+/* Comments under posts (the post and its buttons stay) */
+html:not([data-sd-off~="fbComments"]) :is(
+  [role="article"][aria-label^="Comment by"],
+  [role="article"][aria-label^="Reply by"],
+  [data-sd-fb-comments]
+) {
+  display: none !important;
+}
+
+/* The right column: sponsored, birthdays, contacts, group chats */
+html:not([data-sd-off~="fbRightRail"]) :is(
+  [role="complementary"],
+  [data-pagelet="RightRail"]
+) {
+  display: none !important;
+}
+
+/* The left column on Home: shortcuts and the Explore list */
+html:not([data-sd-off~="fbLeftRail"])[data-sd-fb-page="home"] :is(
+  [role="navigation"][aria-label="Shortcuts"],
+  [data-pagelet="LeftRail"]
+) {
+  display: none !important;
+}
+
+/* Header tabs: Video, Marketplace, Groups, Gaming (Home stays) */
+html:not([data-sd-off~="fbTabs"]) [role="banner"] :is(
+  li:has(> span > div > a[href*="/watch"]),
+  li:has(> span > div > a[href*="/marketplace"]),
+  li:has(> span > div > a[href*="/groups"]),
+  li:has(> span > div > a[href*="/gaming"]),
+  a[href*="/watch/"][role="link"][aria-label],
+  a[href*="/marketplace/"][role="link"][aria-label],
+  a[href*="/groups/"][role="link"][aria-label],
+  a[href*="/gaming/"][role="link"][aria-label]
+) {
+  display: none !important;
+}
+
+/* "What's on your mind?" box at the top of Home */
+html:not([data-sd-off~="fbComposer"])[data-sd-fb-page="home"] [data-sd-fb-composer] {
+  display: none !important;
+}
+
+/* Memories, birthdays and other reminders in the feed */
+html:not([data-sd-off~="fbMemories"]) [data-sd-fb-memories] {
+  display: none !important;
+}

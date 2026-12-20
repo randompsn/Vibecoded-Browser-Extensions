@@ -1,0 +1,13 @@
+/* Declutter - temu/smallcards.css
+ * Smaller item cards.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 9. Item cards: smaller (content.js tags the cards in a list)        */
+/* ------------------------------------------------------------------ */
+
+[data-td-card] {
+  width: var(--td-card-width) !important;
+  max-width: var(--td-card-width) !important;
+  flex: 0 0 auto !important;
+}

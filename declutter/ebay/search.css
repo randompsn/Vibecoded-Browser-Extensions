@@ -1,0 +1,18 @@
+/* Declutter - ebay/search.css
+ * No related searches, no filter chips or format tabs (the Filter column
+ * on the left and Sort stay), no "Picked for you" / "Deals you'll love"
+ * strips, no FAQ or feedback boxes, no "Find more like this" tips.
+ */
+.srp-related-searches,
+.srp-multi-aspect-guidance,
+.srp-river-answer--NAVIGATION_ANSWER_COLLAPSIBLE_CAROUSEL,
+.srp-river-answer--ITEMS_CAROUSEL_WITH_COLOR,
+.srp-river-answer--FAQ_KW_SRP_MODULE,
+.srp-river-answer--RIGHT_ALIGNED_MESSAGE,
+.srp-controls--responsive,
+.srp-save-search,
+.s-card__searchsimilar,
+.s-card .s-tourtip,
+.s-card .media-carousel__dots-container {
+  display: none !important;
+}

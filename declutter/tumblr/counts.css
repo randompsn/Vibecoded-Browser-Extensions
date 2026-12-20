@@ -1,0 +1,5 @@
+/* Declutter - tumblr/counts.css (2.24.0): Home's unread count and the
+ * "new posts" button (marked by tumblr/counts.js), while tumblrNewPosts is on. */
+html:not([data-sd-off~="tumblrNewPosts"]) :is([data-td-count], [data-td-newposts]) {
+  display: none !important;
+}

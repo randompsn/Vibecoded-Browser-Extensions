@@ -1,0 +1,96 @@
+/* Declutter - common/linkedin.css: the switches linkedin shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="liBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="liNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="liNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="liBlur"]) :is(
+  .feed-shared-update-v2 .update-components-image img,
+  .feed-shared-update-v2 video,
+  .update-components-article__image-link img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="liBlur"]) :is(
+  .feed-shared-update-v2 .update-components-image img:hover,
+  .feed-shared-update-v2 video:hover,
+  .update-components-article__image-link img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="liDates"]) :is(
+  .update-components-actor__sub-description,
+  .comments-comment-meta__data time
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liCommentNames"]) :is(
+  .comments-comment-meta__description-title,
+  .comments-post-meta__name
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liCommentAvatars"]) :is(
+  .comments-comment-meta__image,
+  .comments-post-meta__profile-image,
+  .comments-comment-item img.EntityPhoto-circle-2
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liReplies"]) :is(
+  .comments-replies-list,
+  .comments-comment-item__replies-list
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liTopBar"]) :is(
+  #global-nav,
+  header.global-nav
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="liLogo"]) :is(
+  .global-nav__branding
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="liLogoLink"]) :is(
+  .global-nav__branding a,
+  a.global-nav__branding
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="liSearchBox"]) :is(
+  #global-nav-search,
+  .global-nav__search
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="liAnimations"]) *,
+html:not([data-sd-off~="liAnimations"]) *::before,
+html:not([data-sd-off~="liAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Declutter · Lofter 屏蔽列表</title>
+<style>
+  :root { color-scheme: dark; --bg: #18181a; --fg: #e8e8ea; --muted: #9a9aa0; --line: #313136; --field: #26262a; }
+  body { margin: 0 auto; max-width: 560px; padding: 32px 20px; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  h2 { margin: 28px 0 6px; font-size: 15px; }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); }
+  button, label.file { display: inline-block; padding: 7px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; cursor: pointer; }
+  button:hover, label.file:hover { border-color: var(--muted); }
+  input[type="file"] { display: none; }
+  .choice { display: block; margin: 6px 0; }
+  #status { margin-top: 14px; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Lofter 屏蔽列表</h1>
+  <p class="muted" id="now"></p>
+
+  <h2>导出</h2>
+  <p>把「我的标签」「用户」、预设开关和改过的预设标签存成一个文件，可以留作备份，或拿到另一个浏览器里导入。</p>
+  <button id="export" type="button">导出为文件</button>
+
+  <h2>导入</h2>
+  <label class="choice"><input type="radio" name="mode" value="merge" checked> 合并：加到现有列表里（不会删掉任何东西）</label>
+  <label class="choice"><input type="radio" name="mode" value="replace"> 替换：用文件里的列表取代现有列表</label>
+  <p><label class="file">选择文件…<input id="file" type="file" accept=".json,.txt,application/json,text/plain"></label></p>
+  <p class="muted">可以导入这里导出的文件，也可以导入普通文本文件（每行一个标签）。</p>
+
+  <p id="status"></p>
+  <script src="lists.js"></script>
+  <p class="sd-credit" style="margin:32px 0 8px;font:12px/1.5 system-ui,sans-serif;color:#8b8d94">Vibecoded by <a style="color:inherit" href="https://randompsn.github.io/" target="_blank" rel="noopener">Randompsn</a> · <a style="color:inherit" href="https://github.com/randompsn/Vibecoded-Browser-Extensions" target="_blank" rel="noopener">GitHub repository ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Declutter - common/ao3.css: the switches AO3 shares with the other sites. */
+
+html:not([data-sd-off~="ao3BlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}

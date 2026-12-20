@@ -1,0 +1,13 @@
+/* Declutter - tumblr/sidebar.css
+ * Left sidebar: no Explore, Communities or TumblrMart.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Left sidebar: no Explore, Communities or TumblrMart                 */
+/* ------------------------------------------------------------------ */
+
+nav li:has(> a[href^="/explore"]),
+nav li:has(> a[href^="/communities"]),
+nav :is(li, span):has(button[aria-label="TumblrMart"]) {
+  display: none !important;
+}

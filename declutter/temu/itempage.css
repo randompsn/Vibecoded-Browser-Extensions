@@ -1,0 +1,25 @@
+/* Declutter - temu/itempage.css
+ * Item pages: only the essentials.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 11. Item pages                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Breadcrumb, reviews, store card, "Explore your interests" */
+[role="main"] > div:has(> nav[aria-label="Breadcrumb" i]),
+#leftContent > div:not(:first-of-type):not(:has(#rightContent)):not(#goodsDetail),
+#goodsRecommend {
+  display: none !important;
+}
+
+/* Next to the price: original price, "ALMOST SOLD OUT", "Pay $x today" */
+#goods_price > :not(:first-child) {
+  display: none !important;
+}
+
+/* Pictures below "Product details": smaller (content.js marks their block) */
+[data-td-descimgs] {
+  width: var(--td-desc-width) !important;
+  max-width: var(--td-desc-width) !important;
+}

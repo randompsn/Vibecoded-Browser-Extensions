@@ -1,0 +1,34 @@
+/* Declutter - ebay/header.css
+ * Nothing left of search (logo, "Shop by category"), no category bar, no
+ * Deals / Brand Outlet links, no hover menus except My eBay, and My eBay
+ * keeps only Summary, Recently Viewed and Purchase History.
+ */
+.gh-header__logo-cats-wrap,
+.vl-flyout-nav,
+#vl-flyout-nav {
+  display: none !important;
+}
+.gh-header__main .gh-search,
+.gh-header__main form#gh-f {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+}
+
+/* Top links: keep "Hi …" and Help & Contact */
+.gh-nav__left-wrap > .gh-nav-link:not(:has(a[href*="/help"])) {
+  display: none !important;
+}
+
+/* Hover menus: only My eBay (and the signed-in name menu) open */
+.gh-nav__right-wrap .gh-flyout:not(.gh-my-ebay) .gh-flyout__dialog,
+.gh-nav__right-wrap .gh-flyout:not(.gh-my-ebay) .gh-flyout__box,
+.gh-nav__right-wrap .gh-flyout:not(.gh-my-ebay) .gh-flyout__target-a11y-btn,
+.gh-nav__right-wrap .gh-flyout:not(.gh-my-ebay) .gh-flyout__target svg[class*="chevron"],
+.gh-nav__right-wrap .gh-sell-link .gh-flyout__target-a11y-btn {
+  display: none !important;
+}
+
+/* My eBay menu */
+.gh-my-ebay__list-item:not(:has(a[href*="/mye/myebay/summary"], a[href*="/mye/myebay/rvi"], a[href*="/mye/myebay/purchase"])) {
+  display: none !important;
+}

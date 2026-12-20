@@ -1,0 +1,22 @@
+/* Declutter - temu/promos.css
+ * Grayscale campaign links and the home banner.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Grayscale promotions                                             */
+/*    Campaign links are matched by where they point; promo badges,    */
+/*    sale prices and promo pop-ups are tagged [data-td-gray] by       */
+/*    content.js. Menu and footer links are left alone.                */
+/* ------------------------------------------------------------------ */
+
+:is(
+  a[href*="/ul/kuiper/"],
+  a[href*="/channel/"],
+  a[href*="/attendance/"],
+  a[href*="lightning-deals"],
+  a[href*="clearance"],
+  a[href*="/coupon"]
+):not(:is(nav, footer) a),
+#js-home-banner {
+  filter: grayscale(1) !important;
+}

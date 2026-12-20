@@ -1,0 +1,64 @@
+/* Declutter - lyft/content.css: Lyft. shop/engine.js tags (data-sd-shop-*); each rule follows its popup switch. */
+
+/* Hide offers and promo banners ("% off your next ride", …) */
+html:not([data-sd-off~="lyftPromos"]) :is(
+  [data-sd-shop-promo]
+) {
+  display: none !important;
+}
+
+/* Hide membership upsells (Uber One, DashPass, Lyft Pink, …) */
+html:not([data-sd-off~="lyftUpsell"]) :is(
+  [data-sd-shop-upsell]
+) {
+  display: none !important;
+}
+
+/* Hide suggestions (rentals, bikes and scooters, "Explore", …) */
+html:not([data-sd-off~="lyftRecs"]) :is(
+  [data-sd-shop-rec]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="lyftLogoLink"]) :is(
+  header a[href="/"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="lyftGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="lyftAnimations"]) *,
+html:not([data-sd-off~="lyftAnimations"]) *::before,
+html:not([data-sd-off~="lyftAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rounded prices: the "≈" tag; point at it for the real price */
+html:not([data-sd-off~="lyftPrices"]) [data-sd-shop-orig]::after {
+  content: "≈";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: help;
+}
+html:not([data-sd-off~="lyftPrices"]) [data-sd-shop-orig]:hover::after {
+  content: "≈ " attr(data-sd-shop-orig);
+}

@@ -1,0 +1,44 @@
+/* Declutter - amazon/sponsored.css
+ * No sponsored products, ads or Rufus assistant.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 2. Sponsored and ads                                                */
+/* ------------------------------------------------------------------ */
+
+/* Search: sponsored results, brand banners and video ads */
+.s-result-item.AdHolder,
+[data-component-type="sp-sponsored-result"],
+[data-component-type="s-search-result"]:has(.puis-sponsored-label-text, .s-sponsored-label-text, [aria-label="View Sponsored information or leave ad feedback"]),
+.s-main-slot > [data-component-type="s-impression-logger"],
+.s-main-slot > .s-widget:has([data-component-type="sp-sponsored-result"], .sbv-video, [cel_widget_id*="MAIN-VIDEO"], [cel_widget_id*="loom-desktop"]),
+[cel_widget_id*="sponsored" i],
+[cel_widget_id^="sp_"],
+[id^="sp_detail"],
+[id^="sponsoredProducts"],
+[id^="ad-display"],
+[id^="dp-ads"],
+[id^="amsDetail"],
+#ad-feedback-text,
+.ad-feedback-text,
+.ad-feedback-container {
+  display: none !important;
+}
+
+/* The Rufus shopping assistant */
+#nav-rufus-disco,
+[id*="rufus" i],
+[class*="rufus" i]:not(html, body) {
+  display: none !important;
+}
+/* Amazon still makes room for the docked Rufus panel (a 420px blank strip on
+   the left of every page) after it is hidden */
+html:root body[class*="rufus-docked"][class*="rufus"][class][class] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+html:root body[class*="rufus-docked"] #nav-cover {
+  left: 0 !important;
+}

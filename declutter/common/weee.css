@@ -1,0 +1,25 @@
+/* Declutter - common/weee.css: the switches weee shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="weeeBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="weeeNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="weeeNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="weeeNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="weeeLowercase"]) :is(
+  [data-testid="wid-product-card-title"]
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="weeeGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}

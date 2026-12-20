@@ -1,0 +1,38 @@
+/* Declutter - amazon/badges.css
+ * No Amazon's Choice / Best Seller / 'bought in past month' badges; deals and coupons grayscale.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 4. Badges                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Amazon's Choice, Best Seller, #1 New Release, "bought in past month" */
+#acBadge_feature_div,
+#zeitgeistBadge_feature_div,
+#socialProofingAsinFaceout_feature_div,
+#averageCustomerReviews_feature_div .a-badge,
+[data-component-type="s-search-result"] .a-badge,
+[data-component-type="s-search-result"] [class*="rio-badge"],
+[data-component-type="s-search-result"] .puis-status-badge-container:not(:has([class*="rio-badge-style-PRIME"])),
+[data-component-type="s-search-result"] .s-label-popover-default,
+[data-component-type="s-search-result"] [data-component-type="s-status-badge-component"],
+[data-sd-amz-social] {
+  display: none !important;
+}
+
+/* Deals, coupons, Prime Savings, "Save x%": grayscale */
+#dealBadge_feature_div,
+#promoPriceBlockMessage_feature_div,
+#couponFeature,
+#vpcButton,
+[id^="promotionsFeature"],
+.couponBadge,
+.a-color-price,
+.priceToPay,
+[data-component-type="s-search-result"] [data-cy="price-recipe"],
+[data-component-type="s-search-result"] [data-cy="secondary-offer-recipe"],
+.s-coupon-unclipped,
+.s-coupon-highlight-color,
+[data-sd-amz-gray] {
+  filter: grayscale(1) !important;
+}

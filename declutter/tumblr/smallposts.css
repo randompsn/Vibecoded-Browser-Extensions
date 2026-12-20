@@ -1,0 +1,11 @@
+/* Declutter - tumblr/smallposts.css
+ * Smaller posts.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Posts: smaller                                                      */
+/* ------------------------------------------------------------------ */
+
+[data-timeline-id] {
+  zoom: var(--td-post-scale);
+}

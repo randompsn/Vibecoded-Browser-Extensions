@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Declutter — back up and restore</title>
+<style>
+  :root { color-scheme: dark; --bg: #18181a; --fg: #e8e8ea; --muted: #9a9aa0; --line: #313136; --field: #26262a; --bad: #ff8a80; }
+  body { margin: 0 auto; max-width: 560px; padding: 32px 20px; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 26px 0 6px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  button, label.file { display: inline-block; padding: 7px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; cursor: pointer; }
+  button:hover, label.file:hover { border-color: var(--muted); }
+  button.bad { color: var(--bad); }
+  #msg { min-height: 1.5em; margin-top: 14px; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+  <h1>Back up and restore</h1>
+  <p class="muted">Everything Declutter keeps: which sites and switches are off, your Lofter tag and user lists, your Pause sites, limits and usage history, and your new tab dashboard's apps and layout.</p>
+
+  <h2>Export</h2>
+  <p><button id="export" type="button">Save a backup file…</button></p>
+
+  <h2>Import</h2>
+  <p class="muted">Replaces your current settings with the ones in the file.</p>
+  <p><label class="file">Choose a backup file…<input id="file" type="file" accept="application/json,.json"></label></p>
+
+  <h2>Reset</h2>
+  <p class="muted">Turns every site and switch back on. Your Lofter lists and dashboard apps stay.</p>
+  <p><button id="reset" class="bad" type="button">Reset switches</button></p>
+
+  <p id="msg" role="status"></p>
+  <script src="backup.js"></script>
+  <p class="sd-credit" style="margin:32px 0 8px;font:12px/1.5 system-ui,sans-serif;color:#8b8d94">Vibecoded by <a style="color:inherit" href="https://randompsn.github.io/" target="_blank" rel="noopener">Randompsn</a> · <a style="color:inherit" href="https://github.com/randompsn/Vibecoded-Browser-Extensions" target="_blank" rel="noopener">GitHub repository ↗</a></p>
+</body>
+</html>

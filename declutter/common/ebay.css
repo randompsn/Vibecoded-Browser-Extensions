@@ -1,0 +1,30 @@
+/* Declutter - common/ebay.css: the switches ebay shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="ebayBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ebayLowercase"]) :is(
+  .s-card__title,
+  .s-item__title,
+  h1.x-item-title__mainTitle
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="ebayLogo"]) :is(
+  #gh-logo,
+  #gh-la
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="ebayLogoLink"]) :is(
+  #gh-logo,
+  #gh-la,
+  a#gh-la
+) {
+  pointer-events: none !important;
+}

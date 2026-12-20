@@ -1,0 +1,117 @@
+/* Declutter - ubereats/content.css: Uber Eats. shop/engine.js tags (data-sd-shop-*); each rule follows its popup switch. */
+
+/* Hide sponsored stores, items and ads */
+html:not([data-sd-off~="ueSponsored"]) :is(
+  [data-sd-shop-ad]
+) {
+  display: none !important;
+}
+
+/* Hide offers and deals ("% off", "Buy 1, get 1", promo banners) */
+html:not([data-sd-off~="uePromos"]) :is(
+  [data-sd-shop-promo]
+) {
+  display: none !important;
+}
+
+/* Hide membership upsells (Uber One, DashPass, Lyft Pink, …) */
+html:not([data-sd-off~="ueUpsell"]) :is(
+  [data-sd-shop-upsell]
+) {
+  display: none !important;
+}
+
+/* Hide recommendations ("Featured", "Popular near you", "Complete your meal", …) */
+html:not([data-sd-off~="ueRecs"]) :is(
+  [data-sd-shop-rec]
+) {
+  display: none !important;
+}
+
+/* Hide "#1 most liked", "Popular" and similar labels */
+html:not([data-sd-off~="ueBadges"]) :is(
+  [data-sd-shop-badge],
+  [data-testid="item-thumbnail-label"]
+) {
+  display: none !important;
+}
+
+/* Hide ratings and review counts */
+html:not([data-sd-off~="ueRatings"]) :is(
+  [data-sd-shop-rating]
+) {
+  display: none !important;
+}
+
+/* Hide "was" prices and "% off" */
+html:not([data-sd-off~="ueListPrices"]) :is(
+  [data-sd-shop-was]
+) {
+  display: none !important;
+}
+
+/* Hide the footer and "Popular cities / chains" link lists */
+html:not([data-sd-off~="ueFooter"]) :is(
+  footer,
+  [data-testid*="seo-shared-link-block"],
+  [data-testid="store-desktop-loaded-coi-faq"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ueBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="ueNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ueNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; }
+html[data-sd-off~="ueNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="ueLogoLink"]) :is(
+  header a[href="/"],
+  a[data-testid="header-v2-logo"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="ueGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="ueAnimations"]) *,
+html:not([data-sd-off~="ueAnimations"]) *::before,
+html:not([data-sd-off~="ueAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rounded prices: the "≈" tag; point at it for the real price */
+html:not([data-sd-off~="uePrices"]) [data-sd-shop-orig]::after {
+  content: "≈";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: help;
+}
+html:not([data-sd-off~="uePrices"]) [data-sd-shop-orig]:hover::after {
+  content: "≈ " attr(data-sd-shop-orig);
+}

@@ -1,0 +1,28 @@
+/* Declutter - common/gmail.css: the switches gmail shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="gmBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="gmDates"]) :is(
+  tr.zA td.xW,
+  tr.zA .xW span
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="gmGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="gmAnimations"]) *,
+html:not([data-sd-off~="gmAnimations"]) *::before,
+html:not([data-sd-off~="gmAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

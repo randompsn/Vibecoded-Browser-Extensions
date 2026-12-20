@@ -1,0 +1,55 @@
+/* Declutter - weee/promos.css
+ * Promotions: grayscale, promo images downsized.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Promotions                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Grayscale: banner modules, promo links (by where they point), the ad
+   pop-up, deal labels on cards, and anything content.js tags. */
+[data-testid="mod-main-banner"],
+[data-testid="mod-notice-banner"],
+[data-testid="mod-cm_banner"],
+[data-testid="mod-cm_featured_header"],
+[role="dialog"]:has(#ads-popup),
+:is(
+  a[href*="/cms/page/activity/"],
+  a[href*="/promotion/"],
+  a[href*="click.weee.com/api/ssp"],
+  a[href*="utm_source=In_App_Events"],
+  a[href*="utm_source=In_App_Ads"],
+  a[href*="Banner"][href*="utm_medium="],
+  a[href*="/category/sale"]
+):not(:is(nav, footer, [data-testid^="wid-footer"]) a),
+[data-testid*="tag-list-item-kill_deal"],
+[data-testid*="tag-list-item-free_shipping"],
+[data-testid*="tag-list-item-promo"],
+[data-testid*="tag-list-item-gift_mapping"],
+[data-testid*="tag-list-item-snap"],
+[data-testid*="tag-list-item-rewards"],
+[data-testid="wid-filters-container"] :is(img[alt*="Global" i], img[alt*="SNAP" i], img[src*="/global."], img[src*="/snap_"]),
+[data-testid="wid-lightning-deals-title"],
+[data-testid="wid-lightning-deals-count-down"],
+[data-testid="wid-product-lighting-progress-bar"],
+[data-testid="wid-pdp-price-tags-container"] {
+  filter: grayscale(1) !important;
+}
+
+/* Downsize promo images. The home banner tiles have a fixed size, so they
+   are zoomed; the notice banner and the banner and section-header images on
+   event/category pages fill their row, so the row is narrowed instead. */
+[data-testid="mod-main-banner"] {
+  zoom: var(--wd-promo-scale);
+}
+[data-testid="mod-notice-banner"],
+[data-testid="mod-cm_banner"],
+[data-testid="mod-cm_featured_header"] {
+  max-width: calc(100% * var(--wd-promo-scale)) !important;
+}
+
+/* The ad pop-up */
+#ads-popup {
+  transform: scale(var(--wd-promo-scale)) !important;
+  transform-origin: center center !important;
+}

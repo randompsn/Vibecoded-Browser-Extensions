@@ -1,0 +1,32 @@
+/* Declutter - amazon/recs.css
+ * No recommendation sections on product pages.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 6. Product pages: recommendations                                   */
+/* ------------------------------------------------------------------ */
+
+/* Frequently bought together, Products related to this item, Compare with
+   similar items, customers also viewed / bought, videos, "inspired by your
+   browsing", and the ad slots */
+[cel_widget_id^="desktop-dp-sims"],
+[cel_widget_id*="sims-fbt"],
+[cel_widget_id^="sims-"],
+[cel_widget_id*="desktop-dp-sims"],
+#sims-fbt,
+#sims-consolidated-1_feature_div,
+#sims-consolidated-2_feature_div,
+#sims-simpleBundleV2_feature_div,
+#similarities_feature_div,
+#HLCXComparisonWidget_feature_div,
+#va-related-videos-widget_feature_div,
+#vse-related-videos,
+#dpx-nice-widget-container,
+#discovery-and-inspiration_feature_div,
+#rvs-dp-btf,
+#percolate-ui-ilm_div,
+#ask-btf_feature_div,
+#bundleV2_feature_div,
+[data-sd-amz-rec] {
+  display: none !important;
+}

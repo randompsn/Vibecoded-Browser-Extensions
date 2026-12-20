@@ -1,0 +1,54 @@
+/* Declutter - lofter/dark.css
+ * Dark mode and grayscale interface (pictures keep their colours).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Dark mode and grayscale                                          */
+/*    Dark mode turns the page's light colours dark by inverting it,   */
+/*    then inverts pictures and videos back so they look as they are.  */
+/*    Blogs whose theme is already dark are left alone (content.js).   */
+/*    Grayscale applies to every part of the page that holds no        */
+/*    picture, so text, buttons and icons lose their colour while      */
+/*    pictures keep theirs.                                            */
+/* ------------------------------------------------------------------ */
+
+html[data-ld-dark] {
+  filter: invert(1) hue-rotate(180deg) !important;
+  background-color: #fff !important;
+}
+html[data-ld-dark] :is(img, video, canvas, iframe, embed, object, picture, [data-ld-media]):not(:is(picture, [data-ld-media]) *) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* The top bar is left out: a filter would pin it to the page instead of the
+   window and push its search suggestions underneath the posts. It is grey
+   already, and its icons are greyed below. */
+html[data-ld-gray] body > :not(img, video, canvas, iframe, embed, object, picture, [data-ld-media], #ld-more, #lofter-top-bar):not(:has(img, video, canvas, iframe, embed, object, picture, [data-ld-media])),
+html[data-ld-gray] :has(img, video, canvas, iframe, embed, object, picture, [data-ld-media]) > :not(img, video, canvas, iframe, embed, object, picture, [data-ld-media], #lofter-top-bar):not(:has(img, video, canvas, iframe, embed, object, picture, [data-ld-media])):not(#lofter-top-bar *) {
+  filter: grayscale(1);
+}
+
+/* Top bar: everything to the left of the search box (logo, 首页, 发现, APP)
+   is tagged [data-ld-hide] by content.js. In dark mode the bar stays dark:
+   it was dark to begin with, so it is given a light background for the
+   inversion to turn dark, and its icons a darker grey to turn light. */
+html[data-ld-dark] #lofter-top-bar,
+html[data-ld-dark] #lofter-top-bar > div,
+html[data-ld-dark] #lofter-top-bar > div > div,
+html[data-ld-dark] #lofter-top-bar > div > div > div {
+  background-color: #fff !important;
+}
+html[data-ld-dark] #lofter-top-bar :is(svg, path, g) {
+  color: #444 !important;
+}
+html[data-ld-dark] #lofter-top-bar path:not([fill="none"]) {
+  fill: #444 !important;
+}
+#lofter-top-bar svg {
+  filter: grayscale(1);
+}
+
+/* Dark mode: the page background below the end of the body is dark too */
+html[data-ld-www][data-ld-dark] {
+  background-color: #ededef !important;
+}

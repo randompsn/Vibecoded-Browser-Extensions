@@ -1,0 +1,64 @@
+/* Declutter - common/pinterest.css: the switches pinterest shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="pinBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="pinNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="pinNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="pinNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="pinBlur"]) :is(
+  [data-test-id="pin"] img,
+  [data-test-id="pin"] video,
+  [data-test-id="closeup-image"] img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="pinBlur"]) :is(
+  [data-test-id="pin"] img:hover,
+  [data-test-id="pin"] video:hover,
+  [data-test-id="closeup-image"] img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="pinTopBar"]) :is(
+  [data-test-id="header"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="pinLogo"]) :is(
+  [data-test-id="header"] a[href="/"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="pinLogoLink"]) :is(
+  [data-test-id="header"] a[href="/"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="pinSearchBox"]) :is(
+  [data-test-id="search-box-container"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="pinAnimations"]) *,
+html:not([data-sd-off~="pinAnimations"]) *::before,
+html:not([data-sd-off~="pinAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

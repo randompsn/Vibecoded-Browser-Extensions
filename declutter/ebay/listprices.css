@@ -1,0 +1,8 @@
+/* Declutter - ebay/listprices.css: no struck-through "was" prices or "% off". */
+li.s-card .strikethrough,
+[data-sd-eb-was],
+.x-price-section .x-additional-info,
+.x-price-section [class*="strikethrough"],
+.x-price-section [class*="discount"] {
+  display: none !important;
+}

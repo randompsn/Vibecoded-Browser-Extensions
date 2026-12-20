@@ -1,0 +1,36 @@
+/* Declutter - netflix/content.css (switches follow the popup live) */
+
+/* The big trailer at the top of Home, Shows and Movies */
+html:not([data-sd-off~="nfBillboard"]) :is(.billboard-row, .billboard, .billboard-motion, [data-uia="billboard"], .hero-image-wrapper) {
+  display: none !important;
+}
+
+/* Previews that play when you hover a title */
+html:not([data-sd-off~="nfPreviews"]) :is(.previewModal--player-titleTreatmentWrapper video, .previewModal--player_container video, .mini-modal video, .bob-card video, [data-uia="preview-modal-container"] video) {
+  display: none !important;
+}
+
+/* Top 10, Trending Now, Popular and Mobile Games rows */
+html:not([data-sd-off~="nfRows"]) :is(
+  .lolomoRow[data-list-context="mostWatched"],
+  .lolomoRow[data-list-context="trendingNow"],
+  .lolomoRow[data-list-context="popularTitles"],
+  .lolomoRow[data-list-context="newRelease"],
+  .lolomoRow[data-list-context="mobileGames"],
+  .lolomoRow[data-list-context="games"],
+  .mobile-games-row,
+  [data-sd-nf-row]
+) {
+  display: none !important;
+}
+
+/* "Up next" and recommendations when a video ends */
+html:not([data-sd-off~="nfPostplay"]) :is(
+  [data-uia="post-play-container"],
+  [data-uia="postplay-container"],
+  .watch-video--seamless-ending,
+  [data-uia="next-episode-seamless-button"],
+  [data-uia="watch-credits-seamless-button"] ~ *
+) {
+  display: none !important;
+}

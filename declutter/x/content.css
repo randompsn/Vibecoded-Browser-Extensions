@@ -1,0 +1,274 @@
+/* Declutter - x/content.css
+ *
+ * Hooks are X's data-testid attributes, aria-labels and link targets, which
+ * stay put; x/content.js tags what can only be told apart by its text
+ * (reposts, ads, "Who to follow" blocks) with data-sd-* attributes.
+ * A rule written html:not([data-sd-off~="xSomething"]) belongs to a switch in
+ * the toolbar popup. Delete a block to switch that change off for good.
+ */
+
+/* ---------------- Left navigation ---------------- */
+
+/* Always: Explore, Grok, Premium, Communities, Jobs, Business / Verified
+   Orgs, Money, Creator Studio, Follow (connect people), Lists, Articles, Spaces */
+header[role="banner"] nav :is(
+  a[data-testid="AppTabBar_Explore_Link"],
+  a[data-testid="AppTabBar_Follow_Link"],
+  a[data-testid="premium-signup-tab"],
+  a[data-testid="premium-hub-tab"],
+  a[data-testid="premium-business-signup-tab"],
+  a[href="/i/grok"],
+  a[href="/i/money"],
+  a[href^="/i/jf/creators"],
+  a[href^="/i/verified-orgs"],
+  a[href^="/i/premium"],
+  a[href$="/communities"],
+  a[href="/jobs"],
+  a[href^="/i/jobs"],
+  a[href$="/lists"],
+  a[href^="/i/spaces"],
+  a[href$="/articles"],
+  a[href^="/i/monetization"],
+  a[aria-label="Grok"],
+  a[aria-label="Premium"],
+  a[aria-label="Jobs"],
+  a[aria-label="Business"]
+) {
+  display: none !important;
+}
+
+/* Switch: Home */
+html:not([data-sd-off~="xNavHome"]) header[role="banner"] nav a[data-testid="AppTabBar_Home_Link"] {
+  display: none !important;
+}
+/* Switch: Chat, Calls and the chat bubble in the corner */
+html:not([data-sd-off~="xNavChat"]) :is(
+  header[role="banner"] nav a[data-testid="AppTabBar_DirectMessage_Link"],
+  header[role="banner"] nav a[data-testid="AppTabBar_Calls_Link"],
+  header[role="banner"] nav a[href^="/i/chat"],
+  header[role="banner"] nav a[href="/messages"],
+  [data-testid="chat-drawer-root"],
+  [data-testid="DMDrawer"]
+) {
+  display: none !important;
+}
+/* Switch: History, Bookmarks, Profile and More */
+html:not([data-sd-off~="xNavMore"]) header[role="banner"] nav :is(
+  a[href="/i/history"],
+  a[href="/i/bookmarks"],
+  a[data-testid="AppTabBar_Profile_Link"],
+  [data-testid="AppTabBar_More_Menu"]
+) {
+  display: none !important;
+}
+
+/* Unread counts on the navigation (Notifications, Messages, Home) */
+header[role="banner"] nav a div[aria-label*="unread" i],
+header[role="banner"] nav a [aria-live="polite"] {
+  display: none !important;
+}
+
+/* Grok: the drawer, the Grok buttons on posts, profiles and the compose box */
+[data-testid="GrokDrawer"],
+button[aria-label="Grok actions"],
+button[aria-label*="Grok" i]:not([role="tab"]),
+a[aria-label*="Grok" i],
+[data-testid="grokImgGen"] {
+  display: none !important;
+}
+
+/* Premium / subscription promos anywhere */
+[data-testid*="upsell" i],
+aside[aria-label*="Premium" i],
+a[href^="/i/premium_sign_up"],
+a[href^="/i/verified-choose"],
+a[href$="/superfollows/subscribe"],
+[data-testid$="-subscribe"],
+button[aria-label^="Subscribe to @"] {
+  display: none !important;
+}
+
+/* ---------------- Home timeline ---------------- */
+
+/* The home timeline itself and its For you / Following tab bar (the compose
+   box stays). Only the timeline: the column's own wrapper is also labelled
+   "Home timeline" on every page, and must stay. */
+html:not([data-sd-off~="xHome"]) [data-sd-x-hometabs] {
+  display: none !important;
+}
+/* The timeline itself is kept in the page, out of sight and cut short: X
+   fills a list that has no height with more and more posts (thousands of
+   them in a minute), which slowed everything down. */
+html:not([data-sd-off~="xHome"]) [data-testid="primaryColumn"] [aria-label="Timeline: Your Home Timeline"] {
+  visibility: hidden !important;
+  max-height: 40vh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* "For you" tab (the home page opens on Following) */
+[data-sd-x-foryou] {
+  display: none !important;
+}
+
+/* The Explore page's feed and trend lists (search itself stays) */
+[data-testid="primaryColumn"] :is(
+  [aria-label="Timeline: Explore"],
+  [aria-label^="Timeline: Trending"]
+) {
+  visibility: hidden !important;
+  max-height: 40vh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* "New posts" pill and "Show 35 posts" bar */
+[data-testid="pillLabel"],
+button[aria-label^="New posts are available"],
+[data-sd-x-newposts] {
+  display: none !important;
+}
+
+/* ---------------- Posts ---------------- */
+
+/* Reposts: "… reposted" above the post */
+html:not([data-sd-off~="xReposts"]) [data-sd-x-repost] {
+  display: none !important;
+}
+
+/* Ads, "Who to follow" / "Discover more" blocks and Premium promos in timelines */
+[data-sd-x-ad],
+[data-sd-x-rec] {
+  display: none !important;
+}
+
+/* Counts on the reply / repost / like / bookmark buttons, and views */
+html:not([data-sd-off~="xMetrics"]) :is(article, [data-testid="tweet"], [role="dialog"]) [role="group"] :is(
+  [data-testid="app-text-transition-container"],
+  a[href$="/analytics"]
+) {
+  display: none !important;
+}
+/* On an opened post: the views line and the "N Reposts / Quotes / Likes" row.
+   On a profile: followers / following counts, "Followed by …", post count. */
+html:not([data-sd-off~="xMetrics"]) :is(
+  [data-sd-x-stats],
+  [data-testid="primaryColumn"] a[href$="/following"]:not([role="tab"]),
+  [data-testid="primaryColumn"] a[href$="/followers"]:not([role="tab"]),
+  [data-testid="primaryColumn"] a[href$="/verified_followers"]:not([role="tab"]),
+  [data-testid="primaryColumn"] a[href$="/subscriptions"]:not([role="tab"]),
+  [data-testid="primaryColumn"] a[href$="/followers_you_follow"]:not([role="tab"]),
+  [data-testid="primaryColumn"] a[aria-label="Followers you know"],
+  [data-sd-x-count]
+) {
+  display: none !important;
+}
+
+/* Share and bookmark-count extras stay; the "views" button is gone above. */
+
+/* Verified badges and affiliate badges */
+[data-testid="icon-verified"],
+svg[aria-label="Verified account"],
+svg[aria-label="Verified" i],
+button[aria-label="Provides details about verified accounts"],
+[data-testid="User-Name"] a[href*="/i/verified"],
+[data-testid="User-Name"] img[src*="profile_images"][width="14"] {
+  display: none !important;
+}
+
+/* Grayscale, in posts: links and mentions in the text take the text's own
+   colour instead of a filter on every post (cheaper while scrolling). */
+html:not([data-sd-off~="xGray"]) [data-testid="tweetText"] a {
+  color: inherit !important;
+  text-decoration: underline !important;
+}
+
+/* ---------------- Right sidebar ---------------- */
+
+/* Everything except the search box (x/content.js tags the blocks) */
+html:not([data-sd-off~="xSidebar"]) [data-sd-x-side] {
+  display: none !important;
+}
+
+/* ---------------- Grayscale ---------------- */
+
+/* The interface, not pictures or videos. Never a box holding a picture or
+   video (2.16.0): a filter can't be undone inside it, so the photo viewer,
+   search suggestions and avatars went gray. Covers navigation, sidebar, tabs, names,
+   post text, buttons, links and the blue accent. */
+html:not([data-sd-off~="xGray"]) :is(
+  header[role="banner"] nav,
+  [data-testid="SideNav_NewTweet_Button"],
+  [data-testid="sidebarColumn"],
+  [data-testid="sidebarColumn"] :is(form[role="search"], section, aside, nav),
+  [role="tablist"],
+  [data-testid="UserName"],
+  [data-testid="UserDescription"],
+  [data-testid="UserProfileHeader_Items"],
+  [role="group"],
+  [data-testid="tweetButtonInline"],
+  [data-testid="tweetButton"],
+  [data-testid$="-follow"],
+  [data-testid$="-unfollow"],
+  [role="progressbar"],
+  [data-testid="toolBar"],
+  [data-testid="primaryColumn"] h2,
+  [role="dialog"] [role="button"]
+):not(:has(img, video, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+/* ================= Added from SocialFocus ================= */
+
+/* "What's happening?" box at the top of Home */
+html:not([data-sd-off~="xComposer"]) [data-sd-x-composer] {
+  display: none !important;
+}
+
+/* Profile pictures beside posts */
+html:not([data-sd-off~="xAvatars"]) :is(article, [data-testid="tweet"]) [data-testid="Tweet-User-Avatar"] {
+  visibility: hidden !important;
+}
+
+/* Images, videos, GIFs and link cards inside posts */
+html:not([data-sd-off~="xMedia"]) :is(article, [data-testid="tweet"]) :is(
+  [data-testid="tweetPhoto"],
+  [data-testid="videoPlayer"],
+  [data-testid="videoComponent"],
+  [data-testid="card.wrapper"],
+  [aria-labelledby] > div > [data-testid="tweetPhoto"]
+) {
+  display: none !important;
+}
+
+/* The reply / repost / like / bookmark / share row under posts */
+html:not([data-sd-off~="xActions"]) :is(article, [data-testid="tweet"]) [role="group"]:has(button[data-testid="reply"], button[data-testid="like"], button[data-testid="unlike"]) {
+  display: none !important;
+}
+
+/* Navigation: Notifications */
+html:not([data-sd-off~="xNavNotifs"]) header[role="banner"] nav a[data-testid="AppTabBar_Notifications_Link"] {
+  display: none !important;
+}
+
+/* Navigation: the big Post button */
+html:not([data-sd-off~="xNavPost"]) header[role="banner"] :is(a, button)[data-testid="SideNav_NewTweet_Button"],
+html:not([data-sd-off~="xNavPost"]) header[role="banner"] a[href="/compose/post"] {
+  display: none !important;
+}
+
+/* The timeline settings (gear) and "Show posts from" buttons on Home */
+html:not([data-sd-off~="xComposer"]) [data-testid="primaryColumn"] :is(a[href="/settings/timeline"], a[aria-label="Timeline settings"]) {
+  display: none !important;
+}
+
+/* ---------------- Size (2.16.0) ---------------- */
+
+/* Switch: smaller posts in timelines and conversations */
+html:not([data-sd-off~="xSmallPosts"]) [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] article {
+  zoom: 0.85;
+}
+/* Switch: smaller pictures, videos and link cards in posts */
+html:not([data-sd-off~="xSmallMedia"]) article div[aria-labelledby]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"], [data-testid="card.wrapper"]) {
+  zoom: 0.65;
+}

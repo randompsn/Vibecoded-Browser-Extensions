@@ -1,0 +1,67 @@
+/* Declutter - common/bilibili.css: the switches bilibili shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="biliBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="biliNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="biliNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="biliNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="biliBlur"]) :is(
+  .bili-video-card__cover img,
+  .bili-video-card picture,
+  .video-page-card-small .pic img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="biliBlur"]) :is(
+  .bili-video-card__cover img:hover,
+  .bili-video-card picture:hover,
+  .video-page-card-small .pic img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="biliDates"]) :is(
+  .bili-video-card__info--date,
+  .pubdate-ip-text,
+  .pubdate-text
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="biliTopBar"]) :is(
+  #biliMainHeader,
+  .bili-header__bar
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="biliLogo"]) :is(
+  .left-entry__title,
+  .bili-header .logo,
+  .left-entry .mini-header__title
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="biliLogoLink"]) :is(
+  .left-entry__title,
+  .left-entry .mini-header__title
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="biliSearchBox"]) :is(
+  .center-search-container,
+  #nav-searchform
+) {
+  visibility: hidden !important;
+}

@@ -1,0 +1,36 @@
+/* Declutter - common/bluesky.css: the switches bluesky shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="bskyBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="bskyNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="bskyNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="bskyNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="bskyBlur"]) :is(
+  [data-testid^="feedItem-by-"] img:not([src*="avatar"]),
+  [data-testid^="feedItem-by-"] video,
+  [data-testid^="postThreadItem"] img:not([src*="avatar"])
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="bskyBlur"]) :is(
+  [data-testid^="feedItem-by-"] img:not([src*="avatar"]):hover,
+  [data-testid^="feedItem-by-"] video:hover,
+  [data-testid^="postThreadItem"] img:not([src*="avatar"]):hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="bskySearchBox"]) :is(
+  [role="search"]
+) {
+  visibility: hidden !important;
+}

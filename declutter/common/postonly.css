@@ -1,0 +1,29 @@
+/* Declutter - common/postonly.css (2.25.0): "post only" mode on Tumblr and
+ * Lofter (tumblr/postonly.js, lofter/postonly.js). */
+
+/* a page that is being sent elsewhere (or not decided yet) stays out of sight */
+html[data-sd-postonly-leaving] body { visibility: hidden !important; }
+
+/* Tumblr: no way into the feeds from the menu; no suggestions beside your blog */
+html[data-sd-postonly] nav li:has(> a[href^="/dashboard"]),
+html[data-sd-postonly] nav li:has(> a[href^="/explore"]),
+html[data-sd-postonly] nav li:has(> a[href^="/communities"]),
+html[data-sd-postonly] nav li:has(a[href^="/likes"]),
+html[data-sd-postonly] nav li:has(a[href^="/following"]),
+html[data-sd-postonly] #td-search,
+html[data-sd-postonly] form[role="search"],
+html[data-sd-postonly] aside:has(form[role="search"], input[type="search"]) {
+  display: none !important;
+}
+
+/* Tumblr's post editor (/new, /edit) opens over the dashboard: the posts and
+   side column under it stay out of sight (the editor itself is a dialog) */
+html[data-sd-postonly-editor] :is([data-timeline-id], main, aside) {
+  visibility: hidden !important;
+}
+
+/* Lofter: the top bar's way into the feeds and the search box */
+html[data-sd-postonly] #lofter-top-bar :is(a[href*="/dashboard"], a[href*="/explore"], a[href*="/trend"], a[href*="/view"], a[href*="/tag/"]),
+html[data-sd-postonly] #lofter-top-bar :is(form, input[type="text"], input[type="search"]) {
+  display: none !important;
+}

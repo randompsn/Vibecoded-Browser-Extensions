@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Declutter</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #18181a; --card: #202023; --fg: #e8e8ea; --muted: #9a9aa0; --line: #313136;
+    --field: #26262a; --on: #d8d8dc; --off: #47474d; --knob: #18181a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 380px; max-height: 590px; padding: 12px 12px 14px; background: var(--bg); color: var(--fg);
+         font: 13px/1.45 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-y: auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
+  header span, header a { color: var(--muted); font-size: 12px; }
+  header a:hover { color: inherit; }
+
+  details.site { margin: 0 0 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  details.site > summary { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; cursor: pointer; list-style: none; user-select: none; }
+  details.site > summary::-webkit-details-marker { display: none; }
+  summary .chev { width: 10px; color: var(--muted); transition: transform 0s; }
+  details[open] > summary .chev { transform: rotate(90deg); }
+  summary .name { flex: 1; font-weight: 600; }
+  summary .count { color: var(--muted); font-size: 12px; }
+  .site.site-off summary .name { color: var(--muted); }
+  .body { padding: 2px 12px 10px 30px; border-top: 1px solid var(--line); }
+  .site.site-off .body .feature { opacity: 0.45; }
+
+  .feature { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+  .feature + .feature { border-top: 1px solid rgba(255, 255, 255, 0.04); }
+  .feature-input { display: grid; gap: 3px; margin: 0 0 8px 40px; font-size: 12px; color: var(--muted); cursor: default; }
+  .feature-input input, .feature-input textarea { width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; }
+  .feature-input input { max-width: 120px; }
+  .feature-input select { width: 100%; max-width: 220px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; }
+  .feature-input textarea { height: auto; }
+  .feature span { flex: 1; }
+  .group { margin: 12px 0 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+  .group:first-child { margin-top: 2px; }
+  .group + .feature { border-top: none; }
+  .yt-lists { margin-top: 12px; display: grid; gap: 8px; }
+  .yt-list { display: grid; gap: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+  .yt-list textarea { width: 100%; box-sizing: border-box; background: #1b1d22; color: #e8e8ea; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 6px; padding: 6px; font: inherit; resize: vertical; }
+
+  /* switches */
+  input.sw { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 30px; height: 17px; margin: 1px 0 0;
+             border-radius: 999px; background: var(--off); cursor: pointer; }
+  input.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--fg); }
+  input.sw:checked { background: var(--on); }
+  input.sw:checked::after { left: 15px; background: var(--knob); }
+  input.sw:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+
+  p.hint { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+  footer { margin: 10px 2px 0; color: var(--muted); font-size: 12px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+  footer .credit { margin: 6px 0 0; }
+
+  /* Lofter lists */
+  .lists { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .lists h2 { margin: 6px 0 4px; font-size: 13px; font-weight: 600; }
+  label.head { display: flex; justify-content: space-between; margin: 10px 0 4px; font-weight: 600; }
+  label.head span { font-weight: 400; color: var(--muted); }
+  textarea { width: 100%; height: 100px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; resize: vertical; }
+  .preset { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .preset label { flex: 1; }
+  .preset .n { color: var(--muted); }
+  .preset + details summary { color: var(--muted); font-size: 12px; cursor: pointer; margin-left: 38px; }
+  details textarea { height: 120px; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 6px; }
+  .grid2 label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+  .grid2 label.check { display: flex; align-items: center; gap: 6px; color: var(--fg); }
+  .grid2 input[type="number"], .grid2 select { width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; }
+  select.mode, #ao3Home, #ao3HomeCustom { width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; }
+  #ao3HomeCustom { margin-top: 6px; }
+  .preset-edit { margin: 0 0 6px 38px; }
+  .preset-edit > summary { margin-left: 0 !important; }
+  .preset-edit .row { margin-top: 6px; }
+  .pstatus { color: var(--muted); font-size: 12px; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:disabled:hover { border-color: var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  button { padding: 5px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--fg); font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  #status { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Declutter</h1>
+    <span><a id="open-pause" href="pause/settings.html" target="_blank">Pause ↗</a> · <a id="open-dash" href="dashboard/newtab.html?dash=1" target="_blank">New tab ↗</a></span>
+  </header>
+  <div id="sites"></div>
+
+  <template id="lofter-lists">
+    <div class="lists" lang="zh">
+      <label class="head" for="ldMode">下面的标签、用户和预设</label>
+      <select id="ldMode" class="mode">
+        <option value="hide">完全隐藏文章</option>
+        <option value="blur">模糊文章（点击显示）</option>
+      </select>
+      <p class="hint">顶部「Tags and users」里的列表可以对单个标签或用户单独设置隐藏、模糊或始终显示，并且优先。</p>
+
+      <h2>预设</h2>
+      <div id="presets"></div>
+
+      <label class="head" for="tags">我的标签 <span id="tagCount"></span></label>
+      <textarea id="tags" spellcheck="false" placeholder="每行一个标签"></textarea>
+      <p class="hint">每行一个，不区分大小写。包含该词的标签也会被屏蔽（写「杰佣」也屏蔽「杰佣同人文」）；以 = 开头则只屏蔽完全相同的标签，如 =骑士。也可以点文章里标签旁的 ×。</p>
+
+      <label class="head" for="users">用户 <span id="userCount"></span></label>
+      <textarea id="users" spellcheck="false" placeholder="每行一个：xxx.lofter.com、xxx 或昵称"></textarea>
+      <p class="hint">也可以点文章下方的「屏蔽作者」直接加入。两个列表在输入时自动保存。</p>
+
+      <div class="row">
+        <span id="status"></span>
+        <button id="backup" type="button">导出 / 导入…</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="ao3-lists">
+    <div class="lists">
+      <label class="head" for="ao3Home">Home page opens</label>
+      <select id="ao3Home">
+        <option value="off">AO3's home page</option>
+        <option value="dashboard">My dashboard</option>
+        <option value="bookmarks">My bookmarks</option>
+        <option value="subscriptions">My subscriptions</option>
+        <option value="history">My history</option>
+        <option value="later">Marked for later</option>
+        <option value="works">My works</option>
+        <option value="inbox">My inbox</option>
+        <option value="custom">Another page…</option>
+      </select>
+      <input id="ao3HomeCustom" type="text" spellcheck="false" placeholder="/users/{user}/bookmarks?bookmark_search[sort_column]=created_at" hidden>
+      <p class="hint">Works when you're signed in to AO3. For another page, paste its address or path; {user} stands for your username. To see the real home page once, open archiveofourown.org/?home</p>
+
+      <label class="head" for="ao3Mode">Works matching the presets and lists below</label>
+      <select id="ao3Mode" class="mode">
+        <option value="hide">Hide completely</option>
+        <option value="blur">Blur (click to show)</option>
+      </select>
+      <p class="hint">For a single tag or user, the "Tags and users" list at the top can censor, blur or always show it, and it wins over these.</p>
+
+      <h2>Filters</h2>
+      <div class="grid2" id="ao3FilterBox">
+        <label>Fewer words than <input type="number" min="0" step="1000" data-f="minWords" placeholder="any"></label>
+        <label>More words than <input type="number" min="0" step="1000" data-f="maxWords" placeholder="any"></label>
+        <label>Not updated for (months) <input type="number" min="0" step="1" data-f="staleMonths" placeholder="any"></label>
+        <label>More fandoms than <input type="number" min="0" step="1" data-f="maxFandoms" placeholder="any"></label>
+        <label class="check"><input type="checkbox" data-f="hideWip"> Unfinished works</label>
+        <label class="check"><input type="checkbox" data-f="hideRead"> Works you've read</label>
+      </div>
+      <p class="hint">Works matching any of these are hidden (switch "Hide works by length…" above). More fandoms than 1 hides crossovers. Your History page is never filtered.</p>
+
+      <h2>Reader mode</h2>
+      <div class="grid2" id="ao3ReaderBox">
+        <label>Font <select data-r="font"><option value="serif">Serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label>
+        <label>Size (px) <input type="number" min="12" max="32" step="1" data-r="size" placeholder="19"></label>
+        <label>Width (em) <input type="number" min="20" max="80" step="1" data-r="width" placeholder="38"></label>
+        <label>Line spacing <input type="number" min="1" max="3" step="0.05" data-r="line" placeholder="1.75"></label>
+      </div>
+
+      <h2>Presets</h2>
+      <div id="ao3Presets"></div>
+      <p class="hint">The same lists as Lofter's presets. Edit their tags under Lofter; the edits apply here too.</p>
+
+      <label class="head" for="ao3Tags">Hidden tags <span><span id="ao3TagCount"></span></span></label>
+      <textarea id="ao3Tags" spellcheck="false" placeholder="One tag per line"></textarea>
+      <p class="hint">Not case-sensitive. A line hides every tag that contains it; start it with = to hide only that exact tag, e.g. =Major Character Death. The × after a tag on AO3 adds it here.</p>
+
+      <label class="head" for="ao3Users">Hidden authors <span><span id="ao3UserCount"></span></span></label>
+      <textarea id="ao3Users" spellcheck="false" placeholder="One username or pseud per line"></textarea>
+
+      <p class="hint">Tag display names now live in "Tags and users" at the top, shared with Lofter and Tumblr.</p>
+
+      <div class="row"><span id="ao3Status"></span></div>
+    </div>
+  </template>
+
+  <footer><a href="backup.html" target="_blank">Back up, restore or reset settings ↗</a>
+    <p class="credit">Vibecoded by <a href="https://randompsn.github.io/" target="_blank" rel="noopener">Randompsn</a> · <a href="https://github.com/randompsn/Vibecoded-Browser-Extensions" target="_blank" rel="noopener">GitHub repository ↗</a></p></footer>
+  <script src="sites.js"></script>
+  <script src="lofter/presets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

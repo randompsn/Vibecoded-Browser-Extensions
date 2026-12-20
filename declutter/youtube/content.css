@@ -1,0 +1,626 @@
+/* Declutter - youtube/content.css
+ *
+ * Hooks are YouTube's element names (ytd-…, yt-…), ids and link targets.
+ * A rule written html:not([data-sd-off~="ytSomething"]) belongs to a switch in
+ * the toolbar popup. Delete a block to switch that change off for good.
+ */
+
+:root {
+  --sd-yt-per-row: 5;  /* videos per row on Subscriptions, channel pages etc. */
+}
+
+/* ---------------- No animations (popup switch) ---------------- */
+
+html:not([data-sd-off~="ytAnimations"]) ytd-app *,
+html:not([data-sd-off~="ytAnimations"]) ytd-app *::before,
+html:not([data-sd-off~="ytAnimations"]) ytd-app *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Hover previews that start playing a video under the pointer */
+html:not([data-sd-off~="ytPreviews"]) :is(
+  ytd-video-preview,
+  #video-preview,
+  yt-lockup-view-model #inline-preview-player,
+  ytd-thumbnail[now-playing] #mouseover-overlay
+) {
+  display: none !important;
+}
+
+/* ---------------- Ads ---------------- */
+html:not([data-sd-off~="ytAds"]) :is(
+  ytd-ad-slot-renderer,
+  ytd-in-feed-ad-layout-renderer,
+  ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer),
+  ytd-banner-promo-renderer,
+  ytd-statement-banner-renderer,
+  ytd-primetime-promo-renderer,
+  ytd-brand-video-singleton-renderer,
+  ytd-brand-video-shelf-renderer,
+  ytd-promoted-sparkles-web-renderer,
+  ytd-search-pyv-renderer,
+  ytd-player-legacy-desktop-watch-ads-renderer,
+  #masthead-ad,
+  #player-ads,
+  ytd-mealbar-promo-renderer,
+  tp-yt-paper-dialog:has(ytd-mealbar-promo-renderer),
+  ytd-popup-container tp-yt-paper-dialog:has(yt-upsell-dialog-renderer),
+  .ytp-paid-content-overlay,
+  .ytp-suggested-action,
+  .ytp-ad-overlay-container,
+  #merch-shelf,
+  ytd-merch-shelf-renderer,
+  #ticket-shelf,
+  ytd-ticket-shelf-renderer,
+  #offer-module,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]
+) {
+  display: none !important;
+}
+
+/* ---------------- Left guide ---------------- */
+
+/* Shorts, Explore (Trending, Music, Gaming, …), More from YouTube, Premium
+   and the links at the bottom */
+html:not([data-sd-off~="ytGuideExtras"]) :is(
+  html:not([data-sd-off~="ytShorts"]) :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[href^="/shorts"], a[title="Shorts"]),
+  ytd-guide-section-renderer:has(a[href^="/feed/trending"], a[href^="/feed/explore"], a[href="/gaming"], a[href^="/feed/storefront"]),
+  ytd-guide-section-renderer:has(a[href*="/premium"], a[href*="music.youtube.com"], a[href*="youtubekids"], a[href*="studio.youtube.com"]),
+  ytd-guide-entry-renderer:has(a[href*="/premium"], a[href^="/feed/trending"], a[href^="/feed/explore"]),
+  ytd-guide-renderer #footer,
+  ytd-guide-signin-promo-renderer
+) {
+  display: none !important;
+}
+
+/* Notification count on the bell and in the tab bar */
+html:not([data-sd-off~="ytBellCount"]) :is(
+  .yt-spec-icon-badge-shape__badge,
+  .ytIconBadgeShapeBadge,
+  ytd-notification-topbar-button-renderer .yt-spec-icon-badge-shape__badge
+) {
+  display: none !important;
+}
+
+/* Verified ticks and other badges beside a channel's name */
+html:not([data-sd-off~="ytBadges"]) :is(
+  ytd-channel-name ytd-badge-supported-renderer,
+  ytd-badge-supported-renderer:has(.badge-style-type-verified, .badge-style-type-verified-artist),
+  .badge-style-type-verified,
+  .badge-style-type-verified-artist,
+  :is(yt-content-metadata-view-model, .ytContentMetadataViewModelHost) :is(.yt-icon-shape, .ytIconWrapperHost, .yt-core-attributed-string__image-element),
+  yt-dynamic-text-view-model :is(.yt-icon-shape, .ytIconWrapperHost),
+  ytd-author-comment-badge-renderer #icon
+) {
+  display: none !important;
+}
+
+/* Top bar: Create and voice search (popup switch) */
+html:not([data-sd-off~="ytTopbar"]) :is(
+  #voice-search-button,
+  ytd-masthead #buttons ytd-button-renderer:has(button[aria-label="Create"]),
+  ytd-masthead #end ytd-topbar-menu-button-renderer:has(a[href*="upload"])
+) {
+  display: none !important;
+}
+
+/* Home in the guide (it only opens Subscriptions) */
+html:not([data-sd-off~="ytHome"]) :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[href="/"], a[title="Home"]) {
+  display: none !important;
+}
+
+/* ---------------- Shorts ---------------- */
+
+html:not([data-sd-off~="ytShorts"]) :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+  yt-tab-shape[tab-title="Shorts"],
+  [data-sd-yt-shorts]
+) {
+  display: none !important;
+}
+
+/* ---------------- Home / feeds ---------------- */
+
+/* More videos per row */
+html:not([data-sd-off~="ytPerRow"]) :is(
+  ytd-rich-grid-renderer
+) {
+  --ytd-rich-grid-items-per-row: var(--sd-yt-per-row) !important;
+  --ytd-rich-grid-posts-per-row: var(--sd-yt-per-row) !important;
+}
+
+/* Topic chips over the home feed, and "Latest posts" from channels */
+html:not([data-sd-off~="ytChips"]) :is(
+  ytd-feed-filter-chip-bar-renderer,
+  ytd-rich-section-renderer:has(ytd-post-renderer, ytd-backstage-post-thread-renderer)
+) {
+  display: none !important;
+}
+
+/* ---------------- Search results ---------------- */
+
+/* "People also watched", "For you", "Previously watched", "Searches related
+   to …", and other mixed-in shelves; results and channels stay. */
+html:not([data-sd-off~="ytSearchShelves"]) :is(
+  ytd-search ytd-shelf-renderer,
+  ytd-search ytd-horizontal-card-list-renderer,
+  ytd-search ytd-universal-watch-card-renderer ytd-watch-card-section-sequence-renderer,
+  ytd-search ytd-exploratory-results-renderer,
+  ytd-search [data-sd-yt-searchshelf]
+) {
+  display: none !important;
+}
+
+/* ---------------- Watch page ---------------- */
+
+/* Related videos beside or under the player (a playlist panel stays) */
+html:not([data-sd-off~="ytRelated"]) :is(
+  ytd-watch-flexy #related,
+  ytd-watch-flexy ytd-watch-next-secondary-results-renderer,
+  .ytp-endscreen-content,
+  .ytp-ce-element,
+  .ytp-fullscreen-grid,
+  .ytp-fullscreen-grid-peeking,
+  .ytp-autonav-endscreen-countdown-overlay,
+  .ytp-autonav-toggle-button-container,
+  .ytp-autonav-toggle,
+  .videowall-endscreen,
+  .ytp-pause-overlay,
+  ytd-watch-flexy #teaser-carousel
+) {
+  display: none !important;
+}
+/* With nothing left beside the player, let the video and description use the width. */
+html:not([data-sd-off~="ytRelated"]) ytd-watch-flexy:not(:has(#playlist:not([hidden]) #items > *)):not(:has(ytd-live-chat-frame:not([hidden]))) #secondary {
+  display: none !important;
+}
+
+/* Comments */
+html:not([data-sd-off~="ytComments"]) :is(
+  ytd-watch-flexy #comments,
+  ytd-watch-flexy ytd-comments,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
+) {
+  display: none !important;
+}
+
+/* Subscriber count under the channel name, and the "Join" button */
+html:not([data-sd-off~="ytJoin"]) :is(
+  #owner-sub-count,
+  #sponsor-button
+) {
+  display: none !important;
+}
+
+/* The left menu, its button and the logo (popup switch) */
+html:not([data-sd-off~="ytGuide"]) :is(
+  ytd-masthead #guide-button,
+  ytd-masthead ytd-topbar-logo-renderer,
+  tp-yt-app-drawer#guide,
+  ytd-mini-guide-renderer
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytGuide"]) ytd-app ytd-page-manager {
+  margin-left: 0 !important;
+}
+
+/* Thumbnails and channel pictures: lists of videos become text only (popup switch) */
+html:not([data-sd-off~="ytThumbs"]) :is(
+  yt-thumbnail-view-model,
+  yt-collection-thumbnail-view-model,
+  ytd-thumbnail,
+  ytd-playlist-thumbnail,
+  a.ytLockupViewModelContentImage,
+  yt-decorated-avatar-view-model,
+  .ytLockupMetadataViewModelAvatar,
+  ytd-rich-grid-media #avatar-container,
+  ytd-video-renderer #channel-thumbnail,
+  ytd-channel-renderer #avatar-section,
+  ytd-video-owner-renderer #avatar,
+  ytd-comment-view-model #author-thumbnail,
+  ytd-comment-simplebox-renderer #author-thumbnail
+) {
+  display: none !important;
+}
+
+/* Counts: views, likes, subscribers, hype points, comment likes (popup switch) */
+html:not([data-sd-off~="ytCounts"]) :is(
+  [data-sd-yt-count],
+  .ytContentMetadataViewModelLeadingIcon + span,
+  .ytContentMetadataViewModelLeadingIcon,
+  #view-count,
+  ytd-watch-metadata like-button-view-model :is(.yt-spec-button-shape-next__button-text-content, .ytSpecButtonShapeNextButtonTextContent),
+  #vote-count-middle,
+  #subscriber-count,
+  #owner-sub-count,
+  ytd-channel-renderer #video-count,
+  ytd-channel-renderer #subscribers
+) {
+  display: none !important;
+}
+
+/* Buttons beside Like / Share: Hype, Thanks, Clip, Download (tagged by content.js) */
+html:not([data-sd-off~="ytExtraButtons"]) :is(
+  [data-sd-yt-extra],
+  ytd-download-button-renderer
+) {
+  display: none !important;
+}
+
+/* Under the title and in the description: game / topic cards, info panels,
+   the "music in this video" and channel-links blocks */
+html:not([data-sd-off~="ytInfoPanels"]) :is(
+  #clarify-box,
+  ytd-info-panel-container-renderer,
+  ytd-info-panel-content-renderer,
+  ytd-rich-metadata-row-renderer,
+  ytd-metadata-row-container-renderer,
+  yt-video-metadata-carousel-view-model,
+  .ytVideoMetadataCarouselViewModelHost,
+  ytd-video-description-infocards-section-renderer,
+  ytd-video-description-music-section-renderer,
+  ytd-structured-description-content-renderer ytd-horizontal-card-list-renderer:not(:has(ytd-macro-markers-list-item-renderer)),
+  ytd-structured-description-content-renderer ytd-reel-shelf-renderer,
+  #description ytd-merch-shelf-renderer
+) {
+  display: none !important;
+}
+
+/* Player: next / previous, miniplayer, cast, info cards, the channel
+   watermark and "scroll for details" */
+html:not([data-sd-off~="ytPlayerButtons"]) :is(
+  .ytp-next-button,
+  .ytp-prev-button,
+  .ytp-miniplayer-button,
+  .ytp-remote-button,
+  .ytp-cards-button,
+  .ytp-cards-teaser,
+  .ytp-ce-element,
+  .iv-branding,
+  .annotation,
+  .ytp-watermark,
+  .ytp-fullerscreen-edu-button,
+  .ytp-fullerscreen-edu-text,
+  .ytp-videowall-still,
+  ytd-miniplayer
+) {
+  display: none !important;
+}
+
+/* Search: chapter / summary boxes and "4K", "CC", "New" badges under results */
+html:not([data-sd-off~="ytSearchBadges"]) :is(
+  ytd-search ytd-expandable-metadata-renderer,
+  ytd-search #expandable-metadata,
+  ytd-search ytd-video-renderer #badges,
+  ytd-search ytd-video-renderer ytd-badge-supported-renderer.ytd-video-renderer
+) {
+  display: none !important;
+}
+
+/* Mixes (endless auto-playlists) */
+html:not([data-sd-off~="ytRadio"]) :is(
+  ytd-radio-renderer,
+  ytd-compact-radio-renderer,
+  ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
+  yt-lockup-view-model:has(a[href*="start_radio=1"])
+) {
+  display: none !important;
+}
+
+/* Channel pages: Shorts / Store tabs, the autoplaying trailer's shelf of
+   "For you" picks */
+html:not([data-sd-off~="ytChannelExtras"]) :is(
+  yt-tab-shape[tab-title="Store"],
+  ytd-browse[page-subtype="channels"] ytd-shelf-renderer:has(#title-container a[href*="/shorts"])
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale ---------------- */
+
+/* The interface, not thumbnails, avatars or the video: the red logo, red
+   progress bars on watched thumbnails, the player's red bar, badges,
+   buttons and chips. */
+html:not([data-sd-off~="ytGray"]) :is(
+  #masthead #logo,
+  #masthead #buttons,
+  ytd-guide-entry-renderer #endpoint,
+  ytd-mini-guide-entry-renderer,
+  ytd-thumbnail-overlay-resume-playback-renderer,
+  yt-thumbnail-overlay-progress-bar-view-model,
+  .ytThumbnailOverlayProgressBarHost,
+  ytd-thumbnail-overlay-time-status-renderer,
+  yt-thumbnail-badge-view-model,
+  .ytp-chrome-bottom,
+  .ytp-play-progress,
+  .ytp-swatch-background-color,
+  .ytp-cued-thumbnail-overlay-image + .ytp-large-play-button,
+  .ytp-large-play-button,
+  ytd-badge-supported-renderer,
+  badge-shape,
+  yt-chip-cloud-chip-renderer,
+  yt-button-shape,
+  ytd-subscribe-button-renderer,
+  ytd-toggle-button-renderer,
+  yt-tab-group-shape,
+  .yt-core-attributed-string__link,
+  #description a,
+  ytd-live-chat-frame
+) {
+  filter: grayscale(1) !important;
+}
+
+/* ================= Added from SocialFocus / UnTrap ================= */
+
+/* Blur thumbnails (instead of hiding them) */
+html:not([data-sd-off~="ytBlur"]) :is(
+  ytd-thumbnail img,
+  ytd-playlist-thumbnail img,
+  yt-thumbnail-view-model img,
+  .yt-thumbnail-view-model img,
+  ytd-rich-grid-media #thumbnail img,
+  .ytp-videowall-still-image,
+  .ytp-ce-covering-image
+) {
+  filter: blur(14px) !important;
+}
+
+/* Watched videos (a red progress bar on the thumbnail) */
+html:not([data-sd-off~="ytWatched"]) :is(
+  ytd-rich-item-renderer,
+  ytd-video-renderer,
+  ytd-grid-video-renderer,
+  ytd-compact-video-renderer,
+  yt-lockup-view-model
+):has(:is(
+  ytd-thumbnail-overlay-resume-playback-renderer,
+  yt-thumbnail-overlay-progress-bar-view-model,
+  .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment,
+  .ytThumbnailOverlayProgressBarHost
+)) {
+  display: none !important;
+}
+
+/* Live streams, upcoming streams and Premieres in feeds and beside videos */
+html:not([data-sd-off~="ytLive"]) :is(
+  ytd-rich-item-renderer,
+  ytd-video-renderer,
+  ytd-grid-video-renderer,
+  ytd-compact-video-renderer,
+  yt-lockup-view-model
+):has(:is(
+  .badge-style-type-live-now-alternate,
+  .badge-style-type-live-now,
+  ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"],
+  ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"],
+  .yt-badge-shape--thumbnail-live,
+  .badge-shape-wiz--thumbnail-live,
+  [data-sd-yt-live]
+)) {
+  display: none !important;
+}
+
+/* Mixes and playlists in feeds, search and beside videos */
+html:not([data-sd-off~="ytMixes"]) :is(
+  ytd-radio-renderer,
+  ytd-compact-radio-renderer,
+  ytd-playlist-renderer,
+  ytd-compact-playlist-renderer,
+  ytd-rich-item-renderer:has(a[href*="start_radio=1"], ytd-playlist-thumbnail),
+  yt-lockup-view-model:has(a[href*="start_radio=1"], a[href^="/playlist?"], yt-collection-thumbnail-view-model, .yt-collection-thumbnail-view-model)
+) {
+  display: none !important;
+}
+
+/* Live chat beside live streams and Premieres */
+html:not([data-sd-off~="ytChat"]) :is(ytd-live-chat-frame, #chat-container, #chat) {
+  display: none !important;
+}
+
+/* The notifications bell */
+html:not([data-sd-off~="ytNotifs"]) ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* Search suggestions under the search box */
+html:not([data-sd-off~="ytSuggest"]) :is(
+  .ytSearchboxComponentSuggestionsContainer,
+  .sbdd_a,
+  .gstl_50,
+  ytd-searchbox-spt
+) {
+  display: none !important;
+}
+
+/* Info cards, the "i" teaser, channel watermark and product/sponsor overlays in the player */
+html:not([data-sd-off~="ytCards"]) :is(
+  .ytp-cards-teaser,
+  .ytp-cards-button,
+  .iv-branding,
+  .annotation,
+  .ytp-paid-content-overlay,
+  .ytp-suggested-action,
+  .ytp-featured-product,
+  ytd-info-panel-container-renderer,
+  ytd-clarification-renderer
+) {
+  display: none !important;
+}
+
+/* The description box under videos */
+html:not([data-sd-off~="ytDescription"]) :is(
+  ytd-watch-metadata #description,
+  ytd-watch-metadata #description-inner,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"]
+) {
+  display: none !important;
+}
+
+/* Share and Save buttons under videos */
+html:not([data-sd-off~="ytShareSave"]) ytd-watch-metadata :is(
+  yt-button-view-model:has(button[aria-label="Share"]),
+  ytd-button-renderer:has(button[aria-label="Share"]),
+  yt-button-view-model:has(button[aria-label="Save to playlist"]),
+  ytd-button-renderer:has(button[aria-label="Save to playlist"])
+) {
+  display: none !important;
+}
+
+/* ---------------- Added in 2.9.0 (from UnTrap) ---------------- */
+
+/* Home: the whole feed, when Home isn't sent to Subscriptions */
+html:not([data-sd-off~="ytHomeFeed"]) ytd-browse[page-subtype="home"] :is(ytd-rich-grid-renderer, ytd-two-column-browse-results-renderer #primary) {
+  display: none !important;
+}
+/* Home: only the first row */
+html:not([data-sd-off~="ytHomeFirstRow"]) ytd-browse[page-subtype="home"] [data-sd-yt-later] {
+  display: none !important;
+}
+/* Home: extra rows (Shorts, Trending, breaking news, "Explore more topics") */
+html:not([data-sd-off~="ytHomeShelves"]) ytd-browse[page-subtype="home"] ytd-rich-section-renderer {
+  display: none !important;
+}
+/* No infinite scrolling: the spinner at the end of a list never loads more */
+html:not([data-sd-off~="ytNoInfinite"]) :is(
+  ytd-rich-grid-renderer ytd-continuation-item-renderer,
+  ytd-search ytd-continuation-item-renderer,
+  ytd-browse[page-subtype="subscriptions"] ytd-continuation-item-renderer,
+  ytd-browse[page-subtype="home"] ytd-continuation-item-renderer
+) {
+  display: none !important;
+}
+
+/* Video page: the whole sidebar, with the video centred */
+html:not([data-sd-off~="ytSidebar"]) ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+  display: none !important;
+}
+html:not([data-sd-off~="ytSidebar"]) ytd-watch-flexy:not([theater]):not([fullscreen]) #primary {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* End-screen suggestions (the wall of videos when a video ends) */
+html:not([data-sd-off~="ytEndScreen"]) :is(
+  .ytp-endscreen-content,
+  .videowall-endscreen,
+  .ytp-fullscreen-grid,
+  .ytp-fullscreen-grid-peeking,
+  .ytp-autonav-endscreen-countdown-overlay
+) {
+  display: none !important;
+}
+/* End-screen cards (channel, playlist and link tiles in the last seconds) */
+html:not([data-sd-off~="ytEndCards"]) .ytp-ce-element {
+  display: none !important;
+}
+/* The title, the channel row and the Like / Share / Save row under videos */
+html:not([data-sd-off~="ytTitle"]) ytd-watch-metadata #title {
+  display: none !important;
+}
+html:not([data-sd-off~="ytOwner"]) ytd-watch-metadata #owner {
+  display: none !important;
+}
+html:not([data-sd-off~="ytActions"]) ytd-watch-metadata #actions {
+  display: none !important;
+}
+
+/* Comments: the teaser, replies, names and pictures, and the count */
+html:not([data-sd-off~="ytCommentTeaser"]) :is(
+  ytd-comments-entry-point-header-renderer,
+  ytd-comment-teaser-renderer,
+  #comment-teaser
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytReplies"]) :is(
+  ytd-comment-replies-renderer,
+  ytd-comment-thread-renderer #replies
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytCommentNames"]) :is(
+  ytd-comment-view-model #header-author,
+  ytd-comment-renderer #header-author,
+  ytd-comment-view-model #author-text,
+  ytd-comment-renderer #author-text
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytCommentAvatars"]) :is(
+  ytd-comment-view-model #author-thumbnail,
+  ytd-comment-renderer #author-thumbnail,
+  ytd-comment-simplebox-renderer #author-thumbnail
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytCommentCount"]) :is(
+  ytd-comments-header-renderer #count,
+  ytd-comments-header-renderer h2 #count
+) {
+  display: none !important;
+}
+
+/* Lowercase video titles */
+html:not([data-sd-off~="ytLowercase"]) :is(
+  #video-title,
+  ytd-watch-metadata #title h1,
+  .yt-lockup-metadata-view-model__title,
+  .ytLockupMetadataViewModelTitle,
+  .yt-lockup-metadata-view-model-wiz__title
+) {
+  text-transform: lowercase !important;
+}
+
+/* Upload dates (tagged by content.js) */
+html:not([data-sd-off~="ytDates"]) [data-sd-yt-date] {
+  display: none !important;
+}
+
+/* Videos matching your blocked words and channels (tagged by content.js) */
+html:not([data-sd-off~="ytBlockList"]) [data-sd-yt-blocked] {
+  display: none !important;
+}
+
+/* Left menu: Subscriptions, the channel list, the You section, the help links */
+html:not([data-sd-off~="ytNavSubscriptions"]) :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[href="/feed/subscriptions"]) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytNavChannels"]) ytd-guide-section-renderer:has(a[href^="/@"], a[href^="/channel/"]):not(:has(a[href="/feed/history"])) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytNavYou"]) :is(
+  ytd-guide-section-renderer:has(a[href="/feed/history"]),
+  ytd-mini-guide-entry-renderer:has(a[href="/feed/you"])
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ytNavHelp"]) ytd-guide-section-renderer:has(a[href="/account"], a[href^="/reporthistory"]) {
+  display: none !important;
+}
+
+/* Top bar: all of it, the logo, its link, the search box */
+html:not([data-sd-off~="ytHeader"]) #masthead-container {
+  display: none !important;
+}
+html:not([data-sd-off~="ytHeader"]) ytd-app ytd-page-manager {
+  margin-top: 0 !important;
+}
+html:not([data-sd-off~="ytLogo"]) ytd-masthead ytd-topbar-logo-renderer {
+  visibility: hidden !important;
+}
+html:not([data-sd-off~="ytLogoLink"]) ytd-masthead ytd-topbar-logo-renderer a {
+  pointer-events: none !important;
+}
+html:not([data-sd-off~="ytSearchBar"]) ytd-masthead #center {
+  visibility: hidden !important;
+}

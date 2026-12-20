@@ -1,0 +1,75 @@
+/* Declutter - weee/search.css
+ * Search results: small pictures, large titles and prices, prices on one line.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 7. Search                                                           */
+/*    <html data-wd-search> is set by early.js / content.js while a    */
+/*    search results page is open.                                     */
+/* ------------------------------------------------------------------ */
+
+/* Result cards: small pictures, large title and price. The card is not
+   zoomed down here (that would shrink the text too); instead the picture
+   and its buttons are cut to --wd-search-img and the columns narrowed. */
+html[data-wd-search] [data-testid="wid-product-card-container"] {
+  zoom: 1;
+}
+html[data-wd-search] section:has(> div > [data-testid="wid-product-card-container"]) {
+  grid-template-columns: repeat(auto-fill, minmax(var(--wd-search-col), 1fr)) !important;
+  gap: 18px 14px !important;
+}
+html[data-wd-search] [data-testid="wid-product-card-container"] > a > div:first-child {
+  width: var(--wd-search-img) !important;
+}
+/* the layer holding the "+" and favourite buttons sits on top of the picture */
+html[data-wd-search] [data-testid="wid-product-card-container"] > div:has([data-testid="btn-atc-plus"], [data-testid="btn-favorite"]) {
+  width: var(--wd-search-img) !important;
+  height: var(--wd-search-img) !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+html[data-wd-search] [data-testid="wid-product-card-title"] {
+  font-size: 15px !important;
+  line-height: 21px !important;
+}
+html[data-wd-search] [data-testid="wid-product-card-price"],
+html[data-wd-search] [data-testid="wid-product-card-volume-pricing-for-one"] {
+  font-size: 21px !important;
+  line-height: 26px !important;
+}
+html[data-wd-search] [data-testid="wid-product-card-unit-price"] {
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+/* All the prices of a card on one line: the price, the per-ounce price, and
+   for 2+ buy deals the single price followed by the deal price */
+html[data-wd-search] [data-testid="wid-product-card-container"] > a > div:nth-child(2) > div > div:first-child:has([data-testid="wid-product-card-price"], [data-testid="wid-product-card-volume-pricing"]) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+html[data-wd-search] div:has(> [data-testid="wid-product-card-volume-pricing"]) {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: baseline !important;
+  gap: 0 10px !important;
+}
+html[data-wd-search] div:has(> [data-testid="wid-product-card-volume-pricing-for-one"]) {
+  order: -1;
+}
+
+/* The suggestions that open under the search box while typing: smaller
+   pictures, more to a row */
+header div:has(> a[href*="/search"] > div > span > img) {
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)) !important;
+}
+header a[href*="/search"] > div > span {
+  height: var(--wd-suggest-img) !important;
+}
+header a[href*="/search"] > div > span > img {
+  width: var(--wd-suggest-img) !important;
+  height: var(--wd-suggest-img) !important;
+  object-fit: contain;
+}

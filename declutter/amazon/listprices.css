@@ -1,0 +1,16 @@
+/* Declutter - amazon/listprices.css
+ * No struck-through List / Typical / Was prices or "-20%".
+ */
+
+/* ------------------------------------------------------------------ */
+/* 3. Prices                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Struck-through "List:", "Typical:", "Was:" prices and "-20%" */
+.a-price[data-a-strike="true"],
+.basisPrice,
+.savingsPercentage,
+#corePriceDisplay_desktop_feature_div .a-section:has(> .basisPrice),
+[data-sd-amz-was] {
+  display: none !important;
+}

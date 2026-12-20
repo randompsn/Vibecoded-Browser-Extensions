@@ -1,0 +1,27 @@
+/* Declutter - common/etsy.css: the switches etsy shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="etsyBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="etsyLowercase"]) :is(
+  .v2-listing-card h3,
+  h1[data-buy-box-listing-title]
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="etsyLogo"]) :is(
+  header a[href="https://www.etsy.com/"],
+  #logo
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="etsyLogoLink"]) :is(
+  header a[href="https://www.etsy.com/"]
+) {
+  pointer-events: none !important;
+}

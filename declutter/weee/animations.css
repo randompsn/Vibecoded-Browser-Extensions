@@ -1,0 +1,11 @@
+/* Declutter - weee/animations.css
+ * No transitions.
+ */
+
+/* No smooth transitions: hover and state changes switch instantly */
+*,
+*::before,
+*::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

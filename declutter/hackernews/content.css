@@ -1,0 +1,22 @@
+/* Declutter - hackernews/content.css (switches follow the popup live) */
+
+/* The story lists: front page, new, past, best, ask, show */
+html:not([data-sd-off~="hnFeed"])[data-sd-hn-page="feed"] #hnmain :is(tr.athing, tr.athing + tr, tr.spacer, a.morelink, tr.morespace) {
+  display: none !important;
+}
+html:not([data-sd-off~="hnFeed"])[data-sd-hn-page="feed"] #hnmain #bigbox::after {
+  content: "Feed hidden by Declutter. Search, your threads and links you open still work.";
+  display: block;
+  padding: 16px;
+  color: #828282;
+}
+
+/* Points and comment counts */
+html:not([data-sd-off~="hnCounts"]) :is(.score, [data-sd-hn-count]) {
+  visibility: hidden !important;
+}
+
+/* Comments on story pages */
+html:not([data-sd-off~="hnComments"]) :is(table.comment-tree, .comment-tree) {
+  display: none !important;
+}

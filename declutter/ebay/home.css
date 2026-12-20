@@ -1,0 +1,7 @@
+/* Declutter - ebay/home.css: an empty home page (search stays). */
+html[data-sd-eb-home] #mainContent,
+html[data-sd-eb-home] .hl-cat-nav,
+html[data-sd-eb-home] [class*="hl-carousel"],
+html[data-sd-eb-home] .vl-flyout-nav {
+  display: none !important;
+}

@@ -1,0 +1,79 @@
+/* Declutter - discord/names.css
+ * Server names instead of icons in the server list (names.js tags the rows).
+ */
+
+:root {
+  --dsn-sidebar-width: 200px; /* width of the server column */
+  --dsn-row-height: 40px;     /* height of each server-name row */
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Server names                                                     */
+/*    content.js tags the elements this section targets:               */
+/*      [data-dsn-nav]  the sidebar <nav>                              */
+/*      [data-dsn-fill] containers between the <nav> and each row      */
+/*      [data-dsn-row]  one server (Discord already puts the server    */
+/*                      name in its data-dnd-name attribute)           */
+/* ------------------------------------------------------------------ */
+
+nav[data-dsn-nav] {
+  width: var(--dsn-sidebar-width) !important;
+  min-width: var(--dsn-sidebar-width) !important;
+  flex: 0 0 var(--dsn-sidebar-width) !important;
+}
+
+[data-dsn-fill] {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+[data-dsn-row] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: calc(100% - 16px) !important;
+  height: var(--dsn-row-height) !important;
+  margin: 0 8px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  cursor: pointer;
+  font-size: 0 !important; /* swallows the acronym text shown for icon-less servers */
+}
+
+/* Hide the avatar itself. Clicks on the row are forwarded to it by content.js. */
+[data-dsn-row] > * {
+  display: none !important;
+}
+
+[data-dsn-row]::after {
+  content: attr(data-dnd-name);
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: var(--dsn-row-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--interactive-normal, #b5bac1);
+}
+
+[data-dsn-row]:hover {
+  background: var(--background-modifier-hover, rgba(78, 80, 88, 0.3));
+}
+
+[data-dsn-row]:hover::after {
+  color: var(--interactive-hover, #dbdee1);
+}
+
+[data-dsn-row][data-dsn-active] {
+  background: var(--background-modifier-selected, rgba(78, 80, 88, 0.6));
+}
+
+[data-dsn-row][data-dsn-active]::after {
+  color: var(--interactive-active, #ffffff);
+}

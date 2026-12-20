@@ -1,0 +1,31 @@
+/* Declutter - amazon/header.css
+ * Header: nothing left of the search box, no second bar ("All", Join Prime,
+ * links), no hover menus except Account & Lists, which keeps only its
+ * "Your Account" column (content.js trims that to Account, Orders and
+ * Browsing History).
+ */
+
+/* Logo and "Deliver to" */
+#nav-belt .nav-left {
+  display: none !important;
+}
+
+/* The second bar: "All" menu, Join Prime, Today's Deals and the other links */
+#nav-main {
+  display: none !important;
+}
+
+/* Hover menus: language, Prime, lists and the rest (search suggestions and
+   the cart panel stay) */
+#nav-flyout-anchor > .nav-flyout:not(#nav-flyout-accountList, #nav-flyout-ewc, #nav-flyout-searchAjax, #nav-flyout-iss-anchor) {
+  display: none !important;
+}
+
+/* Account & Lists: no profile switcher / sign out row, no "Your Lists"
+   column, no "Buy it again" panel */
+#nav-flyout-accountList :is(#nav-al-profile, #nav-al-wishlist),
+.nav-flyout-sidePanel,
+.nav-flyout-sidePanel-content,
+#bia-hcb-widget {
+  display: none !important;
+}

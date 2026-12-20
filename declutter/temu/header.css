@@ -1,0 +1,62 @@
+/* Declutter - temu/header.css
+ * Header: no benefits bar, channel links, search suggestions, nothing left of the search box, no hover menus.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 3. Header (same header on every page)                               */
+/* ------------------------------------------------------------------ */
+
+/* Top bar: "Free shipping", "Delivery guarantee", "Get the Temu App"...
+   and its sticky twin that slides in while scrolling */
+[role="region"]:has(+ [role="navigation"]),
+#mainStickyBenefitBar {
+  display: none !important;
+}
+
+/* "Best-Selling Items", "5-Star Rated", "Local Warehouse" */
+[role="navigation"] :is(
+  a[href*="/channel/best-sellers"],
+  a[href*="/channel/full-star"],
+  a[href*="/channel/local-warehouse"]
+),
+[role="navigation"] div:has(
+  > a[href*="/channel/best-sellers"],
+  > a[href*="/channel/full-star"],
+  > a[href*="/channel/local-warehouse"]
+),
+[role="navigation"] div:has(> div > a[href*="/channel/best-sellers"]) {
+  display: none !important;
+}
+
+/* Search suggestions: the rotating suggested terms inside the search box */
+#searchBar [role="presentation"] > :not([role="button"]) {
+  display: none !important;
+}
+
+/* Search suggestions: "Popular right now" in the dropdown (the block whose
+   entries have thumbnails, and its heading). "Recently searched" stays. */
+#hotWordsPanel > div > div:has(img),
+#hotWordsPanel > div > div:has(+ div img) {
+  display: none !important;
+}
+
+/* Nothing but "Popular right now" in the dropdown: hide the whole dropdown */
+#searchBar > div:has(#hotWordsPanel > div > div:first-child + div:last-child img) {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Header                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Everything left of the search box: logo, "More", "Categories" */
+#mainHeader [role="navigation"] :has(> div > form[role="search"]) > :has(~ div > form[role="search"]) {
+  display: none !important;
+}
+
+/* Hover menus: Support, language, cart (and any other header button).
+   Orders & Account keeps its menu, trimmed by content.js. */
+#mainHeader [role="navigation"] :has(> div > form[role="search"]) > :last-child :is([role="button"], [role="link"])[aria-label]:not([aria-label*="Account" i]) ~ div,
+.category-float-layer {
+  display: none !important;
+}

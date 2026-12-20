@@ -1,0 +1,62 @@
+/* Declutter - common/instagram.css: the switches instagram shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="igBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="igNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="igNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="igNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="igBlur"]) :is(
+  article img:not([alt*="profile picture" i]),
+  article video,
+  [role="dialog"] article img:not([alt*="profile picture" i])
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="igBlur"]) :is(
+  article img:not([alt*="profile picture" i]):hover,
+  article video:hover,
+  [role="dialog"] article img:not([alt*="profile picture" i]):hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="igDates"]) :is(
+  time
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="igCommentNames"]) :is(
+  [data-sd-ig-comment] h3,
+  [data-sd-ig-comment] a[href^="/"]:not(:has(img))
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="igCommentAvatars"]) :is(
+  [data-sd-ig-comment] img
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="igLogo"]) :is(
+  a[href="/"]:has(svg[aria-label="Instagram"]),
+  a[href="/"] svg[aria-label="Instagram"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="igLogoLink"]) :is(
+  a[href="/"]:has(svg[aria-label="Instagram"])
+) {
+  pointer-events: none !important;
+}

@@ -1,0 +1,27 @@
+/* Declutter - common/walmart.css: the switches walmart shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="walmartBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="walmartLowercase"]) :is(
+  [data-automation-id="product-title"],
+  [data-item-id] span.lh-title,
+  h1#main-title
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="walmartLogo"]) :is(
+  header a[href="/"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="walmartLogoLink"]) :is(
+  header a[href="/"]
+) {
+  pointer-events: none !important;
+}

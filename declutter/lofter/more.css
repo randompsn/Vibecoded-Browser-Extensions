@@ -1,0 +1,26 @@
+/* Declutter - lofter/more.css
+ * The 加载更多 button (scroll.js).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 7. Load-more button                                                 */
+/* ------------------------------------------------------------------ */
+
+#ld-more {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2147483000;
+  transform: translateX(-50%);
+  padding: 10px 28px;
+  border: 1px solid #999;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #222;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+#ld-more[hidden] {
+  display: none;
+}

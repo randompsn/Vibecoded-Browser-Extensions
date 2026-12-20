@@ -1,0 +1,51 @@
+/* Declutter - weee/cards.css
+ * Smaller item cards; no ranking, "% off" or original-price clutter; 2+ buy prices re-ordered.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 4. Item cards                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Smaller cards. In carousels the card has a fixed width, so zooming it is
+   enough; in grids the columns are narrowed to match. */
+[data-testid="wid-product-card-container"] {
+  zoom: var(--wd-card-scale);
+}
+:is(section, div):has(> [data-testid="wid-product-card-container"]) {
+  grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--wd-card-scale)), 1fr)) !important;
+}
+
+/* "xx榜 TOPx" ranking tags (cards and item pages), the "xx% off" label on
+   the picture, and the struck-through original price */
+[data-testid*="top_ranking"],
+div:has(> [data-testid="wid-product-card-label-off"]),
+[data-testid="wid-product-card-label-off"],
+[data-testid="wid-product-card-base-price"] {
+  display: none !important;
+}
+
+/* 2+ buy discounts: single-item price on top, discounted price below with
+   no coloured background */
+div:has(> [data-testid="wid-product-card-volume-pricing"]) {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: flex-start !important;
+  gap: 2px;
+}
+[data-testid="wid-product-card-volume-pricing-for-one"] {
+  font-size: 18px !important;
+  line-height: 23px !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+[data-testid="wid-product-card-volume-pricing"] {
+  background: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  color: inherit !important;
+}
+[data-testid="wid-product-card-volume-pricing"] > span {
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+}

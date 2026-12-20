@@ -1,0 +1,54 @@
+/* Declutter - common/tagrules.css: censor and blur from common/tagrules.js
+ * (Lofter, Tumblr, AO3). Lofter and AO3 hide with their own marks
+ * (data-ld-blocked, data-ao3-blocked); Tumblr uses data-sdx="hide".
+ */
+[data-sdx="hide"] { display: none !important; }
+
+/* "N hidden · show": hidden posts come back, dimmed */
+html[data-sdx-reveal] :is([data-sdx="hide"], [data-ld-blocked], li.blurb[data-ao3-blocked]) {
+  display: revert !important;
+  opacity: 0.5;
+  outline: 1px dashed rgba(128, 128, 128, 0.6);
+}
+#sdx-pill {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2147483000;
+  padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+  background: rgba(24, 24, 26, 0.92); color: #e8e8ea; cursor: pointer;
+  font: 12.5px/1.4 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+#sdx-pill:hover { border-color: rgba(255, 255, 255, 0.35); }
+#sdx-pill[hidden] { display: none !important; }
+
+/* blur the whole post */
+html:not([data-sdx-media]) [data-sdx="blur"]:not([data-sdx-open]) {
+  position: relative !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+html:not([data-sdx-media]) [data-sdx="blur"]:not([data-sdx-open]) > * {
+  filter: blur(16px) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+html:not([data-sdx-media]) [data-sdx="blur"]:not([data-sdx-open])::after {
+  content: attr(data-sdx-label);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.88);
+  color: #eee;
+  font: 13px/1.4 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* pictures only: the text stays readable */
+html[data-sdx-media] [data-sdx="blur"]:not([data-sdx-open]) :is(img, video, canvas, picture, [style*="background-image"]) {
+  filter: blur(22px) !important;
+  cursor: pointer !important;
+}

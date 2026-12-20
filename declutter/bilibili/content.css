@@ -1,0 +1,181 @@
+/* Declutter - bilibili/content.css
+ *
+ * Hooks are Bilibili's class names (bili-…, video-…), ids and link targets;
+ * bilibili/content.js tags what can only be found by its text (ad cards,
+ * game download cards, header entries) with data-sd-bili-* attributes and
+ * marks the page on <html data-sd-bili-page>. A rule written
+ * html:not([data-sd-off~="biliSomething"]) belongs to a switch in the
+ * toolbar popup; all of them follow the switch without a reload.
+ */
+
+/* ---------------- Home feed ---------------- */
+
+html:not([data-sd-off~="biliHome"])[data-sd-bili-page="home"] :is(
+  .feed2,
+  .recommended-swipe,
+  .recommended-container_floor-aside,
+  .feed-roll-btn,
+  .palette-button-outer
+) {
+  display: none !important;
+}
+
+/* ---------------- Header ---------------- */
+
+/* The big banner, the category bar, and every top-left entry except 首页
+   (番剧, 直播, 游戏中心, 会员购, 漫画, 赛事, events, 下载客户端), plus 大会员
+   and 创作中心 on the right */
+html:not([data-sd-off~="biliTopbar"]) :is(
+  .bili-header__banner,
+  .bili-header__channel,
+  .header-channel,
+  .left-entry .v-popover-wrap.left-entry__item:not([data-sd-bili-keep]),
+  .right-entry .vip-entry,
+  [data-sd-bili-nav="creator"]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="biliTopbar"]) .bili-header.bili-header--large {
+  min-height: 0 !important;
+}
+html:not([data-sd-off~="biliTopbar"]) .bili-header.bili-header--large .bili-header__bar {
+  position: relative !important;
+  background: var(--bg1, #18191c) !important;
+}
+
+/* ---------------- Trending searches ---------------- */
+
+html:not([data-sd-off~="biliTrending"]) :is(
+  .search-panel .trending,
+  .search-panel .header,
+  .search-panel-popover .trending,
+  .trending-list,
+  .hot-search,
+  [data-sd-bili-trend]
+) {
+  display: none !important;
+}
+
+/* ---------------- Recommendations beside and after videos ---------------- */
+
+html:not([data-sd-off~="biliRelated"]) :is(
+  .recommend-list-v1,
+  .recommend-list-container,
+  .rec-list,
+  .rec-footer,
+  .bpx-player-ending-related,
+  .bpx-player-ending-content,
+  .bpx-player-ending-panel
+) {
+  display: none !important;
+}
+
+/* ---------------- Comments ---------------- */
+
+html:not([data-sd-off~="biliComments"]) :is(#commentapp, .comment-container, #comment) {
+  display: none !important;
+}
+
+/* ---------------- Danmaku list ---------------- */
+
+/* The scrolling 弹幕列表 box beside the player (the danmaku on the video
+   itself is switched in the player's own settings) */
+html:not([data-sd-off~="biliDanmaku"]) :is(#danmukuBox, .danmaku-box) {
+  display: none !important;
+}
+
+/* ---------------- Ads ---------------- */
+
+html:not([data-sd-off~="biliAds"]) :is(
+  .ad-report,
+  #slide_ad,
+  .slide-ad-exp,
+  .ad-floor-exp,
+  .video-card-ad-small,
+  .video-page-game-card-small,
+  .video-page-special-card-small,
+  .activity-m-v1,
+  .bili-feed-card:has(a[href*="cm.bilibili.com"]),
+  .feed-card:has(a[href*="cm.bilibili.com"]),
+  .floor-single-card,
+  [data-sd-bili-ad]
+) {
+  display: none !important;
+}
+
+/* ---------------- Counts ---------------- */
+
+/* Views, danmaku, likes, coins, favourites, shares, follower counts, and the
+   play and danmaku counts on video cards */
+html:not([data-sd-off~="biliCounts"]) :is(
+  .video-info-meta .view-text,
+  .video-info-meta .dm-text,
+  .video-toolbar-item-text,
+  .video-share-info-text,
+  .bili-video-card__stats--left,
+  .video-pod__item .stats,
+  .rec-list .playinfo,
+  .bili-video-card__stats--item,
+  .bpx-player-video-info-online,
+  .bili-dyn-action .bili-dyn-action__text,
+  [data-sd-bili-count]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="biliCounts"]) [data-sd-bili-count-text] {
+  font-size: 0 !important;
+}
+html:not([data-sd-off~="biliCounts"]) [data-sd-bili-count-text]::before {
+  content: attr(data-sd-bili-label);
+  font-size: 13px;
+}
+
+/* ---------------- Badges ---------------- */
+
+/* Ranking honours (全站排行榜…), "已关注 · 1万点赞" style tags, big-member and
+   verification marks */
+html:not([data-sd-off~="biliBadges"]) :is(
+  .video-info-meta .honor-rank,
+  .video-info-meta .honor-text,
+  .honor-rank,
+  .bili-video-card__info--icon-text,
+  .bili-video-card__info--rcmd,
+  .bili-avatar-icon,
+  .bili-avatar-pendent-dom,
+  .bili-avatar-nft-icon,
+  .vip-icon,
+  [data-sd-bili-badge]
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="biliGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  i,
+  h1, h2, h3,
+  input,
+  textarea,
+  .bili-header__bar,
+  .video-toolbar-left-item,
+  .follow-btn
+) {
+  filter: grayscale(1) !important;
+}
+
+/* ---------------- No animations ---------------- */
+
+html:not([data-sd-off~="biliAnimations"]) *,
+html:not([data-sd-off~="biliAnimations"]) *::before,
+html:not([data-sd-off~="biliAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

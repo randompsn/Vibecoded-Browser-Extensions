@@ -1,0 +1,27 @@
+/* Declutter - common/target.css: the switches target shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="targetBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="targetLowercase"]) :is(
+  [data-test="product-title"],
+  [data-test="productCardVariantMiniTitle"],
+  h1[data-test="product-title"]
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="targetLogo"]) :is(
+  header a[href="/"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="targetLogoLink"]) :is(
+  header a[href="/"]
+) {
+  pointer-events: none !important;
+}

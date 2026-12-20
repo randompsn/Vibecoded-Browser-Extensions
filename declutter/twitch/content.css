@@ -1,0 +1,53 @@
+/* Declutter - twitch/content.css (switches follow the popup live) */
+
+/* The front page: the big carousel and every recommendation shelf */
+html:not([data-sd-off~="twHome"])[data-sd-tw-page="home"] :is(
+  .front-page-carousel,
+  [data-a-target="front-page-carousel"],
+  main .root-scrollable__wrapper [class*="ShelfContainer"],
+  main .root-scrollable__wrapper .shelf-card__impression-wrapper,
+  main .root-scrollable__content
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="twHome"])[data-sd-tw-page="home"] video {
+  display: none !important;
+}
+
+/* Left column: Recommended / Live / "Viewers also watch" channels (Followed stays) */
+html:not([data-sd-off~="twSideRecs"]) [data-sd-tw-siderec] {
+  display: none !important;
+}
+
+/* Chat beside streams */
+html:not([data-sd-off~="twChat"]) :is(.chat-shell, .stream-chat, .channel-root__right-column, [data-a-target="right-column-chat-bar"]) {
+  display: none !important;
+}
+
+/* Viewer and follower counts */
+html:not([data-sd-off~="twCounts"]) :is(
+  [data-a-target="animated-channel-viewers-count"],
+  [data-a-target="side-nav-live-status"],
+  .tw-media-card-stat,
+  [class*="MediaCardStat"],
+  [data-a-target="stream-info-card-component-viewers"],
+  [data-sd-tw-count]
+) {
+  visibility: hidden !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="twGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  [role="button"]:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  h1, h2, h3, h4,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+

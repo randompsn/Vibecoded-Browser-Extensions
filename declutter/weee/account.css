@@ -1,0 +1,97 @@
+/* Declutter - weee/account.css
+ * Account pages and the profile menu: trimmed menus, slimmer order cards.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 6. Account pages (my orders, settings ...) and the profile menu     */
+/* ------------------------------------------------------------------ */
+
+/* Left menu: keep only the profile, 我的订单, 设置, 帮助中心 and 退出 */
+[data-testid="wid-account-menu-list"] > [data-testid^="wid-account-menu-list-item-"]:not(
+  [data-testid$="-my_profile"],
+  [data-testid$="-my_orders"],
+  [data-testid$="-settings"],
+  [data-testid$="-help"],
+  [data-testid$="-logout"]
+) {
+  display: none !important;
+}
+
+/* The menu that opens when hovering the profile in the top bar: same five
+   entries, and none of the promo boxes (Gold Pass offer, wallet / savings)
+   between the profile and 我的订单 */
+[data-testid="wid-account-menu-content"] > [data-testid^="wid-account-menu-content-item-"]:not(
+  [data-testid$="-my_orders"],
+  [data-testid$="-settings"],
+  [data-testid$="-help"],
+  [data-testid$="-logout"]
+) {
+  display: none !important;
+}
+[data-testid="wid-account-menu-content-user-info"] ~ div {
+  display: none !important;
+}
+
+/* No gold ring and "W" badge on the avatar: in the menu, and in the top bar */
+[data-testid="wid-account-menu-content-user-info"] > div:last-child > div {
+  background-image: none !important;
+}
+[data-testid="wid-account-menu-content-user-info"] > div:last-child > div > div:nth-child(2),
+div:has(> img[data-testid="wid-account-menu-content-user-info-head-img"]) + div {
+  display: none !important;
+}
+div:has(> img[data-testid="wid-account-menu-content-user-info-head-img"]) {
+  background-image: none !important;
+}
+
+/* Orders page: no "为你推荐" feed at the bottom */
+div:has(> [data-testid="wid-order-list-product-recommend-title"]) {
+  display: none !important;
+}
+
+/* Order cards: no 去晒单 / 邀请好友跟买 buttons; the remaining buttons move up
+   to the header row (above the pictures) so the card is a row shorter */
+[data-testid="wid-order-btn-post"],
+[data-testid="wid-order-btn-order_share"] {
+  display: none !important;
+}
+[data-testid^="wid-order-list-order-card"] > div:has([data-testid="wid-order-card-delivery-date-label"]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+}
+[data-testid^="wid-order-list-order-card"] > div > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  border-bottom: 0 !important; /* the divider is redrawn above the pictures, full width */
+}
+[data-testid^="wid-order-list-order-card"] > div > div:has(> button) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: 0 !important;
+  border-top: 0 !important;
+}
+[data-testid^="wid-order-list-order-card"] > div > div:has(> [data-testid="wid-order-list-product-list"]) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+/* Order cards: 送货日期 and 合计 come first, and bigger */
+dl:has(> [data-testid="wid-order-card-delivery-date-label"]) {
+  order: -2;
+}
+dl:has(> [data-testid="wid-order-card-totals-label"]) {
+  order: -1;
+}
+[data-testid="wid-order-card-delivery-date-value"] {
+  font-size: 20px !important;
+  line-height: 26px !important;
+  font-weight: 700 !important;
+}
+[data-testid="wid-order-card-totals-value"] {
+  font-size: 22px !important;
+  line-height: 26px !important;
+  font-weight: 700 !important;
+}

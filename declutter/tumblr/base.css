@@ -1,0 +1,104 @@
+/* Declutter - tumblr/base.css
+ * Always loaded on Tumblr: sizes, what content.js tags, folded reblogs.
+ */
+
+:root {
+  --td-post-scale: 0.75;        /* size of posts relative to the original */
+  --td-type-button-scale: 0.6;  /* Quote / Link / Chat / Audio / Video buttons above the dashboard */
+}
+
+/* Ads, recommended posts, carousels and their titles, reblogs when set to
+   'hide', and the suggested-communities card; tagged by content.js */
+[data-td-hide] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reblogs (blog pages, dashboard, tags, search): folded to their      */
+/* header plus a button                                                */
+/* ------------------------------------------------------------------ */
+
+article[data-td-fold="1"] > :not(header):not(.td-fold-btn):not(.td-stack-btn) {
+  display: none !important;
+}
+
+.td-fold-btn,
+.td-stack-btn {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  margin: 0 16px 12px;
+  padding: 5px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  opacity: 0.65;
+  cursor: pointer;
+}
+.td-fold-btn:hover,
+.td-fold-btn:focus-visible,
+.td-stack-btn:hover,
+.td-stack-btn:focus-visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stacked reblogs: one blog's reblogs in a row, tucked under the      */
+/* first one (content.js)                                              */
+/* ------------------------------------------------------------------ */
+
+[data-td-stacked="1"] {
+  display: none !important;
+}
+.td-stack-btn {
+  margin-top: 4px;
+  border-style: dashed;
+}
+
+/* Reblogs on/off button (content.js), bottom-left corner, dark */
+#td-reblog-toggle {
+  position: fixed;
+  z-index: 2147482000;
+  left: 16px;
+  bottom: 16px;
+  padding: 7px 14px;
+  border: 1px solid #3a3d45;
+  border-radius: 999px;
+  background: #1b1d22;
+  color: #e8e8ea;
+  font: 13px/18px system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  opacity: 0.8;
+  cursor: pointer;
+}
+#td-reblog-toggle:hover,
+#td-reblog-toggle:focus-visible {
+  opacity: 1;
+}
+#td-reblog-toggle[aria-pressed="true"] {
+  border-color: #6b7280;
+}
+
+/* Posts you've seen before (the same post reblogged again): dimmed, with a note */
+[data-td-seen="1"] article {
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+[data-td-seen="1"] article:hover {
+  opacity: 1;
+}
+[data-td-seen="1"] article > header::after {
+  content: "Seen before";
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+}

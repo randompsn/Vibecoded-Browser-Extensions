@@ -1,0 +1,30 @@
+/* Declutter - amazon/prices.css
+ * The "≈" original-price tag on rounded prices (content.js rounds them).
+ */
+
+/* Original-price tag. content.js puts the real price in data-sd-amz-orig when
+   a price was rounded up by more than one cent: a small "≈" pill after the
+   price; hovering the pill shows the real price. */
+[data-sd-amz-orig] {
+  pointer-events: none;
+}
+[data-sd-amz-orig]::after {
+  content: "≈";
+  pointer-events: auto;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.28);
+  color: #333;
+  font-size: 12px !important;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: help;
+}
+[data-sd-amz-orig]:hover::after {
+  content: "≈ " attr(data-sd-amz-orig);
+}

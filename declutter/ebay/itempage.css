@@ -1,0 +1,37 @@
+/* Declutter - ebay/itempage.css
+ * Item pages keep the pictures, title, seller line, price, condition,
+ * quantity, Buy It Now / Add to cart, shipping and delivery date, and
+ * "About this item" (item specifics and the description, its pictures
+ * smaller). content.js removes the leftover lines it can only find by text.
+ */
+.x-vi-evo-main-container__top-panel,
+.bottom-summary-panel-container,
+.x-evo-btf-seller-card-river,
+.x-evo-btf-river,
+.x-wtb-signals,
+.x-returns-minview,
+.d-payments-minview,
+.x-shop-with-confidence,
+.d-sell-now,
+.vi-evo-watch-share,
+.x-breadcrumb,
+.d-item-details-tab-header,
+.d-shipping-minview .section-title,
+.x-photos [class*="badge"],
+.x-photos .ux-image-carousel-item [class*="signal"],
+.x-price-section .x-additional-info,
+.x-price-section .x-price-transparency,
+.x-price-section [class*="ebay-plus"],
+.x-buybox-cta li:has([id*="watch" i], [class*="watch" i]),
+.x-evo-tabs-region .tabs__items {
+  display: none !important;
+}
+.d-item-description iframe#desc_ifr {
+  max-height: none !important;
+}
+
+/* 2.12.0: a little room under the header now that the breadcrumb is gone */
+.x-vi-evo-main-container .x-vi-evo-main-container__top-panel + *,
+[data-testid="x-vi-evo-main-container"] {
+  margin-top: 12px !important;
+}

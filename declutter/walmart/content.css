@@ -1,0 +1,108 @@
+/* Declutter - walmart/content.css
+ *
+ * shop/engine.js and walmart/content.js tag what to hide (data-sd-shop-*);
+ * each rule is keyed to a popup switch and follows it without a reload.
+ */
+
+/* Hide sponsored results and ads */
+html:not([data-sd-off~="walmartSponsored"]) :is(
+  [data-sd-shop-ad],
+  [data-testid="skyline-ad"],
+  [data-testid="sba-container"],
+  [data-testid*="sponsored" i],
+  [data-testid*="-ad-" i]
+) {
+  display: none !important;
+}
+
+/* Hide "Bestseller", "bought" / "sold" counts and "only N left" labels */
+html:not([data-sd-off~="walmartBadges"]) :is(
+  [data-sd-shop-badge],
+  [data-testid="badgeTagComponent"]
+) {
+  display: none !important;
+}
+
+/* Hide "was" prices, "% off" and "Save $…" */
+html:not([data-sd-off~="walmartListPrices"]) :is(
+  [data-sd-shop-was],
+  [data-testid="ugpp-was-price"],
+  [data-testid="was-price"]
+) {
+  display: none !important;
+}
+
+/* Hide recommendations ("You may also like", "Similar items", …) */
+html:not([data-sd-off~="walmartRecs"]) :is(
+  [data-sd-shop-rec]
+) {
+  display: none !important;
+}
+
+/* Hide the Sparky AI assistant */
+html:not([data-sd-off~="walmartSparky"]) :is(
+  [data-testid="sparky-fab-bubble"],
+  [data-testid="sparky-docked-panel-spacer"],
+  [data-testid^="sparky-panel"],
+  [data-testid^="sparky-chat"],
+  [data-testid="sparky-docked-panel"]
+) {
+  display: none !important;
+}
+
+/* Header: hide the department links bar and delivery banners */
+html:not([data-sd-off~="walmartHeader"]) :is(
+  [data-testid="sub-nav-links-container"],
+  [data-testid="global-intent-center-banner"],
+  [data-testid="language-selection-callout-dweb"],
+  [data-testid="depot-store-nudge"],
+  [data-testid="confirm-right-location-nudge"]
+) {
+  display: none !important;
+}
+
+/* Hide the footer */
+html:not([data-sd-off~="walmartFooter"]) :is(
+  footer,
+  [data-testid="responsive-footer-list"]
+) {
+  display: none !important;
+}
+
+/* Grayscale everything except product photos and videos */
+html:not([data-sd-off~="walmartGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+/* No animations */
+html:not([data-sd-off~="walmartAnimations"]) *,
+html:not([data-sd-off~="walmartAnimations"]) *::before,
+html:not([data-sd-off~="walmartAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rounded prices: the "≈" tag; point at it for the real price */
+html:not([data-sd-off~="walmartPrices"]) [data-sd-shop-orig]::after {
+  content: "≈";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: help;
+}
+html:not([data-sd-off~="walmartPrices"]) [data-sd-shop-orig]:hover::after {
+  content: "≈ " attr(data-sd-shop-orig);
+}

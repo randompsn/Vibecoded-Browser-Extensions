@@ -1,0 +1,25 @@
+/* Declutter - temu/home.css
+ * Home page: no feed, "Why choose Temu?", Lightning or Clearance deals.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 2. Home page                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Feed: the list itself, plus its title and category tabs */
+[data-td-feed],
+div:has(> #home_recommend_list) {
+  display: none !important;
+}
+
+/* "Why choose Temu?" green card (includes the notice row inside it) */
+section:has(a[href*="/whychoosetemu"]):not(:has(section)) {
+  display: none !important;
+}
+
+/* Lightning deals and Clearance deals, and the row that holds only them */
+#js-home-card-flash,
+#js-home-card-clear,
+section:has(> #js-home-card-flash, > #js-home-card-clear):not(:has(> :not(#js-home-card-flash, #js-home-card-clear))) {
+  display: none !important;
+}

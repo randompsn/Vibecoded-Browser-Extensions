@@ -1,0 +1,149 @@
+/* Declutter - tiktok/content.css (switches follow the popup live) */
+
+/* The For You and Explore feeds */
+html:not([data-sd-off~="ttFeed"])[data-sd-tt-page="feed"] :is(
+  #main-content-homepage_hot,
+  #main-content-explore_page,
+  #column-list-container,
+  [data-e2e="recommend-list-item-container"],
+  main [class*="DivOneColumnContainer"],
+  main [class*="DivExploreContainer"]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ttFeed"])[data-sd-tt-page="feed"] video {
+  display: none !important;
+}
+
+/* Comments */
+html:not([data-sd-off~="ttComments"]) :is(
+  [data-e2e="comment-list"],
+  [data-e2e="search-comment-container"],
+  [class*="DivCommentListContainer"],
+  [class*="DivCommentContainer"],
+  [class*="DivCommentMain"]
+) {
+  display: none !important;
+}
+
+/* Navigation: For You, Explore and LIVE (Following, Messages, Profile stay) */
+html:not([data-sd-off~="ttNav"]) :is(
+  [data-e2e="nav-foryou"],
+  [data-e2e="nav-explore"],
+  [data-e2e="nav-live"],
+  a[href="/live"],
+  a[href^="/live?"],
+  a[href="/explore"],
+  [data-e2e="nav-shop"]
+) {
+  display: none !important;
+}
+
+/* Suggested accounts and "You may like" lists */
+html:not([data-sd-off~="ttSuggested"]) :is(
+  [data-e2e="suggest-accounts"],
+  [data-e2e="recommend-list"],
+  [data-sd-tt-suggested]
+) {
+  display: none !important;
+}
+
+/* Counts: likes, comments, shares, saves, views, followers */
+html:not([data-sd-off~="ttCounts"]) :is(
+  [data-e2e="like-count"],
+  [data-e2e="comment-count"],
+  [data-e2e="share-count"],
+  [data-e2e="undefined-count"],
+  [data-e2e="collect-count"],
+  [data-e2e="video-views"],
+  [data-e2e="followers-count"],
+  [data-e2e="likes-count"],
+  [data-e2e="following-count"],
+  [data-e2e="browse-like-count"],
+  [data-e2e="browse-comment-count"]
+) {
+  visibility: hidden !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="ttGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  [role="button"]:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  h1, h2, h3, h4,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+
+
+/* ---------------- Added in 2.8.0 ---------------- */
+
+/* Video pages: related videos and the next / previous arrows */
+html:not([data-sd-off~="ttRelated"]) :is(
+  [data-e2e="video-detail-related-video"],
+  [data-e2e="feed-navigation-next"],
+  [data-e2e="feed-navigation-prev"],
+  [class*="DivVideoListContainer"]:has([data-e2e="recommend-list-item-container"])
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ttRelated"]):not([data-sd-tt-page="feed"]) [data-e2e="recommend-list-item-container"] {
+  display: none !important;
+}
+
+/* Profiles: Reposts, Favorites, Liked and Drama tabs */
+html:not([data-sd-off~="ttProfileTabs"]) :is(
+  [data-e2e="repost-tab"],
+  [data-e2e="favorites-tab"],
+  [data-e2e="liked-tab"],
+  [data-e2e="drama-tab"]
+) {
+  display: none !important;
+}
+
+/* Menu extras: Upload, Short drama, Get Coins */
+html:not([data-sd-off~="ttMenuExtras"]) :is(
+  [data-e2e="nav-upload"],
+  [data-e2e="nav-short-drama"],
+  [data-e2e="top-right-action-bar-get-coin"],
+  [data-e2e="get-coin"]
+) {
+  display: none !important;
+}
+
+/* The sound / music line under videos */
+html:not([data-sd-off~="ttMusic"]) :is(
+  [data-e2e="video-music"],
+  [data-e2e="browse-music"]
+) {
+  display: none !important;
+}
+
+/* Hashtag and "search" links in captions (the caption text stays) */
+html:not([data-sd-off~="ttTags"]) :is(
+  [data-e2e="video-desc"] a[href^="/tag/"],
+  [data-e2e="browse-video-desc"] a[href^="/tag/"],
+  [data-e2e="video-desc"] [data-e2e="search-common-link"],
+  [data-e2e="browse-video-desc"] [data-e2e="search-common-link"],
+  [data-e2e="search-comment-keyword"]
+) {
+  display: none !important;
+}
+
+/* Sign-up bar and log-in pop-ups when you're logged out */
+html:not([data-sd-off~="ttLoginPrompts"]) :is(
+  [data-e2e="bottom-sign-up"],
+  #login-modal,
+  [data-e2e="login-modal"],
+  [class*="DivModalMask"]:has([data-e2e="login-modal"], [data-e2e="login-title"])
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="ttLoginPrompts"]) body:has([data-e2e="login-modal"]) {
+  overflow: auto !important;
+}

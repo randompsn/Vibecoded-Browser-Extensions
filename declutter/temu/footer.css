@@ -1,0 +1,9 @@
+/* Declutter - temu/footer.css
+ * Footer: only Customer service and Help.
+ */
+
+/* Footer: pull the remaining columns together */
+[data-td-keeprow] {
+  justify-content: flex-start !important;
+  gap: 96px !important;
+}

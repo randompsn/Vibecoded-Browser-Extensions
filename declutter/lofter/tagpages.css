@@ -1,0 +1,147 @@
+/* Declutter - lofter/tagpages.css
+ * Tag pages: a grid of equal tiles, no 参与话题 / 浏览 / share icons.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 4. Tag pages: no 参与话题, 浏览 count, share icons or view toggle    */
+/*    (content.js leaves only the 参与 count in the header)            */
+/* ------------------------------------------------------------------ */
+
+#tagpageheader :is(.btns, .share, #j-activity-container, .itagbtn),
+.activc :is(.btns, .share, .viewcount, #j-activity-container),
+.itagbtn {
+  display: none !important;
+}
+
+/* Tag pages (list view) laid out as a grid of equal tiles. List view is
+   used because, unlike Lofter's picture grid, each post there carries its
+   tags, so hidden tags can be found. Sizes are set by the --ld-tile-*
+   variables just below. */
+:root {
+  --ld-tile-width: 260px;   /* narrowest a tile may be */
+  --ld-tile-ratio: 4 / 5;   /* width / height of a tile */
+  --ld-tile-picture: 200px; /* height of the picture at the top of a tile */
+}
+.g-bd:has(#tagpageheader) {
+  zoom: 1 !important;
+}
+.g-bd:has(#tagpageheader),
+.g-bd:has(#tagpageheader) > .g-bdc {
+  width: auto !important;
+  max-width: 1200px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.g-bdc:has(> #main > #tagpageheader) > #rside {
+  display: none !important;
+}
+#main:has(> #tagpageheader) {
+  float: none !important;
+  width: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ld-tile-width), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+#main:has(> #tagpageheader) > * {
+  grid-column: 1 / -1;
+}
+/* posts Lofter has collapsed itself take no tile */
+#main:has(> #tagpageheader) > .m-mlist[style*="height: 0"],
+#main:has(> #tagpageheader) > .m-mlist[style*="height:0"] {
+  display: none !important;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) {
+  grid-column: auto;
+  aspect-ratio: var(--ld-tile-ratio);
+  margin: 0 !important;
+  overflow: hidden;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) :is(.mlistcnt, .isay, .isaym) {
+  float: none !important;
+  width: auto !important;
+  height: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) :is(.isayt, .isayb, .mlistimg) {
+  display: none !important;
+}
+/* inside a tile: a plain card (Lofter's card frame is a picture drawn for the
+   wide layout); author on top, picture, the start of the text, then tags and
+   buttons at the bottom */
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .isaym {
+  display: flex !important;
+  flex-direction: column;
+  padding: 12px 14px !important;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .isaym > * {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100% !important;
+  width: auto !important;
+  float: none !important;
+  overflow: hidden;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .isaym > :is(.w-who, .w-opt) {
+  flex: none;
+  overflow: visible;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .isaym :is(.pic, .img, .imgc, .m-img, a):has(img) {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .isaym img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--ld-tile-picture) !important;
+  object-fit: cover;
+  float: none !important;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) :is(video, iframe) {
+  max-width: 100% !important;
+}
+/* bottom: a row (or two) of tags, then the buttons, each on its own line */
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .w-opt {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  height: auto !important;
+  margin-top: auto !important;
+  padding-top: 8px;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .w-opt > :is(.opta, .optb) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .w-opt > .opta {
+  max-height: 38px;
+  padding-left: 18px !important; /* room for Lofter's tag icon */
+  overflow: hidden;
+}
+#main:has(> #tagpageheader) > .m-mlist:has(a.publishernick) .w-opt .opti {
+  float: none !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* The 日榜 / 周榜 / 月榜 menu under 最热 opens above the posts */
+#tagpageheader,
+.g-bd5:has(.activc) {
+  position: relative;
+  z-index: 30;
+}

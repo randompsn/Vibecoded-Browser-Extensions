@@ -1,0 +1,20 @@
+/* Declutter - weee/base.css
+ * Always loaded on weee.com: sizes, and what content.js tags.
+ */
+
+:root {
+  --wd-promo-scale: 0.4;        /* promo images, relative to their original size */
+  --wd-card-scale: 0.75;        /* item cards, relative to their original size */
+  --wd-desc-image-width: 320px; /* widest a description image may be on item pages */
+  --wd-search-img: 150px;       /* item pictures on search results */
+  --wd-search-col: 190px;       /* narrowest a search result column may be */
+  --wd-suggest-img: 44px;       /* pictures in the suggestions under the search box */
+}
+
+/* Tagged by content.js */
+[data-wd-gray] {
+  filter: grayscale(1) !important;
+}
+[data-wd-hide] {
+  display: none !important;
+}

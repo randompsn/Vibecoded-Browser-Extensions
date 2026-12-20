@@ -1,0 +1,84 @@
+/* Declutter - common/facebook.css: the switches facebook shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="fbBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="fbNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="fbNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="fbNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="fbBlur"]) :is(
+  [role="feed"] img:not([height="40"]):not([height="32"]),
+  [role="feed"] video,
+  [role="dialog"] video
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="fbBlur"]) :is(
+  [role="feed"] img:not([height="40"]):not([height="32"]):hover,
+  [role="feed"] video:hover,
+  [role="dialog"] video:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="fbCommentNames"]) :is(
+  [role="article"][aria-label^="Comment by"] a[role="link"] > span,
+  [role="article"][aria-label^="Reply by"] a[role="link"] > span
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="fbCommentAvatars"]) :is(
+  [role="article"][aria-label^="Comment by"] svg[role="img"],
+  [role="article"][aria-label^="Reply by"] svg[role="img"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="fbReplies"]) :is(
+  [role="article"][aria-label^="Reply by"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="fbTopBar"]) :is(
+  [role="banner"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="fbLogo"]) :is(
+  [role="banner"] a[aria-label="Facebook"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="fbLogoLink"]) :is(
+  [role="banner"] a[aria-label="Facebook"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="fbSearchBox"]) :is(
+  [role="banner"] label:has(input[type="search"])
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="fbAnimations"]) *,
+html:not([data-sd-off~="fbAnimations"]) *::before,
+html:not([data-sd-off~="fbAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

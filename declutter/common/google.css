@@ -1,0 +1,55 @@
+/* Declutter - common/google.css: the switches google shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="gBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="gBlur"]) :is(
+  #rso img,
+  #rcnt img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="gBlur"]) :is(
+  #rso img:hover,
+  #rcnt img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="gLowercase"]) :is(
+  #rso h3
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="gLogo"]) :is(
+  #logo,
+  a#logo,
+  .logo
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="gLogoLink"]) :is(
+  #logo,
+  a#logo
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="gGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="gAnimations"]) *,
+html:not([data-sd-off~="gAnimations"]) *::before,
+html:not([data-sd-off~="gAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

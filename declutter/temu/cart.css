@@ -1,0 +1,21 @@
+/* Declutter - temu/cart.css
+ * Cart and checkout: only the items and the totals.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 12. Cart and checkout                                               */
+/* ------------------------------------------------------------------ */
+
+/* Header (benefits bar, logo, "All data is safeguarded"), breadcrumb,
+   footer and side toolbar */
+body:has([role="group"][aria-label="Order Summary"]) :is(#mainHeader, footer, #mainToolbar),
+html[data-td-checkout] :is(#mainHeader, footer, #mainToolbar),
+body:has([role="group"][aria-label="Order Summary"]) [role="main"] > div:first-child:not(:has([aria-label="Order Summary"])) {
+  display: none !important;
+}
+
+/* "Items you may want to add" and everything after it */
+#sc_rec_title,
+#sc_rec_title ~ * {
+  display: none !important;
+}

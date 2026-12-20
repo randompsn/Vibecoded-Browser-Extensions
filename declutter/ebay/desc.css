@@ -1,0 +1,7 @@
+/* Declutter - ebay/desc.css
+ * Inside the item description frame (itm.ebaydesc.com): smaller pictures.
+ */
+img {
+  max-width: var(--eb-desc-image-width, 320px) !important;
+  height: auto !important;
+}

@@ -1,0 +1,17 @@
+/* Declutter - tumblr/tabs.css
+ * Dashboard: no For you / Trending / Staff picks / What you missed tabs.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Algorithmic feeds                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Dashboard tabs that are recommendation feeds ("For you" and friends) */
+div:has(
+  > a[href="/dashboard/stuff_for_you"],
+  > a[href="/dashboard/trending"],
+  > a[href="/dashboard/staff_picks"],
+  > a[href="/dashboard/what_you_missed"]
+) {
+  display: none !important;
+}

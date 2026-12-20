@@ -1,0 +1,20 @@
+/* Declutter - amazon/cart.css
+ * Cart: only the items, the subtotal and Proceed to checkout. No top bar,
+ * card offer, Prime trial, saved / buy-again lists or footer (content.js
+ * also drops the free-shipping nudge, the gift boxes and Compare / Share).
+ */
+
+body:has(#sc-active-cart) :is(
+  #navbar-main,
+  #nav-main,
+  #navFooter,
+  #rhf,
+  #sc-new-upsell,
+  #sc-primeupsell-widget,
+  #sc-secondary-list,
+  #sc-about,
+  #sc-all-carts,
+  #nav-flyout-ewc
+) {
+  display: none !important;
+}

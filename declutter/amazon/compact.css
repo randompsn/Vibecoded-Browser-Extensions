@@ -1,0 +1,35 @@
+/* Declutter - amazon/compact.css
+ * Search results: smaller pictures, larger titles and prices (the sizes are
+ * in base.css).
+ */
+
+/* List layout: a narrow picture column */
+[data-component-type="s-search-result"] .puisg-row > .puisg-col:has(> .puisg-col-inner > [data-cy="image-container"]) {
+  flex: 0 0 var(--amz-result-img) !important;
+  width: var(--amz-result-img) !important;
+  max-width: var(--amz-result-img) !important;
+}
+/* Any layout: the picture itself */
+[data-component-type="s-search-result"] [data-cy="image-container"] img.s-image {
+  max-width: var(--amz-result-img) !important;
+  max-height: var(--amz-result-img) !important;
+  width: auto !important;
+  height: auto !important;
+}
+[data-component-type="s-search-result"] [data-cy="image-container"] :is(.aok-relative, .s-image-fixed-height, .s-image-square-aspect) {
+  height: auto !important;
+  max-height: var(--amz-result-img) !important;
+}
+
+/* Larger titles and prices */
+[data-component-type="s-search-result"] [data-cy="title-recipe"] :is(h2, h2 span, a) {
+  font-size: 17px !important;
+  line-height: 23px !important;
+}
+[data-component-type="s-search-result"] [data-cy="price-recipe"] .a-price:not([data-a-strike="true"]) .a-price-whole {
+  font-size: 26px !important;
+}
+[data-component-type="s-search-result"] [data-cy="price-recipe"] .a-price:not([data-a-strike="true"]) :is(.a-price-symbol, .a-price-fraction) {
+  font-size: 14px !important;
+  top: -0.6em !important;
+}

@@ -1,0 +1,15 @@
+/* Declutter - ebay/badges.css
+ * No "132 sold", "4+ watchers", "In 25 carts", "People want this", coupon
+ * lines; content.js tags them by their text.
+ */
+[data-sd-eb-social] {
+  display: none !important;
+}
+
+/* Item pages (2.12.0): "LAST ITEM AVAILABLE" and similar picture labels,
+   and the watcher count on the heart */
+[data-testid="x-ebay-signal"],
+.x-ebay-signal,
+.x-watch-heart-btn-text {
+  display: none !important;
+}

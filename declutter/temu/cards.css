@@ -1,0 +1,13 @@
+/* Declutter - temu/cards.css
+ * Item cards: no original ("was") prices.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 4. Item cards                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Original ("was") prices shown next to the actual price */
+[data-type="frontMarketPrice"],
+[data-type="marketPrice"] {
+  display: none !important;
+}

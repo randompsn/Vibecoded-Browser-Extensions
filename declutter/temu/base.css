@@ -1,0 +1,16 @@
+/* Declutter - temu/base.css
+ * Always loaded on temu.com: sizes, and what content.js tags.
+ */
+
+:root {
+  --td-card-width: 190px;        /* item cards in search and category lists */
+  --td-desc-width: 320px;        /* width of the pictures below "Product details" */
+}
+
+/* Tagged by content.js */
+[data-td-gray] {
+  filter: grayscale(1) !important;
+}
+[data-td-hide] {
+  display: none !important;
+}

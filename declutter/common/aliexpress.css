@@ -1,0 +1,14 @@
+/* Declutter - common/aliexpress.css: the switches aliexpress shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="aliexpressBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="aliexpressLowercase"]) :is(
+  #card-list h3,
+  h1[data-pl="product-title"]
+) {
+  text-transform: lowercase !important;
+}

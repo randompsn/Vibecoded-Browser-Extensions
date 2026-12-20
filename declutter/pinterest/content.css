@@ -1,0 +1,49 @@
+/* Declutter - pinterest/content.css (switches follow the popup live) */
+
+/* The home feed */
+html:not([data-sd-off~="pinHome"])[data-sd-pin-page="home"] :is(
+  [data-test-id="homefeed-feed"],
+  [data-test-id="homefeed"],
+  [role="main"] [data-test-id="masonry-container"],
+  [role="main"] .masonryContainer,
+  [role="main"] [data-test-id="today-tab-header"] ~ *
+) {
+  display: none !important;
+}
+
+/* "More to explore" / related pins under a pin */
+html:not([data-sd-off~="pinRelated"])[data-sd-pin-page="pin"] :is(
+  [data-test-id="relatedPins"],
+  [data-test-id="related-pins-feed"],
+  [data-test-id="more-to-explore"],
+  [role="main"] [data-test-id="masonry-container"],
+  [data-sd-pin-related]
+) {
+  display: none !important;
+}
+
+/* Promoted pins */
+html:not([data-sd-off~="pinAds"]) [data-sd-pin-ad] {
+  display: none !important;
+}
+
+/* Today / Explore tab and Shopping */
+html:not([data-sd-off~="pinNav"]) :is(a[href="/today/"], a[href^="/ideas/"], [data-test-id="today-tab"], a[href^="/shopping/"]) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="pinGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  [role="button"]:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  h1, h2, h3, h4,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+

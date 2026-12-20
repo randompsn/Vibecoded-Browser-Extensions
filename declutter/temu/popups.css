@@ -1,0 +1,15 @@
+/* Declutter - temu/popups.css
+ * No promotional pop-ups or floating coupon badge.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 5. Promotional pop-ups                                              */
+/* ------------------------------------------------------------------ */
+
+/* Spin wheels, coupon bundles, app-download offers: content.js tags them
+   [data-td-popup], then closes them so the page scroll is released.
+   Also the floating "Bonus coupons" badge and the pop-up it opens into. */
+[data-td-popup],
+#bg_pc_benefit_download_modal_container_id {
+  display: none !important;
+}

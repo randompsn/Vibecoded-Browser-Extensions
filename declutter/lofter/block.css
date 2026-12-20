@@ -1,0 +1,136 @@
+/* Declutter - lofter/block.css
+ * Hidden tags and users: block buttons, the × after tags, the cover on blocked posts.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 6. Hidden tags and users (content.js, settings in the toolbar       */
+/*    popup)                                                           */
+/* ------------------------------------------------------------------ */
+
+[data-ld-blocked] {
+  display: none !important;
+}
+.ld-block-btn {
+  margin-left: 12px;
+  color: inherit !important;
+  opacity: 0.6;
+  cursor: pointer;
+  font-size: 12px;
+}
+.ld-block-btn:hover {
+  opacity: 1;
+}
+.archiveitm .info .ld-block-btn {
+  float: right;
+  margin: 0 8px 0 0;
+  line-height: inherit;
+}
+.ld-block-btn.ld-block-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* The × after each tag that adds it to the list */
+.ld-tag-x {
+  display: inline-block;
+  margin: 0 6px 0 2px;
+  padding: 0 3px;
+  border-radius: 3px;
+  color: inherit !important;
+  font-size: 12px;
+  line-height: 14px;
+  text-decoration: none !important;
+  opacity: 0.45;
+  cursor: pointer;
+}
+.ld-tag-x:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.3);
+}
+
+/* "已屏蔽 … 撤销" note */
+#ld-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 2147483001;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #333;
+  color: #eee;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+#ld-toast[hidden] {
+  display: none;
+}
+#ld-toast a {
+  margin-left: 10px;
+  color: #9cf !important;
+}
+
+/* A single post on someone's blog: the 屏蔽作者 button, and the cover shown
+   when the post has a hidden tag or author */
+#ld-post-bar {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(40, 40, 40, 0.85);
+  color: #eee;
+  font-size: 13px;
+}
+#ld-post-bar .ld-block-btn {
+  margin: 0;
+  opacity: 0.85;
+}
+#ld-post-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #ddd;
+  font-size: 15px;
+}
+#ld-post-cover > div {
+  text-align: center;
+}
+#ld-post-cover button {
+  margin: 14px 6px 0;
+  padding: 7px 20px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #222;
+  color: #ddd;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 只看原创: reposts hidden (content.js) */
+[data-ld-repost] { display: none !important; }
+
+/* 折叠长文 */
+[data-ld-long]:not([data-ld-open]) .mlistcnt {
+  max-height: 600px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+.ld-long-btn {
+  display: block;
+  margin: 6px auto 10px;
+  padding: 4px 16px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ld-long-btn:hover { border-color: currentColor; }

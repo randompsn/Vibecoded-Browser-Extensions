@@ -1,0 +1,8 @@
+/* Declutter - tumblr/morefromblog.css
+ * No "More from @blog" under a single post.
+ */
+
+/* "More from @blog" under a single post */
+[data-timeline-id^="peepr-more-posts"] {
+  display: none !important;
+}

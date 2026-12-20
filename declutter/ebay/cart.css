@@ -1,0 +1,11 @@
+/* Declutter - ebay/cart.css
+ * Cart: no header, footer or extras; only the items and the totals.
+ * content.js hides what's left that isn't a cart item or the summary.
+ */
+html[data-sd-eb-cart] header.gh-header,
+html[data-sd-eb-cart] .gh-header,
+html[data-sd-eb-cart] footer.gh-footer,
+html[data-sd-eb-cart] .gh-footer,
+html[data-sd-eb-cart] .vl-flyout-nav {
+  display: none !important;
+}

@@ -1,0 +1,99 @@
+/* Declutter - bluesky/content.css
+ *
+ * Hooks are Bluesky's data-testid attributes, aria-labels and link targets;
+ * bluesky/content.js tags what can only be found by its text (the right
+ * column's Trending / suggestion blocks, "Suggested for you", the reply
+ * count) with data-sd-bsky-* attributes and marks the page on
+ * <html data-sd-bsky-page>. A rule written
+ * html:not([data-sd-off~="bskySomething"]) belongs to a switch in the
+ * toolbar popup; all of them follow the switch without a reload.
+ */
+
+/* ---------------- Home timeline ---------------- */
+
+html:not([data-sd-off~="bskyHome"])[data-sd-bsky-page="home"] :is(
+  [data-testid="HomeScreen"],
+  [data-testid="homeScreen"]
+) {
+  visibility: hidden !important;
+}
+
+/* Algorithmic feeds: only the Following tab stays (content.js opens it) */
+html:not([data-sd-off~="bskyDiscover"]) [data-sd-bsky-feedtab] {
+  display: none !important;
+}
+
+/* ---------------- Reposts ---------------- */
+
+html:not([data-sd-off~="bskyReposts"]) [data-testid^="feedItem-by-"]:has(a[aria-label^="Reposted by"]) {
+  display: none !important;
+}
+
+/* ---------------- Counts ---------------- */
+
+html:not([data-sd-off~="bskyCounts"]) :is(
+  [data-testid="likeCount"],
+  [data-testid="repostCount"],
+  [data-sd-bsky-count]
+) {
+  visibility: hidden !important;
+}
+
+/* ---------------- Verification badges ---------------- */
+
+html:not([data-sd-off~="bskyBadges"]) :is(
+  [aria-label="View this user's verifications"],
+  [aria-label*="verification" i][role="button"],
+  [data-sd-bsky-badge]
+) {
+  display: none !important;
+}
+
+/* ---------------- Trending and suggestions ---------------- */
+
+html:not([data-sd-off~="bskySidebar"]) [data-sd-bsky-rec] {
+  display: none !important;
+}
+
+/* ---------------- Navigation ---------------- */
+
+html:not([data-sd-off~="bskyNavChat"]) :is(
+  [data-sd-bsky-navitem="chat"]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="bskyNavMore"]) :is(
+  [data-sd-bsky-navitem="explore"],
+  [data-sd-bsky-navitem="feeds"],
+  [data-sd-bsky-navitem="lists"]
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="bskyGray"]) :is(
+  svg,
+  button:not(:has(img, video)),
+  [role="button"]:not(:has(img, video)),
+  [role="tab"],
+  a:not(:has(img, video)),
+  [role="link"]:not(:has(img, video)),
+  [dir="auto"]:not(:has(img, video)),
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+
+/* ---------------- No animations ---------------- */
+
+html:not([data-sd-off~="bskyAnimations"]) *,
+html:not([data-sd-off~="bskyAnimations"]) *::before,
+html:not([data-sd-off~="bskyAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

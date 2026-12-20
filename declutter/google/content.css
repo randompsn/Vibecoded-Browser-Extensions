@@ -1,0 +1,27 @@
+/* Declutter - google/content.css (Google Search; switches follow the popup live) */
+
+/* AI Overview / AI Mode answers at the top */
+html:not([data-sd-off~="gAI"])[data-sd-g-page="search"] :is([data-sd-g-ai], [data-subtree="aimc"], .YzCcne, [jsname="txosbe"]) {
+  display: none !important;
+}
+
+/* Sponsored results */
+html:not([data-sd-off~="gAds"])[data-sd-g-page="search"] :is(#tads, #tadsb, #bottomads, [data-text-ad], .commercial-unit-desktop-top, .commercial-unit-desktop-rhs, .cu-container, [data-sd-g-ad]) {
+  display: none !important;
+}
+
+/* People also ask */
+html:not([data-sd-off~="gPAA"])[data-sd-g-page="search"] :is([data-sd-g-paa], .related-question-pair) {
+  display: none !important;
+}
+
+/* Top stories, short videos, discussions and forums, "Things to know",
+   "People also search for", "What people are saying" and similar boxes */
+html:not([data-sd-off~="gBoxes"])[data-sd-g-page="search"] [data-sd-g-box] {
+  display: none !important;
+}
+
+/* "Trending searches" in the search box's drop-down */
+html:not([data-sd-off~="gTrending"]) [data-sd-g-trend] {
+  display: none !important;
+}

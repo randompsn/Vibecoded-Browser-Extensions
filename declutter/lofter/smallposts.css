@@ -1,0 +1,32 @@
+/* Declutter - lofter/smallposts.css
+ * Smaller dashboard posts, no avatar column.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 5. Smaller posts                                                    */
+/* ------------------------------------------------------------------ */
+
+html[data-ld-www] #main:not(:has(> #tagpageheader)) > .m-mlist {
+  zoom: var(--ld-post-scale);
+}
+html[data-ld-www] #m-postlst > .m-post {
+  zoom: var(--ld-tile-scale);
+}
+
+/* Posts in feeds: no avatar column (the post takes its place), no folded
+   corner that appears on hover, no 分享 link (热度 is tagged by content.js) */
+html[data-ld-www] #main > .m-mlist > .mlistimg {
+  display: none !important;
+}
+html[data-ld-www] #main > .m-mlist > .mlistcnt {
+  float: none !important;
+  width: auto !important;
+  margin-left: 0 !important;
+}
+html[data-ld-www] .m-mlist .isayt,
+html[data-ld-www] .m-mlist .isayc {
+  display: none !important;
+}
+html[data-ld-www] .opti-shareTo {
+  display: none !important;
+}

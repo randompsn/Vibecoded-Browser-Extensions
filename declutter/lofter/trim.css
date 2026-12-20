@@ -1,0 +1,92 @@
+/* Declutter - lofter/trim.css
+ * Top bar, notification counts, footers, right sidebar, publish bar and 猜你喜欢 trimmed.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 2. Top bar, footers, right sidebar                                  */
+/* ------------------------------------------------------------------ */
+
+/* Search box: no placeholder text (the "NEW" tag is hidden by content.js) */
+#lofter-top-bar input::placeholder {
+  color: transparent !important;
+}
+
+/* Notification counters and dots */
+#lofter-top-bar :is([class*="count-web"], [class*="dot" i], [class*="badge" i], [class*="unread" i]),
+.m-nav :is(.num, .count, .dot, .new) {
+  display: none !important;
+}
+
+/* Footers */
+#lofter-common-page-footer,
+[id*="page-footer"],
+.g-ft,
+body > footer,
+body > .footer,
+body > #footer {
+  display: none !important;
+}
+
+/* Right sidebar feeds and promos (content.js hides the rest of the sidebar
+   apart from the dashboard links you keep) */
+#rside :is(#activityRecommendbox, #sidebara4darea, #grelativetag, [id*="adbid"], a[href*="darenapply"]) {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Dashboard publish bar: text buttons, no 长文章 / 精品连载         */
+/* ------------------------------------------------------------------ */
+
+#publishPostBar li:has(> a[href*="/new/long"]),
+#publishPostBar #serialFeatureEntry {
+  display: none !important;
+}
+#publishBarArea,
+#publishPostBar {
+  height: auto !important;
+}
+#publishPostBar {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px !important;
+  box-sizing: border-box;
+}
+#publishPostBar > li {
+  float: none !important;
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+#publishPostBar > li.user a,
+#publishPostBar > li.user img {
+  display: block;
+  width: 40px !important;
+  height: 40px !important;
+}
+#publishPostBar a.publishlink {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 6px 16px !important;
+  background: none !important;
+  text-indent: 0 !important;
+  overflow: visible !important;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  color: #333 !important;
+  font-size: 15px !important;
+  line-height: 20px !important;
+  text-align: center;
+}
+#publishPostBar a.publishlink::before,
+#publishPostBar a.publishlink::after {
+  display: none !important;
+}
+
+/* "猜你喜欢" recommendations inside the dashboard feed */
+#main > .m-mlist:has(#guess-like, .guslk-area),
+#guess-like {
+  display: none !important;
+}

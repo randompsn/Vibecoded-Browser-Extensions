@@ -1,0 +1,61 @@
+/* Declutter - common/discord.css: the switches discord shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="discordBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="discordBlur"]) :is(
+  li[id^="chat-messages-"] [class*="imageWrapper"] img,
+  li[id^="chat-messages-"] video,
+  [id^="message-accessories-"] img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="discordBlur"]) :is(
+  li[id^="chat-messages-"] [class*="imageWrapper"] img:hover,
+  li[id^="chat-messages-"] video:hover,
+  [id^="message-accessories-"] img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="discordDates"]) :is(
+  li[id^="chat-messages-"] time,
+  [id^="message-timestamp-"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="discordCommentNames"]) :is(
+  [id^="message-username-"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="discordCommentAvatars"]) :is(
+  li[id^="chat-messages-"] img[class*="avatar"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="discordReplies"]) :is(
+  [id^="message-reply-context-"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="discordGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select, td, th):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+html:not([data-sd-off~="discordAnimations"]) *,
+html:not([data-sd-off~="discordAnimations"]) *::before,
+html:not([data-sd-off~="discordAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,103 @@
+/* Declutter - etsy/content.css
+ *
+ * shop/engine.js and etsy/content.js tag what to hide (data-sd-shop-*);
+ * each rule is keyed to a popup switch and follows it without a reload.
+ */
+
+/* Hide sponsored results and ads */
+html:not([data-sd-off~="etsySponsored"]) :is(
+  [data-sd-shop-ad],
+  li:has(h3[id^="ad-listing-title-"]),
+  div.v2-listing-card:has(h3[id^="ad-listing-title-"])
+) {
+  display: none !important;
+}
+
+/* Hide "Bestseller", "bought" / "sold" counts and "only N left" labels */
+html:not([data-sd-off~="etsyBadges"]) :is(
+  [data-sd-shop-badge],
+  clg-signal,
+  [class*="star-seller" i],
+  [data-sd-shop-page="search"] .v2-listing-card .wt-badge
+) {
+  display: none !important;
+}
+
+/* Hide "was" prices, "% off" and "Save $…" */
+html:not([data-sd-off~="etsyListPrices"]) :is(
+  [data-sd-shop-was],
+  p.search-collage-original-price,
+  [data-sd-shop-page="item"] [data-selector="price-only"] .wt-text-strikethrough
+) {
+  display: none !important;
+}
+
+/* Hide recommendations ("You may also like", "Similar items", …) */
+html:not([data-sd-off~="etsyRecs"]) :is(
+  [data-sd-shop-rec],
+  [data-sd-shop-page="item"] .recs-appears-logger,
+  [data-sd-shop-page="item"] [data-appears-component-name*="recs" i]
+) {
+  display: none !important;
+}
+
+/* Search: no videos playing on listings */
+html:not([data-sd-off~="etsyVideos"]) :is(
+  .v2-listing-card video,
+  .listing-video-responsive-container
+) {
+  display: none !important;
+}
+
+/* Hide the category bar under the search box */
+html:not([data-sd-off~="etsyCatNav"]) :is(
+  .cat-nav,
+  [data-ui="cat-nav"]
+) {
+  display: none !important;
+}
+
+/* Hide the footer */
+html:not([data-sd-off~="etsyFooter"]) :is(
+  footer
+) {
+  display: none !important;
+}
+
+/* Grayscale everything except product photos and videos */
+html:not([data-sd-off~="etsyGray"]) body :is(div, span, p, a, button, li, section, header, nav, footer, label, h1, h2, h3, h4, h5, svg, input, select):not(:has(img, video, picture, canvas)) {
+  filter: grayscale(1) !important;
+}
+
+/* No animations */
+html:not([data-sd-off~="etsyAnimations"]) *,
+html:not([data-sd-off~="etsyAnimations"]) *::before,
+html:not([data-sd-off~="etsyAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rounded prices: the "≈" tag; point at it for the real price */
+html:not([data-sd-off~="etsyPrices"]) [data-sd-shop-orig]::after {
+  content: "≈";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: help;
+}
+html:not([data-sd-off~="etsyPrices"]) [data-sd-shop-orig]:hover::after {
+  content: "≈ " attr(data-sd-shop-orig);
+}

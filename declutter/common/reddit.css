@@ -1,0 +1,88 @@
+/* Declutter - common/reddit.css: the switches reddit shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="rdBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="rdNoInfinite"]) :is(
+  [data-sd-c-later]
+) {
+  display: none !important;
+}
+html:not([data-sd-off~="rdNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="rdNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="rdBlur"]) :is(
+  shreddit-post img:not([alt*="icon" i]),
+  shreddit-post video,
+  shreddit-post shreddit-player
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="rdBlur"]) :is(
+  shreddit-post img:not([alt*="icon" i]):hover,
+  shreddit-post video:hover,
+  shreddit-post shreddit-player:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="rdDates"]) :is(
+  faceplate-timeago,
+  shreddit-post time,
+  shreddit-comment time
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="rdLowercase"]) :is(
+  shreddit-post [slot="title"],
+  h1[slot="title"]
+) {
+  text-transform: lowercase !important;
+}
+
+html:not([data-sd-off~="rdCommentNames"]) :is(
+  shreddit-comment [slot="commentMeta"] a[href^="/user/"],
+  shreddit-comment faceplate-hovercard,
+  shreddit-comment [slot="authorName"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="rdReplies"]) :is(
+  shreddit-comment shreddit-comment,
+  shreddit-comment faceplate-partial[loading="action"]
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="rdTopBar"]) :is(
+  reddit-header-large,
+  header.v2
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="rdLogo"]) :is(
+  #reddit-logo,
+  reddit-header-large a[aria-label="Home"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="rdLogoLink"]) :is(
+  #reddit-logo,
+  reddit-header-large a[aria-label="Home"]
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="rdSearchBox"]) :is(
+  reddit-search-large,
+  faceplate-search-input
+) {
+  visibility: hidden !important;
+}

@@ -1,0 +1,28 @@
+/* Declutter - weee/itempage.css
+ * Item pages: extra sections removed, smaller description images.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 5. Item pages                                                       */
+/* ------------------------------------------------------------------ */
+
+/* 相关产品, 经常一起购买, 产品概要, 视频, 为你推荐 */
+[data-testid="wid-pdp-related-list"],
+[data-testid="wid-pdp-buy-together-list"],
+[data-testid="wid-pdp-summary"],
+[data-testid="wid-pdp-video-list"],
+#pdp-video-list,
+[data-testid="wid-pdp-recommend-for-you"] {
+  display: none !important;
+}
+
+/* 定期购 / 开启自动配送 button under 加入购物车, with its "额外省5%" label */
+div:has(> div > [data-testid^="btn-subscribe-status"]) {
+  display: none !important;
+}
+
+/* Smaller images in the description (描述) section */
+[data-testid="wid-pdp-description"] img {
+  max-width: var(--wd-desc-image-width) !important;
+  height: auto !important;
+}

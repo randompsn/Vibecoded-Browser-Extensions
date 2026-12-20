@@ -1,0 +1,14 @@
+/* Declutter - temu/search.css
+ * Search: only the Filters button, no "Related searches".
+ */
+
+/* ------------------------------------------------------------------ */
+/* 10. Search results                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Filter bar: only the "Filters" button (content.js marks it); no
+   sort / category / deal chips, no slider arrows */
+[data-td-filterbar] > li:not([data-td-keep]),
+.splide:has([data-td-filterbar]) .splide__arrows {
+  display: none !important;
+}

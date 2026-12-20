@@ -1,0 +1,14 @@
+/* Declutter - temu/toolbar.css
+ * No Messages / Feedback side buttons.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 6. Side toolbar                                                     */
+/* ------------------------------------------------------------------ */
+
+/* Messages and Feedback (the "Top" button stays) */
+#mainToolbar > div:has(#bg-chat-entry),
+#mainToolbar > div:has([aria-label="Feedback" i]),
+#bg-chat-popup-container {
+  display: none !important;
+}

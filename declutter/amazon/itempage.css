@@ -1,0 +1,18 @@
+/* Declutter - amazon/itempage.css
+ * Product pages: content.js keeps only the pictures, title, price, options,
+ * delivery date, stock, quantity, Add to cart and the product details and
+ * description; this hides the category path above them and makes the
+ * description's pictures smaller.
+ */
+
+#wayfinding-breadcrumbs_feature_div,
+#above-dp-container {
+  display: none !important;
+}
+
+#aplus_feature_div img,
+#aplus img,
+#productDescription img {
+  max-width: var(--amz-desc-image-width) !important;
+  height: auto !important;
+}

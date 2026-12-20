@@ -1,0 +1,44 @@
+/* Declutter - amazon/base.css
+ * Always loaded on amazon.com.
+ */
+
+/* Tagged by content.js: carousels and video blocks mixed into search results */
+[data-sd-amz-hide] {
+  display: none !important;
+}
+
+:root {
+  --amz-result-img: 140px;        /* product pictures in search results */
+  --amz-desc-image-width: 320px;  /* widest a picture in a product description may be */
+}
+
+/* Tagged by content.js: grayscale (whole-page gray, promos) and the parts
+   of product pages left out */
+[data-sd-amz-gray] {
+  filter: grayscale(1) !important;
+}
+[data-sd-amz-trim] {
+  display: none !important;
+}
+
+/* Layering (2.13.0). The home page cards and carousel arrows (z-index 100)
+   came out on top of the Account menu, the search suggestions and the dim
+   cover behind them. Keep the whole top bar and its menus above the page,
+   and drop the dim cover, which only half covered the page anyway. */
+#navbar-main,
+header#navbar-main,
+#navbar {
+  position: relative;
+  z-index: 1000 !important;
+}
+#nav-flyout-anchor,
+#nav-flyout-searchAjax,
+.nav-flyout,
+.s-suggestion-container,
+#nav-search .autocomplete-results-container {
+  z-index: 1001 !important;
+}
+#nav-cover,
+.nav-cover {
+  display: none !important;
+}

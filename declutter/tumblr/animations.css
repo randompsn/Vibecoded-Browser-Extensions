@@ -1,0 +1,17 @@
+/* Declutter - tumblr/animations.css
+ * No animations.
+ */
+
+/* ------------------------------------------------------------------ */
+/* No smooth animations: hovers, menus and state changes are instant   */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

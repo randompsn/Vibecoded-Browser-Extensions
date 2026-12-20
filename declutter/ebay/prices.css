@@ -1,0 +1,26 @@
+/* Declutter - ebay/prices.css
+ * The "≈" tag on rounded prices; hover it for the real price.
+ */
+[data-sd-eb-orig] {
+  pointer-events: none;
+}
+[data-sd-eb-orig]::after {
+  content: "≈";
+  pointer-events: auto;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.3);
+  color: inherit;
+  font-size: 12px !important;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: help;
+}
+[data-sd-eb-orig]:hover::after {
+  content: "≈ " attr(data-sd-eb-orig);
+}

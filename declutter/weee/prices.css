@@ -1,0 +1,34 @@
+/* Declutter - weee/prices.css
+ * The "≈" original-price tag on rounded prices (content.js rounds them).
+ */
+
+/* Original-price tag. content.js puts the real price in data-wd-orig when a
+   price was rounded up by more than one cent. The tag is a small "≈" pill
+   after the rounded price; hovering the pill (not the price or the card)
+   shows the real price next to it. */
+[data-wd-orig] {
+  pointer-events: none; /* only the pill reacts to the mouse */
+}
+[data-wd-orig]::after {
+  content: "≈";
+  pointer-events: auto;
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.28);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: help;
+}
+[data-wd-orig]:hover::after {
+  content: "≈ " attr(data-wd-orig);
+}

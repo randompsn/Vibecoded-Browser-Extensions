@@ -1,0 +1,25 @@
+/* Declutter - amazon/home.css
+ * An empty home page.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 5. Home page, navigation, footer                                    */
+/* ------------------------------------------------------------------ */
+
+/* Home page: everything under the top bar */
+html[data-sd-amz-home] #pageContent,
+html[data-sd-amz-home] #gw-layout,
+html[data-sd-amz-home] #gw-desktop-herotator,
+html[data-sd-amz-home] #desktop-banner,
+html[data-sd-amz-home] [id^="desktop-grid"],
+html[data-sd-amz-home] [id^="desktop-btf"],
+html[data-sd-amz-home] .gw-col,
+html[data-sd-amz-home] #rhf,
+/* 2026 home ("gwm" dashboard): hero, deal windows, card rows */
+html[data-sd-amz-home] #gwm-Deck,
+html[data-sd-amz-home] #gwm-window-layout,
+html[data-sd-amz-home] #gwm-dashboard-container-wrapper,
+html[data-sd-amz-home] .gwm-widget,
+html[data-sd-amz-home] [id^="gwm-Deck"] {
+  display: none !important;
+}

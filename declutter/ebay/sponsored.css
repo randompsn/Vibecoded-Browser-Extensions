@@ -1,0 +1,9 @@
+/* Declutter - ebay/sponsored.css
+ * Sponsored results (content.js reads eBay's hidden "Sponsored" label) and
+ * the sponsored store banner above the results.
+ */
+[data-sd-eb-sponsored],
+#mainContent > .s-answer-region:has([id^="placement"], [class*="placement"]),
+.srp-rail__right > .s-answer-region:has([id^="placement"], [class*="placement"]) {
+  display: none !important;
+}

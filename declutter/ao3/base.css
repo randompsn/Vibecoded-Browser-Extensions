@@ -1,0 +1,167 @@
+/* Declutter - ao3/base.css (Archive of Our Own)
+ * Every rule here follows its popup switch without a reload (<html data-sd-off>).
+ */
+:root {
+  --ao3-bg: #18181a; --ao3-card: #202023; --ao3-field: #26262a; --ao3-line: #313136;
+  --ao3-fg: #e1e1e4; --ao3-muted: #9a9aa0; --ao3-link: #e2e2e6; --ao3-accent: #c98b8b;
+}
+
+/* home page: hidden for the moment before it opens the page you chose (home.js) */
+html[data-ao3-going] body { visibility: hidden !important; }
+
+/* ---------------- hidden tags and authors ---------------- */
+html:not([data-sd-off~="ao3Block"]):not([data-ao3-show-hidden]) li.blurb[data-ao3-blocked],
+html:not([data-sd-off~="ao3Block"]) #work-filters li[data-ao3-blocked],
+html:not([data-sd-off~="ao3Block"]) form.filters li[data-ao3-blocked] {
+  display: none !important;
+}
+html[data-ao3-show-hidden] li.blurb[data-ao3-blocked] { opacity: 0.45; }
+#ao3-hidden-note { margin: 0.5em 0 1em; font-size: 0.9em; opacity: 0.75; }
+#ao3-hidden-note a { cursor: pointer; }
+html[data-sd-off~="ao3Block"] #ao3-hidden-note,
+html[data-sd-off~="ao3Block"] #ao3-cover { display: none !important; }
+
+/* A work page whose hidden warnings / additional tags are still being checked (at most 5 s) */
+html[data-ao3-checking] #workskin { visibility: hidden !important; }
+
+/* A work page with a hidden tag: everything under the cover waits */
+html[data-ao3-cover]:not([data-sd-off~="ao3Block"]) #main > :not(#ao3-cover) { display: none !important; }
+#ao3-cover { margin: 3em auto; max-width: 30em; padding: 1.5em; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px; text-align: center; }
+#ao3-cover p { margin: 0 0 1em; }
+#ao3-cover button { cursor: pointer; }
+
+/* × after tags, "Hide author" */
+.ao3-tag-x {
+  display: inline-block; margin: 0 2px 0 3px; padding: 0 3px; border: 0 !important; border-radius: 3px;
+  font-size: 0.85em; line-height: 1.2; text-decoration: none !important; opacity: 0.4; cursor: pointer;
+}
+.ao3-tag-x:hover { opacity: 1; background: rgba(128, 128, 128, 0.3); }
+.ao3-hide-author { margin-left: 0.8em; font-size: 0.75em; font-weight: normal; opacity: 0.55; border: 0 !important; cursor: pointer; }
+.ao3-hide-author:hover { opacity: 1; }
+html[data-sd-off~="ao3QuickBlock"] :is(.ao3-tag-x, .ao3-hide-author),
+html[data-sd-off~="ao3Block"] :is(.ao3-tag-x, .ao3-hide-author) { display: none !important; }
+
+#ao3-toast {
+  position: fixed; left: 24px; bottom: 24px; z-index: 2147483001; padding: 10px 16px; border-radius: 8px;
+  background: #2a2a2e; color: #eee; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+#ao3-toast a { color: #fff; text-decoration: underline; cursor: pointer; }
+
+/* ---------------- long tag lists fold ---------------- */
+html:not([data-sd-off~="ao3FoldTags"]) ul.tags:not([data-ao3-unfolded]) > li[data-ao3-fold] { display: none !important; }
+html[data-sd-off~="ao3FoldTags"] li.ao3-more { display: none !important; }
+li.ao3-more a { opacity: 0.7; border: 0 !important; cursor: pointer; }
+
+/* ---------------- counts ---------------- */
+html:not([data-sd-off~="ao3Stats"]) dl.stats :is(dt.kudos, dd.kudos, dt.hits, dd.hits, dt.bookmarks, dd.bookmarks, dt.comments, dd.comments) {
+  display: none !important;
+}
+
+/* ---------------- comments and kudos list on work pages ---------------- */
+html:not([data-sd-off~="ao3Comments"]) :is(#feedback #comments_placeholder, #show_comments_link, #show_comments_link_top, #kudos, #add_comment_placeholder, #feedback .comment.reply) {
+  display: none !important;
+}
+
+/* ---------------- trim ---------------- */
+html:not([data-sd-off~="ao3Trim"]) :is(#footer, .announcement, .announcement.group, #main > .flash.notice:empty) {
+  display: none !important;
+}
+
+/* ---------------- smaller listings ---------------- */
+html:not([data-sd-off~="ao3Small"]) li.blurb { padding: 0.6em 0.75em !important; margin-bottom: 0.4em !important; }
+html:not([data-sd-off~="ao3Small"]) li.blurb blockquote.summary { font-size: 0.92em; margin: 0.4em 0 0.4em 1.5em !important; }
+html:not([data-sd-off~="ao3Small"]) li.blurb :is(ul.tags, h5.fandoms) { font-size: 0.92em; }
+
+/* ---------------- dark mode ---------------- */
+html:not([data-sd-off~="ao3Dark"]) { color-scheme: dark; background: var(--ao3-bg) !important; }
+html:not([data-sd-off~="ao3Dark"]) :is(body, #outer, #inner, #main, .wrapper, #workskin, .preface, .userstuff, .module, .listbox, .index .group, dl.meta, .dashboard, .splash .module) {
+  background: var(--ao3-bg) !important; color: var(--ao3-fg) !important; border-color: var(--ao3-line) !important; box-shadow: none !important;
+}
+html:not([data-sd-off~="ao3Dark"]) :is(li.blurb, .listbox, dl.work.meta, .notes, .summary.module, fieldset, .comment, #feedback li.comment) {
+  background: var(--ao3-card) !important; border-color: var(--ao3-line) !important; box-shadow: none !important;
+}
+html:not([data-sd-off~="ao3Dark"]) :is(#main, #inner) :is(h1, h2, h3, h4, h5, h6, p, dt, dd, li, span, blockquote, legend, label, th, td, div):not(#workskin *, ul.required-tags *) {
+  color: inherit;
+  border-color: var(--ao3-line);
+}
+/* text AO3 hides by making it transparent: the labels inside the rating /
+   warning squares and the screen-reader headings must stay hidden */
+html:not([data-sd-off~="ao3Dark"]) :is(.blurb span.text, ul.required-tags span.text, .landmark, .landmark a, ul#skiplinks) {
+  color: transparent !important;
+}
+html:not([data-sd-off~="ao3Dark"]) a,
+html:not([data-sd-off~="ao3Dark"]) a:visited { color: var(--ao3-link) !important; border-bottom-color: var(--ao3-line) !important; }
+html:not([data-sd-off~="ao3Dark"]) a.tag { color: var(--ao3-muted) !important; }
+html:not([data-sd-off~="ao3Dark"]) a.tag:hover,
+html:not([data-sd-off~="ao3Dark"]) a:hover { color: #fff !important; background: transparent !important; }
+html:not([data-sd-off~="ao3Dark"]) li.warnings a.tag { color: var(--ao3-accent) !important; }
+html:not([data-sd-off~="ao3Dark"]) #header { background: #141416 !important; border-color: var(--ao3-line) !important; }
+html:not([data-sd-off~="ao3Dark"]) #header :is(.primary, ul.primary) { background: #1d1d20 !important; background-image: none !important; box-shadow: none !important; border-color: var(--ao3-line) !important; }
+html:not([data-sd-off~="ao3Dark"]) #header :is(.primary, .menu, .dropdown) :is(a, li, span) { color: var(--ao3-fg) !important; background-color: transparent !important; }
+html:not([data-sd-off~="ao3Dark"]) #header .menu { background: var(--ao3-card) !important; border-color: var(--ao3-line) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important; }
+html:not([data-sd-off~="ao3Dark"]) #header .heading :is(a, sup) { color: var(--ao3-fg) !important; }
+html:not([data-sd-off~="ao3Dark"]) #header .heading img.logo { filter: grayscale(1) brightness(1.6); }
+html:not([data-sd-off~="ao3Dark"]) #footer { background: #141416 !important; color: var(--ao3-muted) !important; border-color: var(--ao3-line) !important; }
+html:not([data-sd-off~="ao3Dark"]) :is(input, select, textarea, .autocomplete, .ui-autocomplete) {
+  background: var(--ao3-field) !important; color: var(--ao3-fg) !important; border-color: var(--ao3-line) !important; box-shadow: none !important;
+}
+html:not([data-sd-off~="ao3Dark"]) :is(button, input[type="submit"], input[type="button"], .actions a, .actions input, .actions label, .action, ol.pagination a, ol.pagination span, .current) {
+  background: var(--ao3-field) !important; background-image: none !important; color: var(--ao3-fg) !important;
+  border: 1px solid var(--ao3-line) !important; box-shadow: none !important; text-shadow: none !important;
+}
+html:not([data-sd-off~="ao3Dark"]) :is(.actions a:hover, button:hover, input[type="submit"]:hover, ol.pagination a:hover) { border-color: var(--ao3-muted) !important; }
+html:not([data-sd-off~="ao3Dark"]) :is(.current, ol.pagination .current) { background: #34343a !important; }
+html:not([data-sd-off~="ao3Dark"]) :is(blockquote, .userstuff blockquote) { border-color: var(--ao3-line) !important; color: inherit !important; }
+html:not([data-sd-off~="ao3Dark"]) :is(.datetime, dl.stats, .count, .byline) { color: var(--ao3-muted) !important; }
+html:not([data-sd-off~="ao3Dark"]) hr { border-color: var(--ao3-line) !important; }
+html:not([data-sd-off~="ao3Dark"]) ::selection { background: #4a4a52; color: #fff; }
+html:not([data-sd-off~="ao3Dark"]) :is(.flash, .notice, .caution, .error) { background: var(--ao3-card) !important; color: var(--ao3-fg) !important; border-color: var(--ao3-line) !important; }
+/* the rating / warning squares keep their colours but sit softer on dark */
+html:not([data-sd-off~="ao3Dark"]) ul.required-tags { opacity: 0.85; }
+
+/* ---------------- works you've read ---------------- */
+html:not([data-sd-off~="ao3MarkRead"]) li.blurb[data-ao3-read] h4.heading > a:first-child::after {
+  content: "✓ read";
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.7em;
+  font-weight: normal;
+  vertical-align: middle;
+  opacity: 0.55;
+}
+
+/* ---------------- reader mode (work pages) ---------------- */
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #workskin .userstuff {
+  font-family: var(--ao3r-font) !important;
+  font-size: var(--ao3r-size) !important;
+  line-height: var(--ao3r-line) !important;
+  max-width: var(--ao3r-width) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #workskin .userstuff :is(p, li, blockquote, div) {
+  font-family: inherit;
+  line-height: inherit;
+}
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #workskin :is(.preface, .chapter.preface) {
+  max-width: var(--ao3r-width);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* AO3's header folds to a thin strip; point at the top of the window to open it */
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #header {
+  max-height: 10px;
+  overflow: hidden;
+  opacity: 0.25;
+  transition: max-height 0.2s, opacity 0.2s;
+}
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #header:hover,
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #header:focus-within {
+  max-height: 400px;
+  overflow: visible;
+  opacity: 1;
+}
+html[data-ao3-reader]:not([data-sd-off~="ao3Reader"]) #footer { display: none !important; }

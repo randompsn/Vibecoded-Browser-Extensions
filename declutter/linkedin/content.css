@@ -1,0 +1,68 @@
+/* Declutter - linkedin/content.css (switches follow the popup live) */
+
+/* The home feed on /feed */
+html:not([data-sd-off~="liFeed"])[data-sd-li-page="feed"] :is(
+  main .scaffold-finite-scroll,
+  main [data-finite-scroll-hotkey-context="FEED"],
+  main .feed-shared-update-v2,
+  main [data-id^="urn:li:activity"],
+  main .feed-sort-toggle-dsa__wrapper,
+  main .artdeco-dropdown:has(.feed-sort-toggle-dsa__text)
+) {
+  display: none !important;
+}
+
+/* Counts: reactions, comments, reposts, profile viewers, post impressions, followers */
+html:not([data-sd-off~="liMetrics"]) :is(
+  .social-details-social-counts,
+  .social-details-social-activity .social-details-social-counts,
+  .feed-identity-widget-item__stat,
+  .feed-left-nav-common-module__stat,
+  .update-components-actor__sub-description-link,
+  .pv-top-card--list-bullet,
+  [data-sd-li-count]
+) {
+  visibility: hidden !important;
+}
+
+/* Ads: promoted posts, ads in the right column and banners */
+html:not([data-sd-off~="liAds"]) :is(
+  [data-sd-li-ad],
+  .ad-banner-container,
+  .ads-container,
+  .ad-banner,
+  section.ad-banner-container,
+  aside .artdeco-card:has(iframe[title*="advertisement" i]),
+  aside [data-ad-banner],
+  .premium-upsell-link,
+  .premium-upsell-link--long,
+  [data-test-premium-upsell]
+) {
+  display: none !important;
+}
+
+/* LinkedIn News, Today's puzzles, "Add to your feed" and other suggestions in the side columns */
+html:not([data-sd-off~="liNews"]) :is(
+  #feed-news-module,
+  .news-module,
+  .feed-follows-module,
+  [data-sd-li-side]
+) {
+  display: none !important;
+}
+
+/* ---------------- Grayscale interface, pictures in colour ---------------- */
+
+html:not([data-sd-off~="liGray"]) :is(
+  svg,
+  button:not(:has(img, picture, video, canvas)),
+  [role="button"]:not(:has(img, picture, video, canvas)),
+  a:not(:has(img, picture, video, canvas)),
+  span:not(:has(img, picture, video, canvas)),
+  h1, h2, h3, h4,
+  input,
+  textarea
+) {
+  filter: grayscale(1) !important;
+}
+

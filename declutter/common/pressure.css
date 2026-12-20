@@ -1,0 +1,2 @@
+/* Declutter - common/pressure.css: urgency notices and "bought together" boxes (common/pressure.js) */
+[data-sd-pressure] { display: none !important; }

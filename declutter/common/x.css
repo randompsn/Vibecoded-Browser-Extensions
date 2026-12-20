@@ -1,0 +1,70 @@
+/* Declutter - common/x.css: the switches x shares with YouTube (2.10.0). */
+
+html:not([data-sd-off~="xBlockList"]) :is(
+  [data-sd-c-blocked]
+) {
+  display: none !important;
+}
+
+/* Posts after the first page stay in place but out of sight (x/content.js
+   cuts the list off there). Taking them out of the list made X load more
+   for ever. */
+html:not([data-sd-off~="xNoInfinite"]) [data-testid="primaryColumn"] [data-sd-c-later] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html:not([data-sd-off~="xNoInfinite"]) [data-sd-c-notice] { position: fixed; z-index: 2147483000; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: #1b1d22; color: #e8e8ea; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+html[data-sd-off~="xNoInfinite"] [data-sd-c-notice] { display: none !important; }
+
+html:not([data-sd-off~="xBlur"]) :is(
+  [data-testid="tweetPhoto"] img,
+  [data-testid="tweetPhoto"] video,
+  [data-testid="videoPlayer"] video,
+  [data-testid="card.wrapper"] img
+) {
+  filter: blur(16px) !important;
+}
+html:not([data-sd-off~="xBlur"]) :is(
+  [data-testid="tweetPhoto"] img:hover,
+  [data-testid="tweetPhoto"] video:hover,
+  [data-testid="videoPlayer"] video:hover,
+  [data-testid="card.wrapper"] img:hover
+) {
+  filter: none !important;
+}
+
+html:not([data-sd-off~="xDates"]) :is(
+  article time,
+  article a[href*="/status/"]:has(> time)
+) {
+  display: none !important;
+}
+
+html:not([data-sd-off~="xLogo"]) :is(
+  header[role="banner"] h1
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="xLogoLink"]) :is(
+  header[role="banner"] h1 a
+) {
+  pointer-events: none !important;
+}
+
+html:not([data-sd-off~="xSearchBox"]) :is(
+  [data-testid="sidebarColumn"] form[role="search"],
+  [data-testid="sidebarColumn"] [role="search"]
+) {
+  visibility: hidden !important;
+}
+
+html:not([data-sd-off~="xAnimations"]) *,
+html:not([data-sd-off~="xAnimations"]) *::before,
+html:not([data-sd-off~="xAnimations"]) *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

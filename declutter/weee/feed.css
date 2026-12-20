@@ -1,0 +1,11 @@
+/* Declutter - weee/feed.css
+ * No home page feed (content.js tags it).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 3. Home page feed (tagged by content.js)                            */
+/* ------------------------------------------------------------------ */
+
+[data-wd-feed] {
+  display: none !important;
+}

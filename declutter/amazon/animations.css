@@ -1,0 +1,13 @@
+/* Declutter - amazon/animations.css
+ * No transitions.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. No transitions                                                   */
+/* ------------------------------------------------------------------ */
+
+*, *::before, *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
