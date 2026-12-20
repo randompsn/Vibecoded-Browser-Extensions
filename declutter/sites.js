@@ -21,6 +21,8 @@
  *                               while that switch is off
  *
  * The site itself has a switch too: its id in sdOff turns all of it off.
+ * SD_CATEGORIES (below the sites) sorts the sites in the popup by what they
+ * are for. Add a new site's id there too; one left out is listed under Other.
  * settings.js is loaded first on every site: background.js puts it at the
  * start of the site's first document_start entry.
  */
@@ -1011,4 +1013,16 @@ self.SD_SITES = [
       { css: ['lyft/content.css'], js: ['common/watch.js', 'shop/engine.js', 'common/engine.js', 'lyft/content.js'], runAt: 'document_start' }
     ]
   }
+];
+
+// The popup's headings, in order, and the sites under each.
+self.SD_CATEGORIES = [
+  { title: 'Social media', sites: ['x', 'instagram', 'facebook', 'bluesky', 'linkedin', 'pinterest'] },
+  { title: 'Video', sites: ['youtube', 'tiktok', 'twitch', 'netflix', 'bilibili'] },
+  { title: 'Forums and chat', sites: ['reddit', 'discord', 'hackernews'] },
+  { title: 'Blogs and fan works', sites: ['tumblr', 'lofter', 'ao3'] },
+  { title: 'Search and email', sites: ['google', 'gmail'] },
+  { title: 'Shopping', sites: ['amazon', 'ebay', 'temu', 'etsy', 'walmart', 'target', 'aliexpress'] },
+  { title: 'Food and groceries', sites: ['ubereats', 'doordash', 'grubhub', 'instacart', 'weee'] },
+  { title: 'Rides', sites: ['uber', 'lyft'] }
 ];

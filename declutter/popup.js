@@ -1,7 +1,8 @@
 /* Declutter - popup.js
  *
- * Draws a section per site (from sites.js) with a switch for the site and one
- * per change. Switched-off keys are kept in chrome.storage.local sdOff;
+ * Draws a section per site (from sites.js), sorted by what the sites are for,
+ * with a switch for the site and one per change. Opened on one of those sites,
+ * it goes straight to that site's section. Switched-off keys are kept in chrome.storage.local sdOff;
  * background.js does the rest. Under Lofter: the hidden tags and users.
  */
 'use strict';
@@ -31,6 +32,46 @@ function rememberOpen(id, open) {
   } catch (e) { /* storage blocked */ }
 }
 
+/* ---------------- the page you're on ---------------- */
+
+let here = null;        // id of the site in the current tab, if it is one of ours
+let hereClosed = false; // you closed its section in this popup
+
+// A match pattern from sites.js ("https://*.lofter.com/*") against an address
+function matchesPattern(pattern, url) {
+  const m = /^(\*|https?):\/\/([^/]+)(\/.*)$/.exec(pattern);
+  if (!m) return false;
+  if (m[1] === '*' ? !/^https?:$/.test(url.protocol) : url.protocol !== m[1] + ':') return false;
+  const host = m[2].startsWith('*.') ? url.hostname === m[2].slice(2) || url.hostname.endsWith(m[2].slice(1)) : m[2] === '*' || url.hostname === m[2];
+  const path = new RegExp('^' + m[3].split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+  return host && path.test(url.pathname + url.search);
+}
+function siteOf(address) {
+  let url;
+  try { url = new URL(address); } catch (e) { return null; }
+  const site = self.SD_SITES.find((s) => s.matches.some((p) => matchesPattern(p, url)));
+  return site ? site.id : null;
+}
+async function currentSite() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    return tab && tab.url ? siteOf(tab.url) : null;
+  } catch (e) { return null; }
+}
+
+// The sites under their headings; one missing from SD_CATEGORIES goes to Other.
+function categories() {
+  const byId = new Map(self.SD_SITES.map((s) => [s.id, s]));
+  const out = [];
+  for (const c of self.SD_CATEGORIES || []) {
+    const sites = c.sites.map((id) => byId.get(id)).filter(Boolean);
+    for (const s of sites) byId.delete(s.id);
+    if (sites.length) out.push({ title: c.title, sites });
+  }
+  if (byId.size) out.push({ title: out.length ? 'Other' : 'Sites', sites: [...byId.values()] });
+  return out;
+}
+
 function sw(checked, onChange, label) {
   const input = document.createElement('input');
   input.type = 'checkbox';
@@ -45,57 +86,76 @@ function draw() {
   const box = $('sites');
   box.textContent = '';
   const open = openSites();
-  for (const site of self.SD_SITES) {
-    const siteOn = !off.includes(site.id);
-    const details = document.createElement('details');
-    details.className = 'site' + (siteOn ? '' : ' site-off');
-    details.open = open.includes(site.id);
-    details.addEventListener('toggle', () => rememberOpen(site.id, details.open));
+  for (const category of categories()) {
+    const heading = document.createElement('h2');
+    heading.className = 'category';
+    heading.textContent = category.title;
+    box.appendChild(heading);
+    for (const site of category.sites) {
+      const siteOn = !off.includes(site.id);
+      const details = document.createElement('details');
+      details.className = 'site' + (siteOn ? '' : ' site-off');
+      details.dataset.site = site.id;
+      details.open = site.id === here ? !hereClosed : open.includes(site.id);
+      // Opened because you're on that site: not kept open for next time.
+      details.addEventListener('toggle', () => {
+        if (site.id !== here) { rememberOpen(site.id, details.open); return; }
+        hereClosed = !details.open;
+        if (hereClosed) rememberOpen(site.id, false);
+      });
 
-    const summary = document.createElement('summary');
-    const chev = document.createElement('span');
-    chev.className = 'chev';
-    chev.textContent = '›';
-    const name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = site.title;
-    const count = document.createElement('span');
-    count.className = 'count';
-    const onCount = site.features.filter((f) => !off.includes(f.key)).length;
-    count.textContent = siteOn ? onCount + ' / ' + site.features.length : 'off';
-    const master = sw(siteOn, (on) => { setSwitch(site.id, on); draw(); }, 'Declutter on ' + site.title);
-    master.addEventListener('click', (e) => e.stopPropagation()); // don't open/close the section
-    summary.append(chev, name, count, master);
-    details.appendChild(summary);
-
-    const body = document.createElement('div');
-    body.className = 'body';
-    // Switches sorted into groups (Feeds, Comments, Navigation, …), each under a small heading
-    const order = (g) => { const i = GROUP_ORDER.indexOf(g); return i < 0 ? GROUP_ORDER.length : i; };
-    const feats = site.features.map((f, i) => ({ f, i })).sort((a, b) => order(a.f.group) - order(b.f.group) || a.i - b.i).map((x) => x.f);
-    const groups = new Set(feats.map((f) => f.group || ''));
-    let lastGroup = null;
-    for (const f of feats) {
-      if (groups.size > 1 && f.group !== lastGroup) {
-        lastGroup = f.group;
-        const h = document.createElement('div');
-        h.className = 'group';
-        h.textContent = f.group || 'Other';
-        body.appendChild(h);
+      const summary = document.createElement('summary');
+      const chev = document.createElement('span');
+      chev.className = 'chev';
+      chev.textContent = '›';
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = site.title;
+      const count = document.createElement('span');
+      count.className = 'count';
+      const onCount = site.features.filter((f) => !off.includes(f.key)).length;
+      count.textContent = siteOn ? onCount + ' / ' + site.features.length : 'off';
+      const master = sw(siteOn, (on) => { setSwitch(site.id, on); draw(); }, 'Declutter on ' + site.title);
+      master.addEventListener('click', (e) => e.stopPropagation()); // don't open/close the section
+      summary.append(chev, name);
+      if (site.id === here) {
+        const badge = document.createElement('span');
+        badge.className = 'here';
+        badge.textContent = 'This page';
+        summary.append(badge);
       }
-      const row = document.createElement('label');
-      row.className = 'feature';
-      const text = document.createElement('span');
-      text.textContent = f.label;
-      row.append(sw(!off.includes(f.key), (on) => { setSwitch(f.key, on); draw(); }), text);
-      body.appendChild(row);
-      if (f.input) body.appendChild(featureInput(f.input));
+      summary.append(count, master);
+      details.appendChild(summary);
+
+      const body = document.createElement('div');
+      body.className = 'body';
+      // Switches sorted into groups (Feeds, Comments, Navigation, …), each under a small heading
+      const order = (g) => { const i = GROUP_ORDER.indexOf(g); return i < 0 ? GROUP_ORDER.length : i; };
+      const feats = site.features.map((f, i) => ({ f, i })).sort((a, b) => order(a.f.group) - order(b.f.group) || a.i - b.i).map((x) => x.f);
+      const groups = new Set(feats.map((f) => f.group || ''));
+      let lastGroup = null;
+      for (const f of feats) {
+        if (groups.size > 1 && f.group !== lastGroup) {
+          lastGroup = f.group;
+          const h = document.createElement('div');
+          h.className = 'group';
+          h.textContent = f.group || 'Other';
+          body.appendChild(h);
+        }
+        const row = document.createElement('label');
+        row.className = 'feature';
+        const text = document.createElement('span');
+        text.textContent = f.label;
+        row.append(sw(!off.includes(f.key), (on) => { setSwitch(f.key, on); draw(); }), text);
+        body.appendChild(row);
+        if (f.input) body.appendChild(featureInput(f.input));
+      }
+      if (site.lists === 'youtube') body.appendChild(youtubeLists());
+      else if (site.lists === 'ao3') body.appendChild(ao3Lists());
+      else if (site.lists) body.appendChild(lofterLists());
+      details.appendChild(body);
+      box.appendChild(details);
     }
-    if (site.lists === 'youtube') body.appendChild(youtubeLists());
-    else if (site.lists === 'ao3') body.appendChild(ao3Lists());
-    else if (site.lists) body.appendChild(lofterLists());
-    details.appendChild(body);
-    box.appendChild(details);
   }
 }
 
@@ -269,9 +329,12 @@ function modeSelect(select, key) {
   select.addEventListener('change', () => chrome.storage.local.set({ [key]: select.value }));
 }
 
-chrome.storage.local.get({ sdOff: [] }, (v) => {
+chrome.storage.local.get({ sdOff: [] }, async (v) => {
   off = v.sdOff;
+  here = await currentSite();
   draw();
+  const section = here && document.querySelector('details[data-site="' + here + '"]');
+  if (section) section.scrollIntoView({ block: 'start' });
 });
 
 /* ---------------- Lofter: hidden tags and users ---------------- */

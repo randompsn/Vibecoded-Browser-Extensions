@@ -9,7 +9,7 @@ It also replaces your new tab page with a dashboard of the apps you choose (`das
 
 ## Switches
 
-Click the toolbar icon. Each site has its own section:
+Click the toolbar icon. Sites are sorted by what they are for (`SD_CATEGORIES` in `sites.js`), and on a site Declutter works on, the popup goes straight to that site's section. Each site has its own section:
 
 - **The switch beside a site's name** turns everything on that site on or off.
 - **The switches inside a section** turn single changes on or off.
@@ -55,6 +55,11 @@ The popup's "Pause ↗" link opens its settings. For each site you add:
 
 Sites outside Declutter's own list ask for the browser's permission when added.
 
+
+## 2.26.0
+
+- The popup opens on the settings of the site you're on: its section is open, marked "This page" and scrolled into view. It isn't kept open for next time.
+- Sites in the popup are sorted by what they are for: social media, video, forums and chat, blogs and fan works, search and email, shopping, food and groceries, rides.
 
 ## 2.25.1
 
