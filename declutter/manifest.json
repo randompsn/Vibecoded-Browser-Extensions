@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Declutter",
-  "version": "2.25.0",
+  "version": "2.25.1",
   "description": "Hides feeds, ads, recommendations and counts on 33 sites, adds a mindful pause and a new tab page. Vibecoded by Randompsn.",
   "minimum_chrome_version": "111",
   "permissions": [

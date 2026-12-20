@@ -1,4 +1,4 @@
-/* Declutter - tumblr/feed.js (2.21.0): reblogs are not loaded at all.
+/* Declutter - tumblr/feed.js (2.21.0, 2.25.1): reblogs are not loaded at all.
  *
  * Runs in the page's own world at document_start (it has to wrap the page's
  * fetch before Tumblr uses it). While reblogs are hidden with the corner
@@ -10,6 +10,9 @@
  *    next pages are fetched straight away (up to 12, or 5 seconds) and added, so a page
  *    holds about 8 originals instead of being nearly empty. "Next" and
  *    endless scrolling carry on after the last page that was read.
+ *    A page is never handed over with nothing to show while there is more to
+ *    read (up to 100 pages): Tumblr's endless scrolling only asks for the next
+ *    page after the last one added something, so an empty page ends the feed.
  * 2. The first page is built into the HTML (<script id=___INITIAL_STATE___>).
  *    Just before Tumblr reads it, the dashboard's part is taken out, so Tumblr
  *    fetches that page like the others and (1) applies.
@@ -34,6 +37,14 @@
   const WANT = 8;       // original posts to collect for a page
   const MAX_EXTRA = 12; // more pages to read for one page at most
   const BUDGET = 5000;  // and no longer than this (ms): a page shows what it has by then
+  const MAX_EMPTY = 100; // with nothing to show yet, keep reading up to this many pages
+  const PAUSE = 250;     // and wait this long (ms) between those, to go easy on Tumblr
+  const RETRIES = 2;     // a page that fails is asked for again this many times
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // Posts content.js hides as ads or recommendations don't fill a page.
+  const shows = (e, off) => !!e && e.objectType === 'post' &&
+    (off.includes('tumblrAds') || !((e.display && e.display.sponsored) || (e.isBlazed && !e.followed && !e.canEdit))) &&
+    (off.includes('tumblrRecommended') || !(e.recommendationReason || e.recommendedSource));
 
   /* ---------- 1. pages without reblogs ---------- */
   const realFetch = window.fetch;
@@ -50,22 +61,30 @@
 
     const keep = tl.elements.filter((e) => !isReblog(e));
     let links = tl.links;
-    const originals = () => keep.filter((e) => e && e.objectType === 'post').length;
+    const off = offList();
+    const originals = () => keep.filter((e) => shows(e, off)).length;
     // the same request again, pointed at the next page
     const headers = init && init.headers ? init.headers : (typeof input !== 'string' && input.headers) || undefined;
     const started = Date.now();
-    for (let extra = 0; originals() < WANT && extra < MAX_EXTRA && Date.now() - started < BUDGET; extra++) {
+    for (let extra = 0; ; extra++) {
+      const have = originals();
+      const late = extra >= MAX_EXTRA || Date.now() - started >= BUDGET;
+      if (have >= WANT || (have && late) || extra >= MAX_EMPTY) break;
+      if (late) await sleep(PAUSE);
       const qp = links && links.next && links.next.queryParams;
       if (!qp || (!qp.cursor && !qp.maxPostId)) break;
       const next = new URL(url, location.origin);
       if (qp.cursor) next.searchParams.set('cursor', qp.cursor); else next.searchParams.delete('cursor');
       if (qp.maxPostId) next.searchParams.set('max_post_id', qp.maxPostId);
-      let more;
-      try {
-        const r = await realFetch.call(window, next.href, { method: 'GET', credentials: 'include', headers });
-        if (!r.ok) break;
-        more = await r.json();
-      } catch (e) { break; }
+      let more = null;
+      for (let attempt = 0; !more && attempt <= RETRIES; attempt++) {
+        if (attempt) await sleep(1000 * attempt);
+        try {
+          const r = await realFetch.call(window, next.href, { method: 'GET', credentials: 'include', headers });
+          if (r.ok) more = await r.json();
+          else if (r.status !== 429 && r.status < 500) break; // asking again won't help
+        } catch (e) { /* connection dropped: try again */ }
+      }
       const t2 = more && more.response && more.response.timeline;
       if (!t2 || !Array.isArray(t2.elements)) break;
       for (const e of t2.elements) if (!isReblog(e)) keep.push(e);

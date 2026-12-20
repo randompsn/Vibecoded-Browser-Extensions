@@ -56,6 +56,11 @@ The popup's "Pause ↗" link opens its settings. For each site you add:
 Sites outside Declutter's own list ask for the browser's permission when added.
 
 
+## 2.25.1
+
+- Tumblr: with reblogs hidden, the dashboard no longer stops or comes up empty when nearly everything on it is a reblog. It keeps reading (up to 100 pages at a time) until it has an original post to show, and tries again when a page fails to load.
+- Tumblr: your own reblogs stay on your own blog page. Hiding reblogs on the dashboard, or reblogs without a comment, no longer hides them there; the corner button on your own blog has its own setting.
+
 ## 2.25.0
 
 - Tumblr and Lofter: "post only" mode (a switch on each, off at first). You can write, post, draft, queue and edit on your own blog(s) and see them, but not anyone else's posts: the dashboard, Explore / 发现, tags, search, likes, reblogging, other people's blogs, and any page it doesn't know go to your blog or the new-post page (a choice under the switch). On Tumblr, reblogs are hidden on your own blogs too. Pages are let through by an allowlist (tumblr/postonly.js, lofter/postonly.js).

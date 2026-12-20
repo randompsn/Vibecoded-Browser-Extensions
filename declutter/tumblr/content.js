@@ -123,9 +123,21 @@
 
   const isReblog = (t) => !!t && t.objectType === 'post' && !!(t.rebloggedFromId || t.rebloggedRootId);
 
+  // Your own blogs: the names tumblr/postonly.js learned, plus any blog whose
+  // posts you can edit.
+  const myBlogs = new Set();
+  try { for (const b of JSON.parse(localStorage.getItem('td-my-blogs') || '[]') || []) if (b && b.name) myBlogs.add(String(b.name).toLowerCase()); } catch (e) { /* storage off */ }
+  function isMine(t) {
+    if (!t || t.objectType !== 'post') return false;
+    const name = String(t.blogName || (t.blog && t.blog.name) || '').toLowerCase();
+    if (t.canEdit && name) myBlogs.add(name);
+    return !!t.canEdit || myBlogs.has(name);
+  }
+
   // '' keeps the cell; anything else hides it and says why. `reblogs` is what
-  // to do with reblogs on this timeline ('fold', 'hide' or 'show').
-  function verdict(t, strict, reblogs) {
+  // to do with reblogs on this timeline ('fold', 'hide' or 'show'); `own` is
+  // true on your own blog's page.
+  function verdict(t, strict, reblogs, own) {
     if (!t) return '';
     const type = String(t.objectType || '');
     const isPost = type === 'post';
@@ -138,7 +150,8 @@
     if (isReblog(t) && document.documentElement.hasAttribute('data-sd-postonly')) return 'reblog';
     // Post types (switches, off at first): reblogs that add nothing, polls, asks
     if (isPost && !PERMALINK.test(location.pathname)) {
-      if (!off('tumblrEmptyReblogs') && isReblog(t) && !(t.content && t.content.length)) return 'emptyreblog';
+      // (on your own blog they are what you chose to post: they stay)
+      if (!own && !off('tumblrEmptyReblogs') && isReblog(t) && !(t.content && t.content.length)) return 'emptyreblog';
       const blocks = [...(t.content || []), ...(t.trail || []).flatMap((x) => x.content || [])];
       if (!off('tumblrPolls') && blocks.some((b) => b && b.type === 'poll')) return 'poll';
       const layouts = [...(t.layout || []), ...(t.trail || []).flatMap((x) => x.layout || [])];
@@ -247,12 +260,13 @@
       // and tag pages are things you asked for, so only ads go there.
       const strict = id.startsWith('/dashboard') || id.startsWith('peepr-');
       let reblogs = id.startsWith('peepr-posts-') ? CONFIG.reblogsOnBlogs : CONFIG.reblogsElsewhere;
-      if (CONFIG.reblogToggle && reblogsHidden) reblogs = 'hide';
-      if (PERMALINK.test(location.pathname)) reblogs = 'show'; // a single post opened on its own
-
       const cells = outerCells(timeline);
       const objects = cells.map((c) => timelineObject(c) || timelineObject(c.querySelector('article') || c));
-      const verdicts = objects.map((t) => verdict(t, strict, reblogs));
+      const own = id.startsWith('peepr-posts-') && objects.some(isMine);
+      if (CONFIG.reblogToggle && (own ? ownReblogsHidden : reblogsHidden)) reblogs = 'hide';
+      if (PERMALINK.test(location.pathname)) reblogs = 'show'; // a single post opened on its own
+
+      const verdicts = objects.map((t) => verdict(t, strict, reblogs, own));
       verdicts.forEach((v, i) => {
         if (v !== 'title') return;
         // A title stays only when it heads a carousel that stays.
@@ -278,6 +292,17 @@
   const HIDE_KEY = 'td-reblogs-hidden';
   let reblogsHidden = false;
   try { reblogsHidden = localStorage.getItem(HIDE_KEY) === '1'; } catch (e) { /* storage off */ }
+  // Your own blog has its own choice, so hiding reblogs on the dashboard
+  // doesn't make yours disappear from your blog.
+  const OWN_HIDE_KEY = 'td-reblogs-hidden-own';
+  let ownReblogsHidden = false;
+  try { ownReblogsHidden = localStorage.getItem(OWN_HIDE_KEY) === '1'; } catch (e) { /* storage off */ }
+  // /name, or /blog/view/name
+  function onOwnBlog() {
+    const seg = location.pathname.split('/').filter(Boolean);
+    const name = seg[0] === 'blog' ? (seg[1] === 'view' ? seg[2] : seg[1]) : seg[0];
+    return !!name && myBlogs.has(name.toLowerCase());
+  }
 
   function reblogButton() {
     let button = document.getElementById('td-reblog-toggle');
@@ -291,6 +316,12 @@
       button.type = 'button';
       button.addEventListener('click', (e) => {
         e.preventDefault();
+        if (onOwnBlog()) {
+          ownReblogsHidden = !ownReblogsHidden;
+          try { localStorage.setItem(OWN_HIDE_KEY, ownReblogsHidden ? '1' : '0'); } catch (err) { /* storage off */ }
+          sweep();
+          return;
+        }
         reblogsHidden = !reblogsHidden;
         try { localStorage.setItem(HIDE_KEY, reblogsHidden ? '1' : '0'); } catch (err) { /* storage off */ }
         // With "don't load reblogs at all" (tumblr/feed.js) the dashboard has to
@@ -301,10 +332,12 @@
       });
       document.body.appendChild(button);
     }
-    const label = reblogsHidden ? 'Reblogs hidden · show' : 'Reblogs shown · hide';
+    const own = onOwnBlog();
+    const hidden = own ? ownReblogsHidden : reblogsHidden;
+    const label = hidden ? 'Reblogs hidden · show' : 'Reblogs shown · hide';
     if (button.textContent !== label) button.textContent = label;
-    button.setAttribute('aria-pressed', String(reblogsHidden));
-    button.title = reblogsHidden ? 'Show reblogs again' : 'Hide every reblog';
+    button.setAttribute('aria-pressed', String(hidden));
+    button.title = hidden ? 'Show reblogs again' : own ? 'Hide reblogs on your own blog' : 'Hide every reblog';
   }
 
   /* ------------------------------------------------------------------ */
@@ -581,8 +614,8 @@
 
   function sweep() {
     leaveHiddenTab();
+    sweepTimelines(); // before the button: it finds out which blogs are yours
     reblogButton();
-    sweepTimelines();
     sweepSidebars();
     if (CONFIG.grayscaleUI) buildGrayVariables();
   }
